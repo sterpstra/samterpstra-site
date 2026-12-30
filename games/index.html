@@ -1,4 +1,10 @@
-SHARED_STYLE = """
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Games — samterpstra.com</title>
+  <style>
     :root {
       --bg: #0b1020;
       --surface: #131b33;
@@ -190,15 +196,7 @@ SHARED_STYLE = """
       color: var(--muted);
       font-size: 0.85rem;
     }
-"""
-
-GAMES_INDEX_HTML = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Games — samterpstra.com</title>
-  <style>{SHARED_STYLE}</style>
+</style>
 </head>
 <body>
   <header>
@@ -260,9 +258,3 @@ GAMES_INDEX_HTML = f"""<!DOCTYPE html>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(GAMES_INDEX_HTML)
-
-print("Generated updated games/index.html successfully.")
