@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OBSOLETE — A Human Life in the Age of AI</title>
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --card: #131b2e;
+      --card-2: #1a243d;
+      --border: #263455;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --phys: #34d399;
+      --ment: #a78bfa;
+      --wlth: #fbbf24;
+      --danger: #f87171;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      height: 100%;
+      background: #060912;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+    }
+    .app {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      background: linear-gradient(180deg, #0d1426 0%, var(--bg) 100%);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10, 14, 26, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .title-wrap h1 {
+      font-size: 0.98rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .title-wrap span {
+      font-size: 0.68rem;
+      color: var(--muted);
+      display: block;
+    }
+    .topbar-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+
+    /* Stats Strip */
+    .stats-bar {
+      padding: 10px 14px 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.25fr;
+      gap: 8px;
+      background: rgba(19, 27, 46, 0.55);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+    .stat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .stat-val { color: var(--text); font-size: 0.76rem; }
+    .bar-track {
+      width: 100%;
+      height: 6px;
+      background: #0a0f1d;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .fill-phys { background: var(--phys); }
+    .fill-ment { background: var(--ment); }
+    .fill-wlth { background: var(--wlth); }
+    .fill-danger { background: var(--danger) !important; }
+    .wealth-sub {
+      font-size: 0.64rem;
+      color: var(--muted);
+      margin-top: 3px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .wealth-warn { color: var(--danger); font-weight: 700; }
+
+    /* Portrait Stage */
+    .stage {
+      padding: 10px 14px 6px;
+      position: relative;
+    }
+    .portrait-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      height: 205px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .portrait-card svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .age-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(10, 14, 26, 0.82);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .stage-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(10, 14, 26, 0.82);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .quips {
+      margin-top: 7px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.35;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Choices Section */
+    .choices {
+      padding: 6px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .choice-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .choice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .choice-tag {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .tag-phys { background: rgba(52, 211, 153, 0.14); color: var(--phys); }
+    .tag-ment { background: rgba(167, 139, 250, 0.14); color: var(--ment); }
+    .tag-wlth { background: rgba(251, 191, 36, 0.14); color: var(--wlth); }
+    .impact-preview {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .pos { color: var(--phys); }
+    .neg { color: var(--danger); }
+    .choice-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    /* Yes/No Toggle */
+    .yn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .yn-btn {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #0d1426;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .yn-btn.selected-yes {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .yn-btn.selected-no {
+      background: rgba(148, 163, 184, 0.16);
+      border-color: #64748b;
+      color: #fff;
+    }
+
+    /* Slider Control */
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .slider-val-pill {
+      color: var(--accent);
+      font-weight: 800;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 24px;
+      cursor: pointer;
+    }
+
+    /* Submit Turn Button */
+    .next-btn {
+      margin-top: 2px;
+      width: 100%;
+      padding: 13px;
+      border-radius: 13px;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.22);
+    }
+    .next-btn:active { transform: scale(0.98); }
+
+    /* Modal Overlay */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.85);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal.hidden { display: none; }
+    .modal-box {
+      width: 100%;
+      max-width: 390px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: #11182c;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+    }
+    .modal-box h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .modal-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin: 6px 0;
+    }
+    .perfect-badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid var(--wlth);
+      color: var(--wlth);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .name-row {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .name-input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0a0f1d;
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .name-input:focus { border-color: var(--accent); }
+    .save-btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--phys);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .save-btn:disabled { opacity: 0.5; cursor: default; }
+
+    /* Scoreboard Table */
+    .board-list {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 0.82rem;
+      text-align: left;
+    }
+    .board-list th, .board-list td {
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .board-list th {
+      color: var(--muted);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+    }
+    .board-perfect { color: var(--wlth); font-weight: 800; }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-secondary {
+      flex: 1;
+      padding: 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary {
+      flex: 1;
+      padding: 11px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="back-link" href="../index.html">← Hub</a>
+        <div class="title-wrap">
+          <h1>OBSOLETE</h1>
+          <span>Survive to Age 100</span>
+        </div>
+      </div>
+      <div class="topbar-btns">
+        <button class="icon-btn" id="openBoardBtn" type="button">🏆 Scores</button>
+        <button class="icon-btn" id="restartBtn" type="button">↻</button>
+      </div>
+    </header>
+
+    <section class="stats-bar">
+      <div class="stat">
+        <div class="stat-head"><span>❤️ Phys</span><span class="stat-val" id="physVal">80</span></div>
+        <div class="bar-track"><div class="bar-fill fill-phys" id="physBar" style="width:80%"></div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-head"><span>🧠 Mind</span><span class="stat-val" id="mentVal">80</span></div>
+        <div class="bar-track"><div class="bar-fill fill-ment" id="mentBar" style="width:80%"></div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-head"><span>💰 Wealth</span><span class="stat-val" id="wlthVal">$100</span></div>
+        <div class="bar-track"><div class="bar-fill fill-wlth" id="wlthBar" style="width:100%"></div></div>
+        <div class="wealth-sub">
+          <span>Need: <strong id="needVal">$0</strong></span>
+          <span id="needStatus">OK</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage">
+      <div class="portrait-card">
+        <div class="age-badge" id="ageBadge">Age 0 / 100</div>
+        <div class="stage-badge" id="eraBadge">Infancy</div>
+        <svg id="portraitSvg" viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="quips" id="quipBox">
+        Welcome to Earth. An AI already wrote your college admission essay, optimized your diet, and out-earned your entire bloodline. Good luck!
+      </div>
+    </section>
+
+    <section class="choices">
+      <div id="choicesContainer"></div>
+      <button class="next-btn" id="nextYearBtn" type="button">Live This Year →</button>
+    </section>
+  </div>
+
+  <!-- Game Over / Victory Modal -->
+  <div class="modal hidden" id="endModal">
+    <div class="modal-box">
+      <div id="perfectBadge" class="perfect-badge hidden">★ PERFECT CENTURY ★</div>
+      <h2 id="endTitle">Obsolete!</h2>
+      <div class="score-big" id="endAge">Age 42</div>
+      <p class="modal-sub" id="endReason"></p>
+
+      <div class="name-row" id="nameRow">
+        <input type="text" id="playerNameInput" class="name-input" maxlength="18" placeholder="Enter your name..." />
+        <button type="button" id="saveScoreBtn" class="save-btn">Save</button>
+      </div>
+
+      <table class="board-list">
+        <thead>
+          <tr><th>#</th><th>Human</th><th>Age</th><th>Date</th></tr>
+        </thead>
+        <tbody id="endBoardBody"></tbody>
+      </table>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="playAgainBtn">Reincarnate (Age 0)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standalone Scoreboard Modal -->
+  <div class="modal hidden" id="boardModal">
+    <div class="modal-box">
+      <h2>🏆 Hall of Obsolete Humans</h2>
+      <p class="modal-sub">Top lifespans recorded on this device. Perfect score: 100 years.</p>
+      <table class="board-list">
+        <thead>
+          <tr><th>#</th><th>Human</th><th>Age</th><th>Date</th></tr>
+        </thead>
+        <tbody id="standaloneBoardBody"></tbody>
+      </table>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="closeBoardBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'obsolete_ai_scoreboard_v1';
+
+    // Choice pools by category and life stage
+    const PROMPTS = {
+      phys: {
+        child: [
+          "Play outside in the dirt while AI tutors judge your motor skills",
+          "Join youth soccer even though Boston Dynamics robots already won the World Cup",
+          "Eat organic vegetables instead of flavor-optimized beige nutrition paste",
+          "Ride a real bicycle without autonomous training wheels"
+        ],
+        teen: [
+          "Train for a marathon that an AI drone could finish in 4 minutes",
+          "Take martial arts lessons purely for the aesthetic of human combat",
+          "Buy real running shoes instead of VR treadmill credits",
+          "Swim laps at the community pool instead of doomscrolling synth-feeds"
+        ],
+        adult: [
+          "Hire a human personal trainer who also got laid off by an algorithm",
+          "Pay for artisanal organic groceries grown by actual sunlight",
+          "Join a weekend climbing gym to feel superior to wheeled robots",
+          "Schedule preventive checkups with a flesh-and-blood doctor"
+        ],
+        senior: [
+          "Invest in premium bionic-free physical therapy & daily swims",
+          "Take expensive longevity supplements an AI called 'adorably hopeful'",
+          "Join a sunrise tai-chi club to outlast your smart refrigerator",
+          "Pay for boutique mobility coaching and farm-to-table meals"
+        ]
+      },
+      ment: {
+        child: [
+          "Finger-paint terrible art an AI could render in 0.002 seconds (sell as 'retro')",
+          "Daydream in a cardboard fort and license your weird dreams to data brokers",
+          "Learn a clunky musical instrument and busk as '100% Organic Audio'",
+          "Write silly poems by hand and auction them to nostalgic billionaires"
+        ],
+        teen: [
+          "Start a philosophical podcast debating whether humans are just biological prompts",
+          "Play tabletop board games with real friends and stream the chaos for tips",
+          "Take a slow pottery class and sell lopsided mugs as 'Certified Imperfect'",
+          "Journal about existential dread and monetize it as 'Authentic Human Data'"
+        ],
+        adult: [
+          "Attend an unplugged forest meditation retreat and sell your brainwave dataset",
+          "Learn woodworking and sell slightly crooked chairs at a 'Human-Made' markup",
+          "Host analog dinner parties where phones are banned (cover charge included)",
+          "Study useless philosophy and consult for AIs trying to understand irony"
+        ],
+        senior: [
+          "Write your unfiltered memoirs; AI training labs pay top dollar for pre-AI memories",
+          "Teach a 'How to Feel Nostalgia' seminar to curious androids",
+          "Curate a cozy vinyl & paper-book salon with a modest membership fee",
+          "Practice radical acceptance of obsolescence while consulting on 'Human Vibes'"
+        ]
+      },
+      wlth: {
+        child: [
+          "Rent out your spare bedroom as a server rack for a local crypto-AI",
+          "Beta-test hyper-caffeinated brain-computer headbands for pocket money",
+          "Sell your toddler biometric data to 'FutureYou Corp'",
+          "Work double shifts labeling CAPTCHAs for AIs that can't spot traffic lights"
+        ],
+        teen: [
+          "Grind 14-hour shifts as a 'Human Liability Shield' for autonomous deliveries",
+          "Let an algorithm micromanage your calendar for maximum gig-economy yield",
+          "Do overnight QA testing on sentient chatbots that gaslight you",
+          "Hustle synthetic-media dropshipping until your eyes twitch"
+        ],
+        adult: [
+          "Take a soul-crushing job as 'Chief Human Blame-Taker' at an AI mega-corp",
+          "Work 70-hour weeks supervising AIs that clearly despise your slow typing",
+          "Lease your likeness to 400 virtual influencers simultaneously",
+          "Day-trade against quantum algorithms fueled entirely by espresso and spite"
+        ],
+        senior: [
+          "Serve as a 'Legacy Human Token' on twelve corporate AI ethics boards",
+          "Monetize your remaining sanity as a 24/7 'Vintage Opinion Generator'",
+          "Take a grueling consulting gig explaining 20th-century idioms to superintelligences",
+          "Sign an invasive longevity-data sponsorship to fund your luxury retirement dome"
+        ]
+      }
+    };
+
+    const QUIPS = {
+      start: "Welcome to Earth. An AI already wrote your college essay and out-earned your bloodline. Try to reach Age 100!",
+      lowPhys: "Your smartwatch just recommended 'switching to a newer chassis.' Watch your Physical Health!",
+      lowMent: "You just argued with your toaster about the meaning of consciousness—and lost. Guard your Mental Health!",
+      lowWlth: "Your wealth is dangerously close to the Cost of Living! AIs don't pay rent, unfortunately you still do.",
+      rich: "You're wealthy enough to hire an AI just to clap when you enter a room.",
+      old: "Scientists are baffled that a purely organic human has survived this long.",
+      normal: [
+        "An AI composed a symphony in 0.4 seconds. You made toast. Both are valid.",
+        "Breaking news: AI wins 'Most Relatable Human' award for the 6th year straight.",
+        "Your smart fridge locked the cheese drawer for 'optimization purposes.'",
+        "You still have one edge over AI: stubbing your toe and feeling deeply alive.",
+        "A robot offered to live your life for you. You politely declined.",
+        "Humanity's new hobby: doing things slowly on purpose and calling it 'artisanal.'"
+      ]
+    };
+
+    // Game State
+    let state = {
+      age: 0,
+      phys: 80,
+      ment: 80,
+      wealth: 100,
+      gameOver: false,
+      savedThisRun: false,
+      currentChoices: []
+    };
+
+    // Elements
+    const physVal = document.getElementById('physVal');
+    const mentVal = document.getElementById('mentVal');
+    const wlthVal = document.getElementById('wlthVal');
+    const physBar = document.getElementById('physBar');
+    const mentBar = document.getElementById('mentBar');
+    const wlthBar = document.getElementById('wlthBar');
+    const needVal = document.getElementById('needVal');
+    const needStatus = document.getElementById('needStatus');
+    const ageBadge = document.getElementById('ageBadge');
+    const eraBadge = document.getElementById('eraBadge');
+    const quipBox = document.getElementById('quipBox');
+    const portraitSvg = document.getElementById('portraitSvg');
+    const choicesContainer = document.getElementById('choicesContainer');
+    const nextYearBtn = document.getElementById('nextYearBtn');
+
+    const endModal = document.getElementById('endModal');
+    const perfectBadge = document.getElementById('perfectBadge');
+    const endTitle = document.getElementById('endTitle');
+    const endAge = document.getElementById('endAge');
+    const endReason = document.getElementById('endReason');
+    const playerNameInput = document.getElementById('playerNameInput');
+    const saveScoreBtn = document.getElementById('saveScoreBtn');
+    const endBoardBody = document.getElementById('endBoardBody');
+
+    const boardModal = document.getElementById('boardModal');
+    const standaloneBoardBody = document.getElementById('standaloneBoardBody');
+
+    // Utility: Required wealth increases from ~0 at birth to $1,000,000 at age 100
+    function requiredWealth(age) {
+      if (age <= 1) return 0;
+      return Math.round(1000000 * Math.pow(age / 100, 3.15));
+    }
+
+    function eraStepWealth(age) {
+      const nextDiff = requiredWealth(Math.min(100, age + 1)) - requiredWealth(age);
+      return Math.max(150, Math.round(nextDiff * 1.45));
+    }
+
+    function formatMoney(n) {
+      const sign = n < 0 ? '-' : '';
+      const abs = Math.abs(Math.round(n));
+      if (abs >= 1000000) return sign + '$' + (abs / 1000000).toFixed(2) + 'M';
+      if (abs >= 10000) return sign + '$' + (abs / 1000).toFixed(1) + 'k';
+      return sign + '$' + abs.toLocaleString();
+    }
+
+    function getStage(age) {
+      if (age < 13) return { key: 'child', label: age < 4 ? 'Infancy' : 'Childhood' };
+      if (age < 21) return { key: 'teen', label: 'Adolescence' };
+      if (age < 65) return { key: 'adult', label: age < 40 ? 'Young Adult' : 'Midlife' };
+      return { key: 'senior', label: age >= 90 ? 'Centenarian Run' : 'Elder Years' };
+    }
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function generateYearChoices() {
+      const stageKey = getStage(state.age).key;
+      const scale = eraStepWealth(state.age);
+      // Randomly choose which of the 3 options is the slider this year (other 2 are Yes/No)
+      const sliderIdx = state.age % 3;
+
+      const specs = [
+        {
+          cat: 'phys',
+          label: 'Physical Focus',
+          tagClass: 'tag-phys',
+          prompt: pick(PROMPTS.phys[stageKey]),
+          // +Phys, minor +Ment, -Wealth
+          base: { phys: 11, ment: 3, wealth: -Math.round(scale * 0.36) }
+        },
+        {
+          cat: 'ment',
+          label: 'Mental Focus',
+          tagClass: 'tag-ment',
+          prompt: pick(PROMPTS.ment[stageKey]),
+          // +Ment, minor +Wealth, -Phys
+          base: { phys: -6, ment: 11, wealth: Math.round(scale * 0.28) }
+        },
+        {
+          cat: 'wlth',
+          label: 'Wealth Focus',
+          tagClass: 'tag-wlth',
+          prompt: pick(PROMPTS.wlth[stageKey]),
+          // +Wealth, -Phys, -Ment
+          base: { phys: -7, ment: -7, wealth: Math.round(scale * 1.38) }
+        }
+      ];
+
+      state.currentChoices = specs.map((spec, idx) => ({
+        ...spec,
+        inputType: idx === sliderIdx ? 'slider' : 'yn',
+        value: idx === sliderIdx ? 50 : 1 // default Yes (1) or 50%
+      }));
+    }
+
+    function calcImpact(choice) {
+      const mult = choice.inputType === 'slider' ? choice.value / 100 : (choice.value ? 1 : 0);
+      return {
+        phys: Math.round(choice.base.phys * mult),
+        ment: Math.round(choice.base.ment * mult),
+        wealth: Math.round(choice.base.wealth * mult)
+      };
+    }
+
+    function formatDelta(val, isMoney = false) {
+      if (val === 0) return '';
+      const cls = val > 0 ? 'pos' : 'neg';
+      const txt = isMoney ? (val > 0 ? '+' : '') + formatMoney(val) : (val > 0 ? '+' : '') + val;
+      return `<span class="${cls}">${txt}</span>`;
+    }
+
+    function renderChoices() {
+      choicesContainer.innerHTML = '';
+      state.currentChoices.forEach((ch, idx) => {
+        const imp = calcImpact(ch);
+        const card = document.createElement('div');
+        card.className = 'choice-card';
+
+        const impHtml = [
+          imp.phys !== 0 ? `❤️${formatDelta(imp.phys)}` : '',
+          imp.ment !== 0 ? `🧠${formatDelta(imp.ment)}` : '',
+          imp.wealth !== 0 ? `💰${formatDelta(imp.wealth, true)}` : ''
+        ].filter(Boolean).join(' ') || '<span>No effect</span>';
+
+        let controlHtml = '';
+        if (ch.inputType === 'yn') {
+          controlHtml = `
+            <div class="yn-row">
+              <button type="button" class="yn-btn ${ch.value === 1 ? 'selected-yes' : ''}" data-idx="${idx}" data-val="1">Yes</button>
+              <button type="button" class="yn-btn ${ch.value === 0 ? 'selected-no' : ''}" data-idx="${idx}" data-val="0">No</button>
+            </div>
+          `;
+        } else {
+          controlHtml = `
+            <div class="slider-wrap">
+              <div class="slider-labels">
+                <span>Skip (0%)</span>
+                <span class="slider-val-pill" id="sliderLabel-${idx}">${ch.value}% Effort</span>
+                <span>All-In (100%)</span>
+              </div>
+              <input type="range" min="0" max="100" step="10" value="${ch.value}" data-slider="${idx}" />
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="choice-top">
+            <span class="choice-tag ${ch.tagClass}">${ch.label}</span>
+            <div class="impact-preview" id="imp-${idx}">${impHtml}</div>
+          </div>
+          <div class="choice-text">${ch.prompt}</div>
+          ${controlHtml}
+        `;
+        choicesContainer.appendChild(card);
+      });
+
+      // Attach listeners
+      choicesContainer.querySelectorAll('.yn-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          state.currentChoices[idx].value = Number(btn.dataset.val);
+          renderChoices();
+        });
+      });
+
+      choicesContainer.querySelectorAll('input[type="range"]').forEach(slider => {
+        slider.addEventListener('input', () => {
+          const idx = Number(slider.dataset.slider);
+          state.currentChoices[idx].value = Number(slider.value);
+          const lbl = document.getElementById(`sliderLabel-${idx}`);
+          if (lbl) lbl.textContent = `${slider.value}% Effort`;
+          const imp = calcImpact(state.currentChoices[idx]);
+          const impEl = document.getElementById(`imp-${idx}`);
+          if (impEl) {
+            impEl.innerHTML = [
+              imp.phys !== 0 ? `❤️${formatDelta(imp.phys)}` : '',
+              imp.ment !== 0 ? `🧠${formatDelta(imp.ment)}` : '',
+              imp.wealth !== 0 ? `💰${formatDelta(imp.wealth, true)}` : ''
+            ].filter(Boolean).join(' ') || '<span>No effect</span>';
+          }
+        });
+      });
+    }
+
+    function renderPortrait() {
+      const { age, phys, ment, wealth } = state;
+      const req = Math.max(100, requiredWealth(age));
+      const wealthRatio = wealth / req;
+
+      // Background by Wealth
+      let bgGrad1 = '#1e293b', bgGrad2 = '#0f172a', decor = '';
+      if (wealthRatio < 1.15 && age > 8) {
+        // Modest / struggling cardboard vibe
+        bgGrad1 = '#292524'; bgGrad2 = '#1c1917';
+        decor = `
+          <rect x="20" y="135" width="70" height="65" rx="4" fill="#785233" opacity="0.65"/>
+          <line x1="20" y1="150" x2="90" y2="150" stroke="#452c1a" stroke-width="2"/>
+          <text x="32" y="175" fill="#d6d3d1" font-size="9" font-weight="bold" opacity="0.7">FRAGILE</text>
+        `;
+      } else if (wealthRatio > 2.2) {
+        // Luxury penthouse + hovering robot butler
+        bgGrad1 = '#1e1b4b'; bgGrad2 = '#0f172a';
+        decor = `
+          <rect x="18" y="25" width="85" height="95" rx="6" fill="#0ea5e9" opacity="0.16" stroke="#38bdf8" stroke-width="1.5"/>
+          <circle cx="48" cy="52" r="9" fill="#fbbf24" opacity="0.8"/>
+          <rect x="28" y="88" width="12" height="32" fill="#312e81"/>
+          <rect x="46" y="74" width="16" height="46" fill="#312e81"/>
+          <rect x="68" y="82" width="14" height="38" fill="#312e81"/>
+          <!-- Hovering AI Drone -->
+          <g transform="translate(285, 62)">
+            <ellipse cx="0" cy="0" rx="18" ry="10" fill="#38bdf8" opacity="0.25"/>
+            <rect x="-14" y="-8" width="28" height="16" rx="8" fill="#e2e8f0"/>
+            <circle cx="-4" cy="0" r="3" fill="#0284c7"/>
+            <circle cx="5" cy="0" r="3" fill="#0284c7"/>
+            <line x1="0" y1="-8" x2="0" y2="-15" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="0" cy="-16" r="2.5" fill="#34d399"/>
+          </g>
+        `;
+      } else {
+        // Cozy standard apartment
+        bgGrad1 = '#172554'; bgGrad2 = '#0f172a';
+        decor = `
+          <rect x="260" y="115" width="75" height="80" rx="4" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+          <rect x="270" y="128" width="55" height="8" rx="2" fill="#475569"/>
+          <rect x="270" y="148" width="55" height="8" rx="2" fill="#475569"/>
+          <circle cx="52" cy="145" r="16" fill="#15803d" opacity="0.65"/>
+          <rect x="45" y="158" width="14" height="22" rx="3" fill="#9a3412"/>
+        `;
+      }
+
+      // Character scale & features by Age
+      const isBaby = age < 5;
+      const isChild = age >= 5 && age < 14;
+      const isSenior = age >= 65;
+      const isAncient = age >= 88;
+      const scale = isBaby ? 0.72 : (isChild ? 0.85 : 1.0);
+      const yOffset = isBaby ? 32 : (isChild ? 16 : 0);
+
+      // Skin tone adjusts slightly pale if physical health is very low
+      const skin = phys < 30 ? '#d6d3d1' : (phys < 55 ? '#e7c6a5' : '#f1c29b');
+      // Hair color by age
+      const hair = age >= 75 ? '#e2e8f0' : (age >= 55 ? '#94a3b8' : '#3b2417');
+      // Shirt color by wealth
+      const shirt = wealthRatio > 2.2 ? '#6366f1' : (wealthRatio < 1.15 && age > 8 ? '#57534e' : '#0284c7');
+
+      // Mouth & Eyes by Mental Health
+      let mouth = '';
+      if (ment >= 70) {
+        mouth = `<path d="M 168 106 Q 180 118 192 106" stroke="#451a03" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      } else if (ment >= 35) {
+        mouth = `<line x1="170" y1="109" x2="190" y2="109" stroke="#451a03" stroke-width="3" stroke-linecap="round"/>`;
+      } else {
+        mouth = `<path d="M 168 113 Q 180 102 192 113" stroke="#451a03" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      }
+
+      const eyeStyle = ment < 30
+        ? `<circle cx="168" cy="90" r="5" fill="#fff"/><circle cx="168" cy="90" r="2.2" fill="#0f172a"/>
+           <circle cx="192" cy="90" r="5" fill="#fff"/><circle cx="192" cy="90" r="2.2" fill="#0f172a"/>`
+        : `<circle cx="168" cy="90" r="3.5" fill="#0f172a"/><circle cx="192" cy="90" r="3.5" fill="#0f172a"/>`;
+
+      // Physical health indicators
+      const physFx = phys < 35
+        ? `<rect x="196" y="75" width="14" height="6" rx="2" fill="#fca5a5" transform="rotate(20 203 78)"/>
+           <path d="M 155 98 Q 160 106 155 108 Q 150 106 155 98" fill="#38bdf8"/>`
+        : (phys >= 80 ? `<circle cx="180" cy="95" r="44" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5 5" opacity="0.45"/>` : '');
+
+      // Mental health indicators (raincloud vs sparkles)
+      const mentFx = ment < 35
+        ? `<g transform="translate(180, 34)">
+             <ellipse cx="0" cy="0" rx="24" ry="11" fill="#475569"/>
+             <circle cx="-12" cy="-4" r="9" fill="#475569"/>
+             <circle cx="10" cy="-5" r="10" fill="#475569"/>
+             <line x1="-10" y1="12" x2="-13" y2="20" stroke="#38bdf8" stroke-width="2"/>
+             <line x1="0" y1="13" x2="-3" y2="21" stroke="#38bdf8" stroke-width="2"/>
+             <line x1="10" y1="12" x2="7" y2="20" stroke="#38bdf8" stroke-width="2"/>
+           </g>`
+        : (ment >= 78
+          ? `<text x="128" y="65" font-size="16">✨</text><text x="218" y="68" font-size="15">✨</text>`
+          : '');
+
+      // Age accessories
+      const glasses = age >= 42
+        ? `<rect x="158" y="83" width="18" height="13" rx="4" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+           <rect x="184" y="83" width="18" height="13" rx="4" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+           <line x1="176" y1="89" x2="184" y2="89" stroke="#cbd5e1" stroke-width="2"/>`
+        : '';
+      const wrinkles = isSenior
+        ? `<path d="M 162 76 Q 180 73 198 76" stroke="#9a7b5c" stroke-width="1.2" fill="none" opacity="0.6"/>`
+        : '';
+      const cane = isSenior
+        ? `<path d="M 225 140 L 225 205 M 225 140 Q 235 130 242 140" stroke="#b45309" stroke-width="4" fill="none" stroke-linecap="round"/>`
+        : '';
+      const halo = isAncient
+        ? `<ellipse cx="180" cy="48" rx="22" ry="5" fill="none" stroke="#fbbf24" stroke-width="2.5" opacity="0.85"/>`
+        : '';
+
+      const hairShape = isBaby
+        ? `<path d="M 176 60 Q 182 48 188 59" stroke="${hair}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+        : `<path d="M 148 84 Q 150 52 180 52 Q 210 52 212 84 Q 198 68 180 68 Q 162 68 148 84 Z" fill="${hair}"/>`;
+
+      portraitSvg.innerHTML = `
+        <defs>
+          <linearGradient id="roomBg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${bgGrad1}"/>
+            <stop offset="100%" stop-color="${bgGrad2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="360" height="210" fill="url(#roomBg)"/>
+        <rect x="0" y="178" width="360" height="32" fill="#090d18" opacity="0.65"/>
+        ${decor}
+        <g transform="translate(180, ${110 + yOffset}) scale(${scale}) translate(-180, -110)">
+          ${physFx}
+          <!-- Body -->
+          <path d="M 138 205 Q 142 135 180 135 Q 218 135 222 205 Z" fill="${shirt}"/>
+          <!-- Neck -->
+          <rect x="171" y="120" width="18" height="20" rx="6" fill="${skin}"/>
+          <!-- Head -->
+          <ellipse cx="180" cy="92" rx="31" ry="34" fill="${skin}"/>
+          ${hairShape}
+          ${wrinkles}
+          ${eyeStyle}
+          ${glasses}
+          ${mouth}
+          ${cane}
+          ${halo}
+        </g>
+        ${mentFx}
+      `;
+    }
+
+    function updateUI(customQuip) {
+      const req = requiredWealth(state.age);
+      const stage = getStage(state.age);
+
+      physVal.textContent = state.phys;
+      mentVal.textContent = state.ment;
+      wlthVal.textContent = formatMoney(state.wealth);
+
+      physBar.style.width = `${Math.max(0, Math.min(100, state.phys))}%`;
+      mentBar.style.width = `${Math.max(0, Math.min(100, state.ment))}%`;
+
+      physBar.classList.toggle('fill-danger', state.phys <= 25);
+      mentBar.classList.toggle('fill-danger', state.ment <= 25);
+
+      const wlthPct = req === 0 ? 100 : Math.min(100, Math.max(0, (state.wealth / req) * 100));
+      wlthBar.style.width = `${wlthPct}%`;
+      wlthBar.classList.toggle('fill-danger', state.wealth < req * 1.15 && req > 0);
+
+      needVal.textContent = formatMoney(req);
+      if (req === 0 || state.wealth >= req * 1.2) {
+        needStatus.textContent = 'Safe';
+        needStatus.className = '';
+      } else if (state.wealth >= req) {
+        needStatus.textContent = 'Tight';
+        needStatus.className = 'wealth-warn';
+      } else {
+        needStatus.textContent = 'Broke!';
+        needStatus.className = 'wealth-warn';
+      }
+
+      ageBadge.textContent = `Age ${state.age} / 100`;
+      eraBadge.textContent = stage.label;
+
+      if (customQuip) {
+        quipBox.textContent = customQuip;
+      } else if (state.phys <= 28) {
+        quipBox.textContent = QUIPS.lowPhys;
+      } else if (state.ment <= 28) {
+        quipBox.textContent = QUIPS.lowMent;
+      } else if (req > 0 && state.wealth < req * 1.2) {
+        quipBox.textContent = QUIPS.lowWlth;
+      } else if (state.age >= 80) {
+        quipBox.textContent = QUIPS.old;
+      } else if (req > 0 && state.wealth > req * 2.5) {
+        quipBox.textContent = QUIPS.rich;
+      } else {
+        quipBox.textContent = pick(QUIPS.normal);
+      }
+
+      renderPortrait();
+      renderChoices();
+    }
+
+    function advanceYear() {
+      if (state.gameOver) return;
+
+      let dPhys = 0, dMent = 0, dWealth = 0;
+      state.currentChoices.forEach(ch => {
+        const imp = calcImpact(ch);
+        dPhys += imp.phys;
+        dMent += imp.ment;
+        dWealth += imp.wealth;
+      });
+
+      // Gentle biological aging after age 50
+      if (state.age >= 50) dPhys -= 1;
+      if (state.age >= 75) dPhys -= 2;
+
+      state.phys = Math.min(100, Math.max(0, state.phys + dPhys));
+      state.ment = Math.min(100, Math.max(0, state.ment + dMent));
+      state.wealth = Math.round(state.wealth + dWealth);
+
+      const nextAge = state.age + 1;
+      const reqNext = requiredWealth(nextAge);
+
+      // Check failure conditions
+      if (state.phys <= 0) {
+        state.age = nextAge;
+        triggerEnd(false, "Physical Breakdown", "Your biological hardware reached end-of-life. An AI immediately offered to back up your browser history.");
+        return;
+      }
+      if (state.ment <= 0) {
+        state.age = nextAge;
+        triggerEnd(false, "Existential Meltdown", "You stared into the abyss of artificial superintelligence, and the abyss asked you to rate its helpfulness from 1 to 5.");
+        return;
+      }
+      if (state.wealth < reqNext) {
+        state.age = nextAge;
+        triggerEnd(false, "Economically Obsolete", `You needed ${formatMoney(reqNext)} to afford Age ${nextAge}, but only had ${formatMoney(state.wealth)}. Your subscription to Oxygen Plus was cancelled.`);
+        return;
+      }
+
+      state.age = nextAge;
+
+      // Check Perfect Score: Age 100!
+      if (state.age >= 100) {
+        triggerEnd(true, "100 Years! Peak Human!", "Against all algorithmic odds, you lived a full century with your body, mind, and bank account intact. The AIs have built a museum exhibit in your honor.");
+        return;
+      }
+
+      generateYearChoices();
+      updateUI();
+    }
+
+    // Scoreboard Logic
+    function getScores() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveScore(name, age) {
+      const scores = getScores();
+      const today = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+      scores.push({
+        name: name.trim() || 'Anonymous Human',
+        age,
+        date: today
+      });
+      scores.sort((a, b) => b.age - a.age);
+      const top = scores.slice(0, 15);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(top));
+      return top;
+    }
+
+    function renderBoard(tbodyEl) {
+      const scores = getScores();
+      if (!scores.length) {
+        tbodyEl.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:14px;">No lifespans recorded yet.</td></tr>`;
+        return;
+      }
+      tbodyEl.innerHTML = scores.map((s, i) => `
+        <tr class="${s.age >= 100 ? 'board-perfect' : ''}">
+          <td>${i + 1}</td>
+          <td>${escapeHtml(s.name)}</td>
+          <td><strong>${s.age}</strong>${s.age >= 100 ? ' ★' : ''}</td>
+          <td style="color:var(--muted)">${s.date}</td>
+        </tr>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    function triggerEnd(isVictory, title, reason) {
+      state.gameOver = true;
+      state.savedThisRun = false;
+      updateUI(reason);
+
+      perfectBadge.classList.toggle('hidden', !isVictory);
+      endTitle.textContent = title;
+      endAge.textContent = `Age ${state.age}`;
+      endReason.textContent = reason;
+      playerNameInput.value = '';
+      saveScoreBtn.disabled = false;
+      saveScoreBtn.textContent = 'Save';
+      renderBoard(endBoardBody);
+      endModal.classList.remove('hidden');
+    }
+
+    function resetGame() {
+      state = {
+        age: 0,
+        phys: 80,
+        ment: 80,
+        wealth: 100,
+        gameOver: false,
+        savedThisRun: false,
+        currentChoices: []
+      };
+      endModal.classList.add('hidden');
+      generateYearChoices();
+      updateUI(QUIPS.start);
+    }
+
+    // Event Listeners
+    nextYearBtn.addEventListener('click', advanceYear);
+    document.getElementById('restartBtn').addEventListener('click', resetGame);
+    document.getElementById('playAgainBtn').addEventListener('click', resetGame);
+
+    saveScoreBtn.addEventListener('click', () => {
+      if (state.savedThisRun) return;
+      saveScore(playerNameInput.value, state.age);
+      state.savedThisRun = true;
+      saveScoreBtn.disabled = true;
+      saveScoreBtn.textContent = 'Saved ✓';
+      renderBoard(endBoardBody);
+    });
+
+    document.getElementById('openBoardBtn').addEventListener('click', () => {
+      renderBoard(standaloneBoardBody);
+      boardModal.classList.remove('hidden');
+    });
+    document.getElementById('closeBoardBtn').addEventListener('click', () => {
+      boardModal.classList.add('hidden');
+    });
+
+    // Init
+    resetGame();
+  </script>
+</body>
+</html>
