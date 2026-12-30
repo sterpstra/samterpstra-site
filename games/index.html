@@ -1,3 +1,428 @@
+
+Conversation with Gemini
+i'd like to create a simple game playable on a phone or tablet and host it on my domain. I'm not sure how to do any of this so let's do a test run. My domain is www.samterpstra.com and I do not currently use it for anything, but I own it.
+
+I will now build Cosmic Catch, a self-contained, mobile-friendly HTML5 arcade game designed as a test run for hosting on samterpstra.com. Everything is bundled into a single index.html file with zero external dependencies, ready to upload to any static host.
+
+Cosmic Catch (samterpstra.com Test Run)
+Dec 29, 11:53 PM
+I've created Cosmic Catch in a single index.html file with zero external dependencies, touch/mouse/keyboard controls, Web Audio sound effects with a mute toggle, localStorage high-score persistence, and the samterpstra.com — Test Run badge.
+
+You can test it right now using the Preview button. Whenever you're ready, let me know if you'd like step-by-step instructions for uploading this index.html file to a free static host (like Cloudflare Pages, Netlify, or GitHub Pages) and connecting it to [www.samterpstra.com](https://www.samterpstra.com)!
+
+Yes, let
+
+The fastest way to do a test run without dealing with Git or command-line tools is Netlify, which lets you drag and drop your game folder onto the web for free and connect a custom domain with automatic HTTPS.
+
+1. Save the Game File
+Create a new, empty folder on your computer named cosmic-catch.
+
+Copy the code from the Cosmic Catch preview (or download it) and save it inside that folder as index.html (make sure it isn't saved as index.html.txt).
+
+2. Upload to Netlify (Free)
+Go to netlify.com and create a free account.
+
+In your dashboard, go to Sites → Add new site → Deploy manually.
+
+Drag and drop your entire cosmic-catch folder into the upload box.
+
+After a few seconds, Netlify will give you a temporary live URL (something like random-name-12345.netlify.app). Open that link on your phone or tablet right away to verify the game plays smoothly.
+
+3. Connect [www.samterpstra.com](https://www.samterpstra.com)
+In your Netlify site dashboard, go to Domain management → Add a domain.
+
+Type [www.samterpstra.com](https://www.samterpstra.com), click Verify, and confirm you own it. Netlify will typically add both [www.samterpstra.com](https://www.samterpstra.com) and the bare domain samterpstra.com so either one works.
+
+Click the Awaiting External DNS link next to your domain in Netlify to see the exact DNS values it wants you to use.
+
+Log in to the registrar where you bought samterpstra.com (such as Namecheap, GoDaddy, Cloudflare, Squarespace, or Porkbun) and open the DNS settings for your domain.
+
+Add the two records Netlify displays:
+
+A CNAME record with Name/Host www pointing to your your-site-name.netlify.app address.
+
+An A record with Name/Host @ pointing to Netlify's load balancer IP address (shown in your Netlify DNS instructions).
+
+(If there are any old "parked page" A or CNAME records for @ or www, delete those so they don't conflict.)
+
+Save your DNS changes. They usually kick in within 5 to 30 minutes (occasionally a few hours). Once active, Netlify automatically issues a free SSL certificate so [https://www.samterpstra.com](https://www.samterpstra.com) loads securely on mobile browsers.
+
+Whenever you want to update the game later, you just drag and drop the updated folder into Netlify's Deploys tab and it replaces the live version in seconds.
+
+Which registrar do you use for samterpstra.com? If you let me know, I can give you the exact click-by-click steps for its DNS screen.
+
+I have google workspaces, if that helps?
+
+Google Workspace doesn't directly host standalone HTML5 games (Google Sites restricts full-screen mobile touch controls), so Netlify is still the easiest place to host the game itself. However, your Google Workspace Admin console can show you where your domain's DNS settings live—and having Workspace means there is one important precaution to take so you don't interrupt your email.
+
+Protect Your Google Workspace Email
+When editing DNS settings for Netlify, do not delete or modify any MX or TXT records—those control your Google Workspace email delivery and authentication. Also, stick with Netlify's External DNS option (adding just an A and CNAME record) rather than switching your Nameservers (NS) to Netlify, which would break your email unless every Workspace record is copied over.
+
+How to Find Your DNS Settings via Google Workspace
+If you purchased samterpstra.com through Google Workspace (or the former Google Domains, which migrated to Squarespace), you can access your DNS settings right from your admin panel:   
+Google Workspace Help
+
+1
+Open the Google Admin Console
+1 min
+Sign in to admin.google.com using your Google Workspace administrator account.
+Verification: You see the main Google Admin dashboard with the left-hand navigation menu.
+
+2
+Locate Your Domain Host
+1 min
+In the left menu, go to Account → Domains → Manage domains. Look for samterpstra.com and click View details (or Manage domain).
+Verification: The page will either display a Manage domain / Advanced DNS settings link (if purchased through a Google partner like Squarespace or GoDaddy) or confirm it is managed externally.
+
+3
+Add Netlify's Website Records
+3 min
+Open your domain host's DNS settings page and add only the two website records Netlify gave you:
+
+A CNAME record with Host/Name www pointing to your your-site-name.netlify.app address.
+
+An A record with Host/Name @ (or blank) pointing to Netlify's load balancer IP address.
+Leave all existing MX, TXT, and NS records untouched.
+Verification: After saving and waiting 5–30 minutes, Netlify's Domain management screen will switch from Awaiting External DNS to active with an HTTPS padlock.
+
+If your Admin console doesn't show a direct DNS link, that just means samterpstra.com was bought separately at another registrar (like Squarespace, Namecheap, GoDaddy, or Cloudflare), and you'll log in there to add the A and CNAME records.   
+Google Workspace Help
+
+Want me to help you check which registrar currently holds samterpstra.com?
+
+Yes
+let's take a step back. I'd like to start by creating a website at samterpstra.com to host games and other data. Can you do that or help me do that? the domain is registered at squarespace.
+
+I can't log into your accounts or click the deploy buttons for you, but I can build the entire website—the homepage, navigation, styling, games, and data pages—and walk you step-by-step through putting it live on samterpstra.com.
+
+Having your domain registered at Squarespace makes this straightforward, and you don't need to pay for a Squarespace website plan. Squarespace's drag-and-drop builder isn't well suited for hosting custom HTML5 games or raw data files anyway. Instead, you can host the site for free on a static web host and simply point samterpstra.com to it from Squarespace's DNS screen.
+
+How the Site Will Be Organized
+A clean way to build a personal hub for games and data is a simple folder structure where each project gets its own clean web address:
+
+Directory tree
+
+Tree
+
+Code
+
+samterpstra-site/
+
+Copy path
+
+index.html → samterpstra.com (your main hub)
+
+Copy path
+
+games/
+
+Copy path
+
+index.html → samterpstra.com/games (arcade menu)
+
+Copy path
+
+cosmic-catch/
+
+Copy path
+
+index.html → samterpstra.com/games/cosmic-catch
+
+Copy path
+
+data/
+
+Copy path
+
+index.html → samterpstra.com/data (projects, tables, or files)
+
+Copy path
+Whenever you want to add a new game or dataset later, you just add a subfolder and drop a link to it on the homepage.
+
+Two Free Ways to Host It
+Both options give you free HTTPS, fast mobile loading, and custom domain support:
+
+Drag-and-Drop (Netlify or Cloudflare Pages): Best for getting live in under 10 minutes with zero extra tools. You keep the samterpstra-site folder on your computer and drag it into your browser whenever you want to publish an update.
+
+GitHub + Cloudflare Pages / GitHub Pages: Slightly more setup on day one, but smoother long-term if you plan to add games and data frequently. Your files live in a free GitHub repository, and any change you save publishes automatically.
+
+How Squarespace Fits In
+Once your starter site is uploaded to whichever host you choose, you'll log in to Squarespace → Domains → samterpstra.com → DNS → DNS Settings and add two records (A and CNAME) pointing to your host. You'll leave all existing Google Workspace MX and TXT records alone so your email stays completely unaffected.
+
+To make sure I build the right foundation for you, what kind of "other data" do you want to host—static stuff like reference pages, tables, and downloadable files, or interactive data like shared high-score leaderboards and saved progress across devices?
+
+help me choose. I'm fairly tech savvy but not a coder. I can follow clear directions. I'd like to be able to create new games and post them, and update the ones that I've uploaded.
+
+Go with GitHub + Cloudflare Pages—using either GitHub’s website or the free GitHub Desktop app so you never have to touch a command line.
+
+Because you plan to keep adding and updating games, the biggest headache with drag-and-drop hosting is version control: if you tweak a game and accidentally break it, drag-and-drop just overwrites the working version. GitHub gives you a built-in safety net (one-click rollback to any previous version) and lets you upload or replace a single file instead of re-uploading your whole site every time.
+
+Feature	GitHub + Cloudflare Pages	Netlify Drag-and-Drop
+One-time setup	~15 minutes (2 free accounts)	~5 minutes (1 free account)
+Posting a new game	Upload the new folder on GitHub; site updates automatically in ~30 seconds	Drag your entire site folder into Netlify again
+Updating an existing game	Replace just that one index.html file	Re-upload the entire site folder
+Undo / Rollback	Full history of every change; easy to revert a broken update	You have to manage your own backup folders on your PC
+Updating from another device	Works from any browser (your files live safely in GitHub)	Only works from the computer holding your master folder
+Free tier limits	Unlimited bandwidth and sites	Generous free tier, capped monthly bandwidth
+What Your Day-to-Day Workflow Looks Like
+Once the one-time setup is done, you won't need to touch Squarespace or Cloudflare again. Adding or updating a game looks like this:
+
+Build or tweak the game here in chat and save the index.html file.
+
+Drop it into GitHub (either by dragging the file onto the GitHub website in your browser or clicking Commit in GitHub Desktop).
+
+Wait ~30 seconds. Cloudflare Pages detects the change automatically and publishes it live to samterpstra.com.
+
+If you ever want to store data files (JSON, CSV, tables, or reference pages) alongside your games, they go into the exact same GitHub repository and update the exact same way.
+
+(Note: If you'd rather skip creating a GitHub account for now and just get a test page live in 5 minutes, Cloudflare Pages also supports direct drag-and-drop—so you can start that way and switch to GitHub later without touching your Squarespace DNS settings again.)
+
+Want me to build your starter samterpstra.com hub and walk through the GitHub + Cloudflare setup?
+
+Yes
+yes
+
+Your ZIP file is ready
+
+ZIP icon
+samterpstra-site
+ ZIP 
+This starter bundle for samterpstra.com includes a mobile-friendly homepage (index.html), an arcade menu (games/index.html), a playable version of Cosmic Catch (games/cosmic-catch/index.html), and a searchable Data Hub (data/index.html) with a sample table and JSON export.
+
+1. Unzip and Test Locally
+Download samterpstra-site.zip and extract it (on Windows, right-click → Extract All).
+
+Open the extracted folder and double-click index.html to open the site in your browser.
+
+Click through Games, Cosmic Catch, and Data to verify everything works locally before putting it online.
+
+2. Upload to GitHub (Free)
+Go to github.com and create a free account (or sign in).
+
+Click the + icon in the top-right corner → New repository.
+
+Name it samterpstra-site, keep it Public (or Private—Cloudflare Pages works with both), and click Create repository.
+
+On the next screen, click the uploading an existing file link.
+
+Open your extracted samterpstra-site folder and drag the files and folders inside it (index.html, games, data, and README.md) into the GitHub upload box. (Make sure index.html is at the top level of the repository, not nested inside another samterpstra-site folder.)
+
+Scroll down and click Commit changes.
+
+3. Deploy on Cloudflare Pages (Free)
+Go to dash.cloudflare.com and create a free account.
+
+In the left sidebar, go to Workers & Pages → Create → switch to the Pages tab → click Connect to Git.
+
+Authorize GitHub, select your samterpstra-site repository, and click Begin setup.
+
+Leave Framework preset as None, and leave Build command and Build output directory blank.
+
+Click Save and Deploy. In about 30 seconds, Cloudflare will give you a live URL (samterpstra-site.pages.dev). Open that link on your phone or tablet to test it live.
+
+4. Connect [www.samterpstra.com](https://www.samterpstra.com) at Squarespace
+Keep your nameservers at Squarespace so your Google Workspace email stays completely untouched.
+
+Register the domain in Cloudflare first: In your Cloudflare Pages project, go to Custom domains → Set up a custom domain, enter [www.samterpstra.com](https://www.samterpstra.com), and click Continue. Note the .pages.dev target it shows.
+
+Open Squarespace DNS: Log in to domains.squarespace.com, click samterpstra.com, and go to DNS → DNS Settings.
+
+Do not touch any MX or TXT records (those run your Google Workspace email).
+
+If you see a Squarespace Defaults preset pointing the domain to a parked page, delete that preset so it doesn't conflict.
+
+Add the www record: Under Custom Records, click Add record:
+
+Host: www
+
+Type: CNAME
+
+Data: samterpstra-site.pages.dev (use the exact .pages.dev address from Cloudflare)
+
+Redirect the bare domain (samterpstra.com): Cloudflare Pages only supports bare/apex domains if you move your nameservers to Cloudflare. To make samterpstra.com (without www) work without touching your nameservers, go to Website (or Domain Forwarding) inside your Squarespace domain panel and forward samterpstra.com → [https://www.samterpstra.com](https://www.samterpstra.com) using a 301 (Permanent) redirect.
+
+Save your changes. DNS typically updates in 5 to 30 minutes (occasionally longer), and Cloudflare will automatically issue a free HTTPS certificate for [https://www.samterpstra.com](https://www.samterpstra.com).
+
+Updating or Adding Games Later
+To update Cosmic Catch: Open games/cosmic-catch/ in your GitHub repository, click Add file → Upload files, drop the replacement index.html, and click Commit changes. Cloudflare updates the live site automatically in ~30 seconds.
+
+To add a new game: Upload a new folder under games/ (for example, games/word-puzzle/index.html) and add a card linking to it in games/index.html.
+
+Want to work through Step 2 and Step 3 now and paste any screen or error if you hit a snag along the way?
+
+do I need cloudflare or can that part be done direclty within squarespace?
+
+You cannot host the game files directly inside Squarespace, because Squarespace Domains only manages your domain name and DNS records—it doesn't include file hosting (and even a paid Squarespace website plan is a closed drag-and-drop builder rather than a host for custom HTML5 game folders).
+
+However, you do not need Cloudflare at all. Because your files are already going into GitHub, you can use GitHub Pages—which is built directly into GitHub for free—and point Squarespace straight to it. That cuts your setup down to just GitHub + Squarespace (with the one tradeoff that your GitHub repository must be set to Public on the free plan, which is standard for a public website).
+
+How to Use GitHub Pages Instead of Cloudflare
+Once you've uploaded the unzipped files from samterpstra-site.zip to a Public GitHub repository, connect it directly to Squarespace:
+
+1
+Enable GitHub Pages
+1 min
+In your samterpstra-site repository on GitHub, click Settings in the top bar, then click Pages in the left sidebar. Under Build and deployment, set Source to Deploy from a branch, select the main branch and / (root) folder, and click Save.
+Verification: Wait about 60 seconds and refresh the page; a banner at the top will display your live [https://your-username.github.io/samterpstra-site/](https://your-username.github.io/samterpstra-site/) link.
+
+2
+Register Your Domain in GitHub
+1 min
+Scroll down to Custom domain on that same Pages settings page, type [www.samterpstra.com](https://www.samterpstra.com), and click Save.
+Verification: GitHub will add a CNAME file to your repository and run a DNS check (it will show an "improperly configured" warning until you finish Step 3).
+
+3
+Point Squarespace DNS to GitHub
+3 min
+Log in to domains.squarespace.com, click samterpstra.com, and go to DNS → DNS Settings. Leave all existing MX and TXT records untouched so your Google Workspace email keeps working, delete any default Squarespace parking preset if one exists, and add the five Custom Records listed in the table below.
+Verification: Wait 5–30 minutes (occasionally longer), then refresh your GitHub Settings → Pages screen. Once the DNS check turns green, check the Enforce HTTPS box so [https://www.samterpstra.com](https://www.samterpstra.com) (and samterpstra.com) load securely.
+
+Squarespace Custom DNS Records for GitHub Pages
+Add all four A records (so the bare samterpstra.com domain redirects cleanly) plus the one CNAME record (replacing your-username with your actual GitHub username, without the repository name):
+
+Host	Type	Data
+@	A	185.199.108.153
+@	A	185.199.109.153
+@	A	185.199.110.153
+@	A	185.199.111.153
+www	CNAME	your-username.github.io
+Your day-to-day workflow stays the same: anytime you upload a new game or edit a file on GitHub, GitHub Pages automatically updates samterpstra.com within a minute or two.
+
+When adding a custom record I can enter type, name, priority, ttl, and Data. No host.
+
+Name is the exact same field as Host. You can leave Priority blank (it's only used for email MX records) and leave TTL at its default setting (typically 4 hrs or 3600).
+
+Fill out your custom records using your exact column names:
+
+Type	Name	Priority	TTL	Data
+A	@	(leave blank)	(default)	185.199.108.153
+A	@	(leave blank)	(default)	185.199.109.153
+A	@	(leave blank)	(default)	185.199.110.153
+A	@	(leave blank)	(default)	185.199.111.153
+CNAME	www	(leave blank)	(default)	your-username.github.io
+Two quick Squarespace quirks to watch for:
+
+Multiple A records: If Squarespace warns you that an A record for @ already exists when you try to add the second IP, edit the first @ record instead and click the + button next to the Data box to stack all four IP addresses inside that single record.
+
+No trailing slash or repo name: In the CNAME Data field, enter only your-username.github.io (replace your-username with your actual GitHub username—don't include https:// or /samterpstra-site).
+
+Verification: After saving, wait 5 to 30 minutes and refresh Settings → Pages in your GitHub repository. Once the DNS check turns green, check the Enforce HTTPS box and visit [https://www.samterpstra.com](https://www.samterpstra.com) to confirm your hub loads.
+
+Want me to help troubleshoot if GitHub's DNS check shows an error?
+
+Yes
+what is the default squarespace parking?
+
+When you own a Squarespace domain that isn't connected to a website, Squarespace automatically displays a minimalist placeholder ("parking") page to anyone who visits your address. In your DNS Settings screen, this placeholder is controlled by a preset block labeled Squarespace Defaults.
+
+Because Squarespace Defaults already uses the @ and www names to point visitors to that parking page, it will conflict with the new GitHub Pages records you are adding.
+
+What to Do on Your DNS Settings Page
+If you see a "Squarespace Defaults" card: Click the trash can icon in the top-right corner of that card and confirm Delete (Squarespace may ask you to re-enter your password or 2FA code).
+
+If you do not see "Squarespace Defaults": Your domain likely never had the parking preset applied (common for domains migrated from Google Domains). You can skip this step and go straight to adding your Custom Records, as long as there aren't any old A or CNAME records already using @ or www.
+
+What to leave alone: Do not delete your Google Workspace preset or any MX and TXT records—those control your email.
+
+Verification: Once the Squarespace Defaults card is gone, Squarespace will let you save your new @ (A) and www (CNAME) records under Custom Records without showing a "record already exists" conflict error.
+
+Want me to double-check the exact records currently showing in your Squarespace DNS panel?
+
+Yes
+is that the same thing as sqarespace domain connect?
+
+No—Squarespace Domain Connect is different from Squarespace Defaults, and you should leave Squarespace Domain Connect in place.
+
+Squarespace Domain Connect: A single CNAME record used to let supported third-party services configure DNS automatically. It does not use @ or www, so it will not interfere with your GitHub Pages setup.
+
+Squarespace Defaults: The preset card that points @ and www to Squarespace's own servers or parking page—this is the only one that causes a conflict and needs to be deleted if present.
+
+What to Do Next
+If you don't see a Squarespace Defaults card and only see Squarespace Domain Connect (alongside your Google Workspace email records), you don't need to delete anything. Scroll straight down to Custom Records and add the four A records (@) and the CNAME record (www) for GitHub Pages.
+
+Verification: When you save your new @ and www custom records, Squarespace should accept them without showing a "record already exists" conflict error.
+
+Ready to check if GitHub Pages verifies your custom domain now?
+
+Yes
+Let's create a new game to upload. This game will be an existential game about the meaning of life when AI can outperform all humans. Include humor based on this premise. It will be turn based; you start off as a child and each turn is one year of your life. Each year you're given three options; these will control your physical health, your mental health, and your wealth. Choices that improve your physical health will be a detriment to your wealth and a minor imrovement to your mental health. Choices that improve your mental health are a detriment to your physical health and a minor improvement to your wealth, and choices that improve your wealth are a detriment to both mental and physical health. Your need for wealth increases over your lifespan, from almost nothing at birth to massive if you manage to live to 100 years old. The game is about living as long as possible, with a perfect score being 100 years old. Have a running scoreboard that allows users to input their names alongside their score and the date. The interface is an image of a person, changing as their physical health, mental health, wealth, and age change. Below the image is the three choices you'll make that year, two are a yes/no choice and one is a value selection bar that can be shifted from left to right to choose degrees. format for use on a phone in portrait mode.
+
+I will now create OBSOLETE, a mobile-portrait, turn-based existential life-simulation game in a single self-contained index.html file ready to upload to your games/obsolete/ folder on GitHub.
+
+OBSOLETE — A Human Life in the Age of AI
+
+
+
+I've created OBSOLETE — A Human Life in the Age of AI in games/obsolete/index.html, formatted for portrait mobile screens with zero external dependencies.
+
+Highlights
+Dynamic SVG Portrait: Transforms every year across Age (infancy → youth → adulthood → glasses/wrinkles → centenarian cane & halo), Physical Health (glow vs. pale/slouching/band-aid/IV drip), Mental Health (sparkles & smile vs. anxious eyes & raincloud), and Wealth (cardboard box → cozy room → luxury penthouse with hovering robot drone).
+
+Strict Trade-Off Mechanics: Every year gives you two Yes/No dilemmas and one 0%–100% intensity slider covering Physical (+Phys, +Mental, -Wealth), Mental (+Mental, +Wealth, -Phys), and Wealth (+Wealth, -Phys, -Mental), with an exponentially scaling Wealth requirement reaching $1M+ by age 100.
+
+Running Scoreboard: Saves player names, ages reached, and dates in localStorage, sorted by highest age with perfect 100-year runs highlighted.
+
+You can test it right now with the Preview button. When you're ready to put it live on samterpstra.com, upload it to games/obsolete/index.html in your GitHub repository and add a card for it in games/index.html!
+
+where is the link to the download?
+
+Your HTML file is ready
+
+HTML icon
+index
+ HTML 
+The previous version opened in the interactive preview panel rather than exporting as a downloadable file—above is the standalone index.html for OBSOLETE, ready to download and upload straight to GitHub.
+
+How to Add It to samterpstra.com
+Upload the game: In your samterpstra-site GitHub repository, open the games folder, click Add file → Create new file, type obsolete/index.html as the path (typing / automatically creates the obsolete folder), paste or upload the downloaded index.html, and click Commit changes.
+
+(Alternatively, create an obsolete folder on your computer, drop index.html inside, and drag that obsolete folder into games/ via Add file → Upload files.)
+
+Add it to your Arcade menu: Open games/index.html in GitHub, click the pencil (Edit) icon, and paste this card right after the Cosmic Catch card:
+
+HTML
+      <a class="card" href="./obsolete/index.html">
+        <div class="card-icon">🤖</div>
+        <h2>OBSOLETE</h2>
+        <p>Survive to Age 100 in a world where AI does everything better. Balance physical health, mental health, and rising costs of living.</p>
+        <div class="card-meta">
+          <span>Launch game →</span>
+          <span class="pill">v1.0</span>
+        </div>
+      </a>
+Click Commit changes. Within a minute or two, the game will be live at [https://www.samterpstra.com/games/obsolete/](https://www.samterpstra.com/games/obsolete/).
+
+Want me to also generate an updated games/index.html file with that card already added so you can just drop it in?
+
+yes, please generate an updated games/index.html
+
+Your HTML file is ready
+
+HTML icon
+index
+ HTML 
+This updated games/index.html includes the OBSOLETE card right next to Cosmic Catch and keeps your navigation and dark theme intact.
+
+How to Replace It on GitHub
+Open the games folder in your samterpstra-site GitHub repository.
+
+Click Add file → Upload files.
+
+Drag this downloaded index.html file into the upload box (because it has the exact same filename, GitHub will automatically overwrite the old games/index.html).
+
+Click Commit changes.
+
+Wait a minute or two for GitHub Pages to rebuild, then refresh [https://www.samterpstra.com/games/](https://www.samterpstra.com/games/) to see both games live. (If you'd also like an updated root index.html homepage that updates the "1 game" counter to "2 games" or features OBSOLETE right on the front page, just let me know.)
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Creating code for the requested web page
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -229,7 +654,8 @@
           <span class="pill">v1.0</span>
         </div>
       </a>
-<a class="card" href="./obsolete/index.html">
+
+      <a class="card" href="./obsolete/index.html">
         <div class="card-icon">🤖</div>
         <h2>OBSOLETE</h2>
         <p>Survive to Age 100 in a world where AI does everything better. Balance physical health, mental health, and rising costs of living.</p>
@@ -238,7 +664,8 @@
           <span class="pill">v1.0</span>
         </div>
       </a>
-      <!-- To add a new game, copy the <a class="card"> block above and point href="./your-game-folder/index.html" -->
+
+      <!-- To add a new game, copy one of the <a class="card"> blocks above and point href="./your-game-folder/index.html" -->
       <div class="card" style="opacity: 0.65; border-style: dashed;">
         <div class="card-icon">✨</div>
         <h2>Next Game Slot</h2>
@@ -256,3 +683,5 @@
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
+index.html
+Displaying index.html.
