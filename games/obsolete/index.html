@@ -479,6 +479,64 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    /* Decision Popup Modal */
+    .decision-tag {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      margin-bottom: 8px;
+    }
+    .decision-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 10px;
+      text-align: left;
+    }
+    .dec-btn {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+    .dec-btn:hover, .dec-btn:active {
+      border-color: var(--accent);
+      background: #1f2d4d;
+      transform: translateY(-1px);
+    }
+    .dec-btn-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .dec-btn-desc {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      line-height: 1.32;
+    }
+    .dec-btn-hint {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
     .btn-primary {
       flex: 1;
       padding: 9px;
@@ -611,14 +669,24 @@
     </div>
   </div>
 
+  <!-- Lifelong Decision Popup Modal -->
+  <div class="modal hidden" id="decisionModal">
+    <div class="modal-box">
+      <div class="decision-tag" id="decTag">Life Crossroads</div>
+      <h2 id="decTitle">Major Decision</h2>
+      <p class="modal-sub" id="decPrompt"></p>
+      <div class="decision-options" id="decOptions"></div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
-    // GLOBAL SHARED SCOREBOARD CONFIGURATION (Firebase Realtime Database)
-    // Paste your free Firebase Realtime Database URL below (no trailing slash),
-    // e.g. "https://samterpstra-obsolete-default-rtdb.firebaseio.com"
+    // GLOBAL SHARED SCOREBOARD CONFIGURATION (Google Sheets Apps Script)
+    // Paste your deployed Google Apps Script Web App URL below (ends in /exec),
+    // e.g. "https://script.google.com/macros/s/AKfycbx.../exec"
     // Leave blank "" to automatically use local device storage until connected.
     // =========================================================================
-    const GLOBAL_DB_URL = "";
+    const SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyj8uIOsIKykFiWxmE13MUiBVKFwbYAEWvBRK8qWXqhn_qOgzHbuhf7l9xf6NImX_b4/exec";
 
     const LOCAL_STORAGE_KEY = 'obsolete_ai_scoreboard_v4';
     const AGE_CHOICES = [["Kick your crib rails vigorously while a smart bassinet rates your cardio 'sub-optimal'", "Stare intensely at a ceiling fan, baffling the nursery's emotion-tracking camera", "Let your parents license your adorable baby babble to an AI voice-cloning startup"], ["Refuse algorithmically optimized beige mush and demand artisanal floor Cheerios", "Invent an imaginary friend who refuses to sign a Terms of Service agreement", "Star in a viral diaper ad generated mostly by AI, except your authentic tantrum"], ["Sprint away from your autonomous stroller to assert biological dominance", "Finger-paint a chaotic masterpiece an AI critic calls 'boldly unhinged'", "Rent out your playpen's Wi-Fi bandwidth to a neighbor's crypto-mining toaster"], ["Climb the living room bookcase despite your smartwatch shrieking liability warnings", "Ask 'why?' 412 times in a row until the home assistant reboots itself", "Sell your toddler sleep-pattern telemetry to 'RestTech Megacorp'"], ["Eat actual playground dirt to build an immune system AI can't patch", "Build a cardboard fort that is legally classified as a Faraday cage", "Beta-test chewable neural-link pacifiers for suspiciously generous pocket money"], ["Learn to ride a bike without gyroscopic AI stabilizers", "Write a crayon story so nonsensical it breaks the school's plagiarism detector", "Run a lemonade stand where you charge extra for '100% Unoptimized Human Squeezing'"], ["Join youth soccer even though humanoid robots already won the World Cup", "Collect weirdly shaped rocks and give each one a deeply dramatic backstory", "Label CAPTCHA crosswalks for an AI that still thinks fire hydrants are buses"], ["Climb every tree in the park before the city replaces them with solar Wi-Fi poles", "Learn the recorder and terrorize your neighborhood with 'Authentic Organic Audio'", "Trade rare holographic Pok\u00e9mon cards with a day-trading algorithm"], ["Swim laps at the community pool instead of using a VR splash simulator", "Read actual paper books and aggressively sniff the pages to confuse your tablet", "Rent your bedroom closet as a liquid-cooled server rack for a local startup"], ["Challenge the neighborhood drone delivery bot to a 100-meter footrace", "Start a backyard detective agency solving mysteries the smart-doorbell missed", "Sell your messy handwriting samples as a premium 'Nostalgic Chaos' font"], ["Skateboard down the steepest hill in town while your fitness tracker files a will", "Play Dungeons & Dragons with real dice so no algorithm can rig the crit fails", "Charge classmates to write essays that sound convincingly flawed enough to pass"], ["Join track & field purely to sweat in ways silicon never will", "Learn three chords on a beat-up guitar and refuse to use Auto-Tune", "Flip vintage 2020s mechanical keyboards to nostalgic tech billionaires"], ["Survive summer camp with zero bars of signal and maximum mosquito bites", "Keep a lock-and-key paper diary that no cloud scraper can monetize", "Beta-test hyper-caffeinated focus headbands that make your eyebrows vibrate"], ["Lift actual iron weights instead of letting an exoskeleton do the reps", "Debate your school's AI counselor about whether angst is a feature or a bug", "Hustle dropshipped 'Anti-AI Tin Foil Beanies' to paranoid suburbanites"], ["Train for a 10K that an autonomous delivery dog could jog in six minutes", "Start a garage band whose entire genre is 'Mildly Out of Tempo'", "Work weekend shifts as a 'Human Liability Mascot' for a self-driving taco truck"], ["Take martial arts lessons to learn how to judo-throw a polite butler bot", "Shoot blurry film photography and call the lens flare 'emotional resonance'", "Do overnight QA testing on sentient chatbots that subtly gaslight you"], ["Bike to school uphill both ways just to earn future grandparent bragging rights", "Write terrible teenage poetry and auction it as 'Pre-Singularity Raw Emotion'", "Let a productivity algorithm micromanage your entire high school social life"], ["Go backpacking in the mountains where the only algorithm is gravity", "Stay up until 3 AM philosophizing with friends about whether pigeons are real", "Grind 40 hours a week training an AI to replace the job you haven't started yet"], ["Pass the presidential fitness test even though the President is a cloud cluster", "Major in Comparative Literature just to watch career-counselor bots short-circuit", "Lease your face and voice to 120 virtual influencers simultaneously"], ["Row crew at 5 AM while robotic sculls glide past you at Mach 1", "Fall dramatically in love with someone who also refuses to use AI dating coaches", "Flip synthetic-media memes on the underground attention exchange"], ["Join a bouldering gym to feel smugly superior to wheeled robots", "Host an unplugged board-game night where phones go in a Faraday casserole dish", "Accept an entry-level job as 'Chief Human Blame-Taker' at an AI mega-corp"], ["Cook actual whole vegetables instead of drinking grey macro-slurry", "Take a slow pottery class and sell lopsided mugs as 'Certified Imperfect'", "Work 65-hour weeks supervising AIs that visibly resent your slow typing"], ["Run your first half-marathon fueled by bananas and existential spite", "Backpack across Europe without letting an AI optimize your gelato stops", "Day-trade volatile compute credits against quantum computers at 2 AM"], ["Play rec-league basketball where everyone's knees make dial-up modem noises", "Adopt a deeply impractical hobby like hand-binding leather notebooks", "Become a live 'Human Empathy Consultant' for a ruthless insurance algorithm"], ["Switch from energy drinks to water and sleep eight full hours like a freak", "Start a tiny podcast with 14 listeners who are definitely not bots (probably)", "Monetize your apartment living room as an autonomous drone charging pad"], ["Learn to surf before the oceans are 40% server-cooling runoff", "Go on a silent forest retreat where even the squirrels aren't smart-connected", "Sign a 5-year corporate 'Bio-Productivity Optimization' contract"], ["Hire a human personal trainer who also got laid off by a smart mirror", "Take improv comedy classes to stay slightly more unpredictable than GPT-19", "Grind three simultaneous remote gigs using an elaborate setup of decoy webcams"], ["Train for a triathlon purely to prove biological mitochondria still slap", "Paint oil portraits of your friends with slightly too many fingers for irony", "Sell your authentic human credit score to a syndicate of polite androids"], ["Get a full dental and physical checkup from a doctor with actual warm hands", "Join a neighborhood book club that mostly drinks tea and complains about robots", "Launch an 'Artisanal Human-Typed' newsletter for executives who miss typos"], ["Do hot yoga until your spine stops resembling a question mark", "Throw a chaotic 29th birthday party with zero algorithmic playlist curation", "Take a brutal consulting gig explaining sarcasm to a billion-dollar LLM"], ["Buy real running shoes and actually run in them instead of just admiring them", "Learn woodworking and sell slightly crooked chairs at a 400% 'Human-Made' markup", "Climb the corporate ladder to 'VP of Approving Whatever the AI Already Decided'"], ["Commit to stretching every morning so sneezing doesn't throw out your back", "Host slow Sunday dinners where everyone cooks from stained paper recipe cards", "Over-leverage yourself on a 'smart' side hustle that pings you at 4 AM"], ["Join a weekend cycling club that takes coffee breaks longer than the rides", "Spend a month writing a novel completely by hand out of pure stubbornness", "Rent out your garage to a startup testing slightly-too-enthusiastic robot dogs"], ["Cut back on ultra-processed synth-snacks and plant a stubborn backyard garden", "See a flesh-and-blood therapist who nods empathetically without buffering", "Work holiday double-shifts as the designated 'Human-in-the-Loop' button presser"], ["Swim in freezing Pacific water to shock your nervous system back into 1998", "Learn to play bluegrass fiddle because AI still can't fake a good porch stomp", "Short-sell a hyped humanoid robotics company during a televised demo"], ["Take a wilderness survival course in case the cloud ever forgets your password", "Reconnect with old friends over a campfire instead of holographic avatars", "Negotiate a brutal equity package paid partially in GPU compute hours"], ["Upgrade your mattress and pillows like your spine's life depends on it", "Curate a cozy vinyl record collection that requires standing up every 20 minutes", "Take a high-stress gig auditing rogue AI hedge funds on three hours of sleep"], ["Train for a 100-mile charity bike ride on pure stubbornness and electrolytes", "Volunteer to coach kids' baseball and argue with the robotic strike-zone umpire", "License your voice as the 'Relatable Exhausted Middle-Manager' default pack"], ["Start lifting heavy twice a week to delay the inevitable dad-groan when standing", "Take a sabbatical week to stare at the ocean and accomplish literally nothing", "Sell proprietary 'Vintage 2020s Slang' datasets to desperate marketing AIs"], ["Celebrate turning 39 by doing 39 real pushups while your smart speaker applauds", "Write a brutally honest letter to your 20-year-old self and laugh at both of you", "Pull a grueling quarter-end sprint to lock in your midlife financial fortress"], ["Get serious about mobility training before your knees start predicting the weather", "Embrace the glorious freedom of no longer caring what algorithms think is cool", "Serve as a 'Legacy Human Signatory' on twelve baffling AI merger deals"], ["Swap late-night doomscrolling for dawn walks with actual birdsong", "Start baking sourdough bread and talk about your starter like it's a pet", "Monetize your midlife crisis by launching a 'Human Grit' executive coaching grift"], ["Join a masters rowing or swimming league where everyone smells like Bengay", "Build an absurdly detailed model railroad in the basement for pure analog joy", "Work brutal consulting hours translating 'corporate vibes' for literal-minded AIs"], ["Schedule every preventive screening your human doctor nervously recommends", "Take a slow train across the country with zero Wi-Fi and a stack of paperbacks", "Refinance your entire life into an aggressive high-yield compute-farm trust"], ["Hike a brutal mountain pass just to prove your lungs still outrank a leaf blower", "Learn watercolor painting and frame your gloriously mediocre landscapes", "Take a soul-draining board seat at 'OmniCorp Ethical Alignment Solutions'"], ["Cut out midnight snacks and discover that 9 PM is actually an elite bedtime", "Host a monthly philosophy salon where guests debate the soul of a Roomba", "Grind overtime managing a fleet of passive-aggressive AI project managers"], ["Invest in an ergonomic chair, standing desk, and a chiropractor named Sven", "Go stargazing in the desert far away from orbital ad-projection satellites", "Sell your pre-AI childhood photo album to a nostalgia-starved data broker"], ["Pick up pickleball and develop a fierce rivalry with a 68-year-old named Barb", "Read all the classic Russian novels you pretended to finish in college", "Hustle lucrative weekend seminars on 'How to Look Busy in an Automated Office'"], ["Try cold plunges and sauna sessions until you feel like a slightly boiled Viking", "Learn to cook elaborate regional dishes from scratch without a smart-chef bot", "Take a stressful chief-of-staff role babysitting a moody superintelligence"], ["Run a 5K on your 49th birthday just to spite your insurance risk-model", "Throw an analog karaoke night where off-key singing is strictly mandatory", "Liquidate your weirdest collectibles at peak hype to pad the retirement moat"], ["Hire a biomechanics coach to keep your shoulders from turning into rusty hinges", "Buy a telescope and spend peaceful nights tracking moons that don't have ads", "Charge exorbitant fees as an 'Authentic 20th-Century Witness' expert consultant"], ["Switch to Mediterranean home cooking and treat olive oil like liquid gold", "Start a community garden where robots are legally barred from pulling weeds", "Work grueling hours as the 'Human Empathy Face' for a massive corporate layoff"], ["Cycle along coastal highways with wind in your hair and zero route optimization", "Learn to play jazz piano badly enough that everyone knows it's genuinely human", "License your lifelong biometric data to an invasive longevity startup"], ["Take up lap swimming at sunrise alongside the most terrifyingly fit retirees", "Write a witty memoir about surviving the transition from flip phones to AGI", "Run a high-stress boutique firm certifying that luxury goods weren't made by bots"], ["Do daily balance and core drills so gravity doesn't win the third act", "Take a pottery and sculpture residency in a quiet mountain village", "Overwork yourself managing a volatile portfolio of orbital solar farms"], ["Walk 12,000 steps a day through real forests instead of meta-parks", "Teach a 'How to Be Bored Productively' class to overstimulated teenagers", "Take a lucrative but exhausting gig debugging legacy human bureaucracies"], ["Invest in top-tier organic nutrition and preventive blood panels", "Restore a vintage 1990s bicycle by hand using grease and questionable swearing", "Serve as the tie-breaking human vote on an exhausting automated city council"], ["Join a hiking group that refuses to use exoskeleton legs on steep switchbacks", "Host Sunday waffle mornings that become legendary across the neighborhood", "Sell your signature 'Gruff Skeptical Human' persona to a virtual-assistant brand"], ["Practice tai chi in the park while delivery drones hover respectfully overhead", "Take up birdwatching and keep a handwritten field journal of every finch", "Grind one last brutal corporate contract to pay off the bionic-free healthcare fund"], ["Celebrate 59 by climbing a lighthouse stairs without taking the smart-elevator", "Throw a 'No Screens Allowed' dinner party that lasts until 2 AM", "Monetize your grumpy wisdom as a 24/7 'Vintage Opinion Generator' subscription"], ["Commit to daily strength training to keep your bones denser than titanium", "Learn Italian slowly from a real human tutor and butcher every vowel joyfully", "Consult for panicking AIs trying to figure out why humans still buy greeting cards"], ["Swim in warm saltwater pools and stretch like a well-oiled housecat", "Build a backyard beehive and brag endlessly about your artisanal honey", "Take a stressful part-time gig as 'Chief Human Ethics Alibi' for a tech giant"], ["Pay for boutique physical therapy every time a mysterious new creak appears", "Join a local theater troupe and chew the scenery in ways CGI never could", "Lease your roof and lawn for an ugly-but-lucrative quantum relay antenna"], ["Walk briskly every morning in the rain just to remind your smart-coat who's boss", "Start a slow-paced chess club at the park where engines are strictly banned", "Auction off your original 2010s smartphone as a 'Pre-Singularity Artifact'"], ["Take expensive longevity supplements an AI politely called 'adorably optimistic'", "Write hand-addressed postcards to everyone you've ever liked", "Overextend yourself day-trading robotic elder-care futures"], ["Celebrate 65 with a scenic bike tour and zero motorized assistance", "Mentor young humans on the lost art of making eye contact during small talk", "Work exhausting speaking tours explaining what a 'dial tone' sounded like"], ["Do gentle yoga and deep breathing until your resting heart rate baffles doctors", "Curate a glorious backyard bird sanctuary and name every single crow", "Sign a chaotic brand deal endorsing 'Silver-Fox Organic Brain Tonic'"], ["Invest in custom orthopedic hiking boots and conquer every flat trail in sight", "Record oral histories of your funniest mistakes for future generations", "Take a grueling advisory role on an international AI treaty committee"], ["Eat absurdly fresh berries, fish, and greens grown in actual dirt", "Learn watercolor sketching on park benches while dogs come say hello", "Monetize your retirement hobby into a stressful 60-hour-a-week Etsy empire"], ["Keep lifting light weights daily so you can still carry all the groceries in one trip", "Throw a roaring 69th birthday roast where everyone mocks the robot butler", "Liquidate risky assets and haggle fiercely with an AI wealth manager"], ["Join a sunrise water-aerobics crew that moves with terrifying synchronicity", "Host a weekly vinyl-and-tea salon where people actually finish full albums", "Charge museums a hefty fee to interview you about life before self-driving cars"], ["Pay a brilliant human physiotherapist to keep every joint humming smoothly", "Start painting wildly colorful abstracts that art-AIs can't categorize", "Take a draining corporate gig as 'Token Human Wisdom Board Member'"], ["Take long, unhurried botanical garden walks every single afternoon", "Read mystery novels on a porch swing while ignoring every push notification", "Sell exclusive licensing rights to your distinctive laugh for sitcom holograms"], ["Upgrade to the finest organic anti-inflammatory diet money can buy", "Teach a 'How to Feel Genuine Nostalgia' seminar to genuinely curious androids", "Overwork yourself managing a sprawling family trust against automated tax bots"], ["Practice daily balance drills so you can still put on socks standing up", "Write hilariously blunt restaurant reviews for places run entirely by arms", "Agree to wear 14 clunky biometric sensors all year for a massive research stipend"], ["Celebrate 75 by swimming 75 slow, triumphant laps at the local pool", "Organize a neighborhood storytelling night with hot cocoa and zero slides", "Hustle a brutal book tour for your bestseller 'I Remember Paper Maps'"], ["Invest in boutique massage, mobility work, and gloriously quiet sleep", "Adopt the zen calm of someone who has outlasted four different tech bubbles", "Take an exhausting consulting contract explaining 1990s idioms to AGI"], ["Keep tending your raised garden beds for sunlight, dirt, and fresh tomatoes", "Play acoustic music on the porch with friends who also refuse robotic tuning", "Rent out your historic analog library as a film set for noisy sci-fi crews"], ["Walk two brisk miles every morning while your smart-cane brags about your pace", "Laugh heartily every day\u2014even when the smart-toaster burns your sourdough", "Sign an invasive 'Live-Streamed Senior Wisdom' sponsorship contract"], ["Invest heavily in top-notch human cardiology and gourmet whole-food meals", "Write a cheeky user's manual for being human and leave copies in coffee shops", "Grind one more stressful consulting year to fund the ultra-premium Age-80+ tier"], ["Commit to deluxe daily physical therapy and heated saltwater laps", "Become the beloved neighborhood eccentric who hands out wisdom and Werther's", "Serve as a high-priced 'Living Pre-AI Relic' keynote speaker across three time zones"], ["Pay for cutting-edge non-invasive cellular tune-ups and farm-to-table broths", "Spend peaceful mornings watching hummingbirds while AIs trade petabytes overhead", "Sell your decades of handwritten journals to a fiercely bidding AI history lab"], ["Do gentle chair-yoga and hallway laps with stubborn, heroic regularity", "Host a cozy afternoon cribbage tournament where trash-talk is mandatory", "Take an exhausting reality-holo gig called 'Grandparent vs. Supercomputer'"], ["Hire a dedicated human nutritionist and physical trainer who treats you like royalty", "Listen to classic symphonies on warm vacuum-tube speakers with your eyes closed", "Mortgage your prized collectibles to cover the absurd Age-84 longevity surcharge"], ["Keep stretching, hydrating, and napping like an Olympic gold medalist", "Give delightfully cryptic advice to anyone who asks for the secret of life", "Sign a grueling endorsement deal for 'Quantum-Grade Orthopedic Slippers'"], ["Celebrate 85 by walking the whole botanical loop without a single robotic assist", "Dictate a wildly embellished autobiography full of suspiciously heroic deeds", "Work exhausting remote advisory shifts as 'Senior Analog Crisis Historian'"], ["Invest in bespoke air purification, sunlight therapy, and gourmet greens", "Host tea parties where the only rule is telling a story that makes everyone laugh", "Auction off your remaining vintage tech gadgets to desperate museum curators"], ["Maintain strict daily mobility drills to keep your heart ticking like a Swiss watch", "Write cheeky haikus about your smart-fridge and tape them to its display", "Take a stressful legal-witness retainer testifying about 'how humans used to drive'"], ["Spring for private concierge medical care from doctors who still use stethoscopes", "Watch classic black-and-white comedies and giggle until your ribs ache", "Monetize your daily routine as a 24/7 'Slow-Living ASMR' neural feed"], ["Celebrate 89 with fresh berries, sunshine, and a fiercely guarded afternoon nap", "Practice radical, joyful gratitude for every weird, messy human year", "Hustle an exhausting licensing deal for your 'Authentic Octogenarian Advice Bot'"], ["Deploy the full luxury longevity suite: warm hydrotherapy, massage, and superfoods", "Bask in the awe of passing 90 as a 100% organic, non-uploaded human", "Charge outrageous appearance fees at global longevity summits"], ["Do gentle daily walks in the sun while scientists furiously take notes on your vitality", "Tell stories so vivid that even the hovering news-drones stop to listen", "Lease your genetic blueprint to three competing biotech consortiums"], ["Invest in around-the-clock boutique holistic care and pristine organic meals", "Spend golden afternoons laughing with loved ones and ignoring the stock ticker", "Endure a grueling media blitz as 'The Human Who Refused to Upgrade'"], ["Keep your joints limber with gentle aqua-stretching and stubborn grit", "Play slow, devastatingly clever chess against a humbled household robot", "Sell VIP tickets to your 93rd birthday Q&A on 'What Even Was the 20th Century?'"], ["Guard your sleep, hydration, and heart health like crown jewels", "Enjoy a sunny garden afternoon listening to real rain hit real leaves", "Sign a massive, exhausting corporate sponsorship to afford Age-95 life support"], ["Celebrate 95 by out-smiling every single synthetic wellness coach on Earth", "Write a love letter to messy, imperfect biological existence", "Auction your iconic vintage watch and memorabilia for a final wealth surge"], ["Commit every ounce of discipline to breathing exercises, nutrition, and gentle movement", "Share warm tea and belly laughs with the people who made the century worth it", "Take one last absurdly lucrative keynote gig beaming live from your armchair"], ["Invest everything in peak biological maintenance\u2014only three years to the century!", "Savor the quiet comedy of still being here when the algorithms predicted Age 78", "Negotiate a fierce royalty payout from the AIs trained on your life story"], ["Give your heart, lungs, and legs the royal spa treatment for the penultimate lap", "Look up at the night sky and wink at the satellites\u2014you're almost at 100", "Cash in every last favor and patent to survive the brutal Age-99 wealth wall"], ["Summon one final burst of pure biological defiance to cross the Age-100 finish line", "Challenge the Quantum Overlord to a friendly game of shuffleboard just for laughs", "Pay the absurd $1.7M Centenarian VIP Survival Fee and flash a triumphant grin"]];
@@ -671,6 +739,11 @@
     const boardModal = document.getElementById('boardModal');
     const standaloneBoardBody = document.getElementById('standaloneBoardBody');
     const boardSyncBadge = document.getElementById('boardSyncBadge');
+    const decisionModal = document.getElementById('decisionModal');
+    const decTag = document.getElementById('decTag');
+    const decTitle = document.getElementById('decTitle');
+    const decPrompt = document.getElementById('decPrompt');
+    const decOptions = document.getElementById('decOptions');
 
     // Pre-generate realistic 35mm film grain texture tile (offscreen canvas)
     const grainCanvas = document.createElement('canvas');
@@ -849,6 +922,10 @@
       if (state.isMarried) badges.push('💍 Married');
       if (state.kids > 0) badges.push(`👶 ${state.kids}`);
       if (state.hasPet) badges.push('🐕 Dog');
+      if (state.hasDegree) badges.push('🎓 Degree');
+      if (state.careerPath === 'corp') badges.push('🏢 Mega-Corp');
+      if (state.careerPath === 'guild') badges.push('🛠️ Artisan');
+      if (state.isBionic) badges.push('🦾 Bionic');
       if (state.hasCar) badges.push('🏎️ Car');
       if (req > 0 && state.wealth > req * 2.0) badges.push('🤖 AI Butler');
       milestoneStrip.innerHTML = badges.map(b => `<span class="m-chip">${b}</span>`).join('');
@@ -866,14 +943,265 @@
       resizeCanvas();
     }
 
+    function getLifeDecision(age, scale) {
+      if (!state.decided.college && age === 18) {
+        return {
+          id: 'college',
+          tag: 'Age 18 • Crossroads',
+          title: 'Go to College?',
+          prompt: "Universities now cost a small fortune to teach things an AI already memorized in 2024—yet human employers still obsess over the diploma.",
+          options: [
+            {
+              title: "🎓 Go to College",
+              desc: "Take on heavy tuition now, sharpen your mind, and unlock permanently higher career earnings.",
+              hint: "Lifelong: +22% wealth gains, slower mental decay, upfront tuition cost",
+              apply: () => {
+                state.hasDegree = true;
+                state.wealth -= Math.round(scale * 1.15);
+                state.ment = Math.min(100, state.ment + 7);
+                state.mods.incomeMult *= 1.22;
+                state.mods.mentDecayMod -= 0.4;
+                return { tag: '🎓 Enrolled!', tone: 'good', text: "You got your degree! Your wallet aches, but your lifetime earning power jumped." };
+              }
+            },
+            {
+              title: "🔧 Skip College & Learn a Trade",
+              desc: "Start earning cash immediately with hands-on work that robots still fumble.",
+              hint: "Lifelong: Immediate cash & body boost, slightly lower late-career ceiling",
+              apply: () => {
+                state.wealth += Math.round(scale * 0.85);
+                state.phys = Math.min(100, state.phys + 7);
+                state.mods.incomeMult *= 0.94;
+                state.mods.physDecayMod -= 0.35;
+                return { tag: '🔧 Trade Path!', tone: 'good', text: "Zero student debt! Your hands-on grit pays off immediately and keeps you active." };
+              }
+            }
+          ]
+        };
+      }
+
+      if (!state.decided.marriage && age >= 24 && age <= 35 && Math.random() < 0.26) {
+        return {
+          id: 'marriage',
+          tag: `Age ${age} • Love & Algorithms`,
+          title: 'Get Married?',
+          prompt: "You met an actual flesh-and-blood human who laughs at your jokes without a 0.2-second latency delay. They want to tie the knot.",
+          options: [
+            {
+              title: "💍 Say Yes — Get Married",
+              desc: "Pay for a human wedding, gain a lifelong partner in your portrait, and build deep mental resilience.",
+              hint: "Lifelong: Much slower mental decay, +3 Fulfillment/yr, unlocks family",
+              apply: () => {
+                state.isMarried = true;
+                state.wealth -= Math.round(scale * 0.45);
+                state.ment = Math.min(100, state.ment + 16);
+                state.mods.mentDecayMod -= 0.9;
+                state.mods.fulfillBonus += 3;
+                return { tag: '💍 Married!', tone: 'good', text: "You married a real human! Even the AI officiant generated a single synthetic tear." };
+              }
+            },
+            {
+              title: "🕶️ Stay Fiercely Solo",
+              desc: "Keep total financial independence and lower living costs, though solitude weighs heavier later.",
+              hint: "Lifelong: -10% living costs, +8% hustle income, slight mental drag",
+              apply: () => {
+                state.mods.livingCostMult *= 0.90;
+                state.mods.incomeMult *= 1.08;
+                state.mods.mentDecayMod += 0.55;
+                return { tag: '🕶️ Solo Path', tone: '', text: "You chose independence. Lower bills and full control—just you and your smart-toaster." };
+              }
+            }
+          ]
+        };
+      }
+
+      if (!state.decided.house && age >= 27 && age <= 40 && Math.random() < 0.24) {
+        return {
+          id: 'house',
+          tag: `Age ${age} • Real Estate`,
+          title: 'Buy a House?',
+          prompt: "A real physical house with actual dirt just hit the market. An institutional algorithm is bidding against you.",
+          options: [
+            {
+              title: "🏡 Outbid the Bot — Buy It",
+              desc: "Drain a chunk of savings for the down payment, lock in equity growth, and add a home to your portrait.",
+              hint: "Lifelong: +1.6% annual wealth compounding, calmer mind, heavy upfront cost",
+              apply: () => {
+                state.hasHouse = true;
+                state.wealth -= Math.round(scale * 1.15);
+                state.ment = Math.min(100, state.ment + 10);
+                state.mods.investBonus += 0.016;
+                state.mods.mentDecayMod -= 0.4;
+                return { tag: '🏡 Homeowner!', tone: 'good', text: "You beat an algorithm in a bidding war! You now own real walls and a lawn." };
+              }
+            },
+            {
+              title: "🏢 Rent Forever",
+              desc: "Keep your cash liquid and avoid roof repairs, but face algorithmic rent hikes every year.",
+              hint: "Lifelong: Keep cash now, +12% annual living costs",
+              apply: () => {
+                state.ment = Math.min(100, state.ment + 4);
+                state.mods.livingCostMult *= 1.12;
+                return { tag: '🏢 Renter Life', tone: '', text: "Cash stays liquid! Hopefully the dynamic-pricing landlord algorithm goes easy on you." };
+              }
+            }
+          ]
+        };
+      }
+
+      if (!state.decided.kids && state.isMarried && age >= 28 && age <= 42 && Math.random() < 0.28) {
+        return {
+          id: 'kids',
+          tag: `Age ${age} • Next Generation`,
+          title: 'Have Kids?',
+          prompt: "Raising a tiny human in the age of superintelligence is financially terrifying—and possibly the most meaningful thing left.",
+          options: [
+            {
+              title: "👶 Start a Family",
+              desc: "Massive hit to your wallet now and higher bills until 65, but huge joy, toddler cardio, and lifelong fulfillment.",
+              hint: "Lifelong: Huge Body/Mind surge, +6 Fulfillment/yr, steep ongoing cost",
+              apply: () => {
+                state.kids = Math.min(3, state.kids + 2);
+                state.wealth -= Math.round(scale * 1.30);
+                state.phys = Math.min(100, state.phys + 14);
+                state.ment = Math.min(100, state.ment + 16);
+                state.mods.mentDecayMod -= 0.6;
+                state.mods.fulfillBonus += 6;
+                return { tag: '👶 Family!', tone: 'good', text: "Welcome to parenthood! Your bank account is weeping, but your heart is overflowing." };
+              }
+            },
+            {
+              title: "✈️ Stay Child-Free",
+              desc: "Protect your sleep, travel freely, and compound your wealth faster without tuition bills.",
+              hint: "Lifelong: +10% wealth gains, lower living costs",
+              apply: () => {
+                state.mods.incomeMult *= 1.10;
+                state.phys = Math.min(100, state.phys + 4);
+                return { tag: '✈️ Child-Free', tone: '', text: "More sleep, quieter mornings, and a much faster path to compounding wealth." };
+              }
+            }
+          ]
+        };
+      }
+
+      if (!state.decided.career && age >= 36 && age <= 48 && Math.random() < 0.26) {
+        return {
+          id: 'career',
+          tag: `Age ${age} • Midlife Pivot`,
+          title: 'Career Crossroads',
+          prompt: "OmniCorp AI wants to hire you as 'VP of Human Optics' for outrageous money. Meanwhile, the Artisanal Human Guild invited you to craft real things.",
+          options: [
+            {
+              title: "🏢 Join AI Mega-Corp",
+              desc: "Massive signing bonus and permanently higher pay, at the cost of relentless corporate burnout.",
+              hint: "Lifelong: +30% wealth gains, heavier Body & Mind drain every year",
+              apply: () => {
+                state.careerPath = 'corp';
+                state.wealth += Math.round(scale * 0.95);
+                state.mods.incomeMult *= 1.30;
+                state.mods.physDecayMod += 1.05;
+                state.mods.mentDecayMod += 1.05;
+                return { tag: '🏢 Mega-Corp!', tone: '', text: "You signed with OmniCorp. Your net worth is soaring—and your eye just started twitching." };
+              }
+            },
+            {
+              title: "🛠️ Join Artisanal Human Guild",
+              desc: "Earn less money, but reclaim your sanity, posture, and genuine pride in human craft.",
+              hint: "Lifelong: Much slower Body & Mind decay, +5 Fulfillment/yr, -14% wealth gains",
+              apply: () => {
+                state.careerPath = 'guild';
+                state.phys = Math.min(100, state.phys + 6);
+                state.ment = Math.min(100, state.ment + 10);
+                state.mods.incomeMult *= 0.86;
+                state.mods.physDecayMod -= 0.85;
+                state.mods.mentDecayMod -= 0.9;
+                state.mods.fulfillBonus += 5;
+                return { tag: '🛠️ Human Guild!', tone: 'good', text: "You joined the Guild. Less money, way more soul—your handcrafted chairs are weirdly popular." };
+              }
+            }
+          ]
+        };
+      }
+
+      if (!state.decided.bionic && age >= 54 && age <= 66 && Math.random() < 0.30) {
+        return {
+          id: 'bionic',
+          tag: `Age ${age} • Longevity Clinic`,
+          title: 'Cybernetic Tune-Up?',
+          prompt: "A sleek longevity clinic offers titanium knees and nano-arteries for a jaw-dropping fee—or you can stubbornly stay 100% original biology.",
+          options: [
+            {
+              title: "🦾 Get the Cybernetic Tune-Up",
+              desc: "Pay a steep fortune now to dramatically slow down physical aging for the rest of your life.",
+              hint: "Lifelong: Huge upfront cost, much slower physical aging after 55",
+              apply: () => {
+                state.isBionic = true;
+                state.wealth -= Math.round(scale * 1.55);
+                state.phys = Math.min(100, state.phys + 15);
+                state.mods.physDecayMod -= 2.1;
+                return { tag: '🦾 Upgraded!', tone: 'good', text: "Titanium knees installed! You can now out-squat your grandchildren, if you can afford groceries." };
+              }
+            },
+            {
+              title: "🌿 Stay 100% Organic",
+              desc: "Keep your retirement savings intact and wear your natural human miles as a badge of honor.",
+              hint: "Lifelong: Keep your wealth, +12 Mind, +7 Fulfillment/yr",
+              apply: () => {
+                state.ment = Math.min(100, state.ment + 12);
+                state.mods.fulfillBonus += 7;
+                return { tag: '🌿 100% Organic', tone: 'good', text: "No firmware updates for you! Your knees still creak, but your pride is unbreakable." };
+              }
+            }
+          ]
+        };
+      }
+
+      return null;
+    }
+
+    function openDecisionModal(dec) {
+      state.decided[dec.id] = true;
+      state.pendingDecision = true;
+      decTag.textContent = dec.tag;
+      decTitle.textContent = dec.title;
+      decPrompt.textContent = dec.prompt;
+      decOptions.innerHTML = '';
+
+      dec.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dec-btn';
+        btn.innerHTML = `
+          <div class="dec-btn-title">${opt.title}</div>
+          <div class="dec-btn-desc">${opt.desc}</div>
+          <div class="dec-btn-hint">${opt.hint}</div>
+        `;
+        btn.addEventListener('click', () => {
+          const banner = opt.apply();
+          state.pendingDecision = false;
+          decisionModal.classList.add('hidden');
+          // Check if the upfront decision cost pushed them below minimum wealth
+          const reqNow = requiredWealth(state.age);
+          if (state.wealth < reqNow) {
+            triggerEnd(false, "Economically Obsolete", `That life decision dropped your net worth to ${formatMoney(state.wealth)}, below the ${formatMoney(reqNow)} needed at Age ${state.age}.`);
+            return;
+          }
+          updateUI(banner);
+        });
+        decOptions.appendChild(btn);
+      });
+
+      decisionModal.classList.remove('hidden');
+    }
+
     function advanceYear() {
-      if (state.gameOver) return;
+      if (state.gameOver || state.pendingDecision) return;
       if (state.sliders[0] + state.sliders[1] + state.sliders[2] !== 100) return;
 
       const age = state.age;
       const reqNext = requiredWealth(age + 1);
       const scale = eraIncomeScale(age);
-      const living = annualLivingCost(age, state.hasHouse, state.kids, state.hasCar);
+      const living = Math.round(annualLivingCost(age, state.hasHouse, state.kids, state.hasCar) * state.mods.livingCostMult);
 
       // 1. Update Early-Life Habit Foundations (strongest during youth & teens)
       const youthWeight = age < 20 ? 0.048 : (age < 35 ? 0.015 : 0.004);
@@ -891,8 +1219,8 @@
       // 2. Foundation multipliers in adulthood (age >= 18)
       const pGainMult = age >= 18 ? (1.0 + 0.30 * state.physFound) : 1.0;
       const mGainMult = age >= 18 ? (1.0 + 0.30 * state.mentFound) : 1.0;
-      const pDecayPen = age >= 18 ? Math.max(0, -state.physFound * 1.65) : 0;
-      const mDecayPen = age >= 18 ? Math.max(0, -state.mentFound * 1.65) : 0;
+      const pDecayPen = (age >= 18 ? Math.max(0, -state.physFound * 1.65) : 0) + state.mods.physDecayMod;
+      const mDecayPen = (age >= 18 ? Math.max(0, -state.mentFound * 1.65) : 0) + state.mods.mentDecayMod;
 
       // 3. Shared-budget randomized impacts (m0 + m1 + m2 = 1.0)
       const m0 = state.sliders[0] / 100;
@@ -901,10 +1229,11 @@
 
       const dp = m0 * rand(13.5, 25.5) * pGainMult + m1 * rand(-6.0, 2.0) + m2 * rand(-11.5, -3.0);
       const dm = m0 * rand(-2.0, 6.0) + m1 * rand(13.5, 25.5) * mGainMult + m2 * rand(-11.5, -3.0);
-      const dw = m0 * scale * rand(-0.50, -0.15) + m1 * scale * rand(-0.15, 0.35) + m2 * scale * rand(1.80, 3.05);
+      const dw = m0 * scale * rand(-0.50, -0.15) + m1 * scale * rand(-0.15, 0.35) + m2 * scale * rand(1.80, 3.05) * state.mods.incomeMult;
 
-      // 4. Cumulative Wealth compounding
-      const investReturn = state.wealth > 0 ? state.wealth * 0.044 : state.wealth * 0.085;
+      // 4. Cumulative Wealth compounding (boosted if homeowner!)
+      const posRate = 0.044 + state.mods.investBonus;
+      const investReturn = state.wealth > 0 ? state.wealth * posRate : state.wealth * 0.085;
 
       // 5. Purely stat-driven aging & existential drag (ZERO random instant deaths!)
       let bp, bm;
@@ -917,39 +1246,11 @@
         bm = -9.0 - (age - 80) * 0.18;
       }
 
-      // 6. Random Lifetime Events
+      // 6. Smaller Random Lifetime Events (major crossroads now happen via Decision Popups!)
       let ep = 0, em = 0, ew = 0;
       let eventBanner = null;
 
-      if (!state.isMarried && age >= 22 && age <= 48 && Math.random() < 0.085) {
-        state.isMarried = true;
-        em += 16;
-        ew -= scale * 0.35;
-        eventBanner = {
-          tag: '💍 Married!',
-          tone: 'good',
-          text: "Married a real human! Huge mental boost, small hit to wealth. Even the AI officiant cried."
-        };
-      } else if (state.isMarried && state.kids < 3 && age >= 24 && age <= 45 && Math.random() < 0.085) {
-        state.kids += 1;
-        ep += 12;
-        em += 14;
-        ew -= scale * 1.15;
-        eventBanner = {
-          tag: `👶 Kid #${state.kids}!`,
-          tone: 'good',
-          text: "You had a kid! Massive boost to joy & toddler-chasing cardio, huge hit to your wallet."
-        };
-      } else if (!state.hasHouse && age >= 25 && age <= 58 && state.wealth > reqNext * 1.3 && Math.random() < 0.11) {
-        state.hasHouse = true;
-        em += 11;
-        ew -= scale * 0.90;
-        eventBanner = {
-          tag: '🏡 House!',
-          tone: 'good',
-          text: "Outbid an algorithm to buy a real house! Expensive, but you own actual dirt."
-        };
-      } else if (!state.hasPet && age >= 12 && age <= 65 && Math.random() < 0.055) {
+      if (!state.hasPet && age >= 12 && age <= 65 && Math.random() < 0.055) {
         state.hasPet = true;
         ep += 6;
         em += 11;
@@ -980,7 +1281,7 @@
           tone: 'good',
           text: "Your healthy youth built an athletic foundation that pays dividends into adulthood!"
         };
-      } else if (Math.random() < 0.19) {
+      } else if (Math.random() < 0.18) {
         const r = Math.random();
         if (r < 0.45) {
           const sev = 0.85 + (age / 72);
@@ -1028,10 +1329,10 @@
       state.ment = Math.min(100, Math.max(0, state.ment + dm + bm - mDecayPen + em));
       state.wealth = Math.round(state.wealth + investReturn + dw - living + ew);
 
-      // 8. Accumulate Fulfilling Life Score (0–100 pts/yr -> max 10,000)
+      // 8. Accumulate Fulfilling Life Score (capped at 100/yr -> max 10,000)
       const perfectWealthBench = Math.max(1000, requiredWealth(age + 1) * 1.8);
       const wNorm = Math.max(0, Math.min(1, state.wealth / perfectWealthBench));
-      const yrFulfill = (state.phys / 100 * 0.35 + state.ment / 100 * 0.35 + wNorm * 0.30) * 100;
+      const yrFulfill = Math.min(100, (state.phys / 100 * 0.35 + state.ment / 100 * 0.35 + wNorm * 0.30) * 100 + state.mods.fulfillBonus);
       state.fulfillment += yrFulfill;
 
       const nextAge = age + 1;
@@ -1060,9 +1361,15 @@
         return;
       }
 
-      // Start all 3 sliders back at 0 for the next year!
+      // Reset all 3 sliders to 0 for the next year
       state.sliders = [0, 0, 0];
       updateUI(eventBanner);
+
+      // Occasionally pop up a major lifelong decision at the start of the new year
+      const dec = getLifeDecision(state.age, eraIncomeScale(state.age));
+      if (dec) {
+        openDecisionModal(dec);
+      }
     }
 
     /* =====================================================================
@@ -1620,7 +1927,7 @@
     }
 
     /* =====================================================================
-       PERSISTENT GLOBAL SCOREBOARD (Firebase REST + Local Fallback)
+       PERSISTENT GLOBAL SCOREBOARD (Google Sheets Apps Script + Local Fallback)
        ===================================================================== */
     function getLocalScores() {
       try { return JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]'); }
@@ -1637,14 +1944,15 @@
     }
 
     async function fetchScores() {
-      if (!GLOBAL_DB_URL) {
+      if (!SHEETS_WEB_APP_URL) {
         return { mode: 'local', scores: getLocalScores() };
       }
       try {
-        const res = await fetch(`${GLOBAL_DB_URL.replace(/\/$/, '')}/scores.json`);
+        const res = await fetch(SHEETS_WEB_APP_URL, { redirect: 'follow' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
-        const list = data ? Object.values(data).filter(x => x && typeof x.fulfill === 'number') : [];
+        const list = Array.isArray(data) ? data.filter(x => x && typeof Number(x.fulfill) === 'number') : [];
+        list.forEach(x => { x.age = Number(x.age) || 0; x.fulfill = Number(x.fulfill) || 0; });
         list.sort((a, b) => b.fulfill - a.fulfill || b.age - a.age);
         return { mode: 'global', scores: list.slice(0, 20) };
       } catch (e) {
@@ -1658,17 +1966,18 @@
         name: name.trim() || 'Anonymous',
         age,
         fulfill: Math.round(fulfill),
-        date: today,
-        ts: Date.now()
+        date: today
       };
       // Always mirror locally too
       saveLocalScore(entry);
 
-      if (GLOBAL_DB_URL) {
+      if (SHEETS_WEB_APP_URL) {
         try {
-          await fetch(`${GLOBAL_DB_URL.replace(/\/$/, '')}/scores.json`, {
+          // Use text/plain to avoid CORS preflight with Google Apps Script
+          await fetch(SHEETS_WEB_APP_URL, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(entry)
           });
         } catch (e) {}
@@ -1686,7 +1995,7 @@
       if (badgeEl) {
         if (result.mode === 'global') badgeEl.textContent = '🌐 Global Live Scoreboard';
         else if (result.mode === 'local-fallback') badgeEl.textContent = '⚠️ Offline — Local Scores';
-        else badgeEl.textContent = '📱 Local Device (Add Firebase URL for Global)';
+        else badgeEl.textContent = '📱 Local Device (Add Google Sheets URL for Global)';
       }
       const scores = result.scores;
       if (!scores.length) {
@@ -1737,11 +2046,25 @@
         hasHouse: false,
         hasPet: false,
         hasCar: false,
+        hasDegree: false,
+        careerPath: null,
+        isBionic: false,
+        decided: {},
+        pendingDecision: false,
+        mods: {
+          incomeMult: 1.0,
+          livingCostMult: 1.0,
+          investBonus: 0.0,
+          physDecayMod: 0.0,
+          mentDecayMod: 0.0,
+          fulfillBonus: 0
+        },
         sliders: [0, 0, 0],
         gameOver: false,
         savedThisRun: false
       };
       endModal.classList.add('hidden');
+      decisionModal.classList.add('hidden');
       updateUI({
         tag: 'Age 0',
         tone: '',
