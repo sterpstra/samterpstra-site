@@ -6,10 +6,10 @@
   <title>OBSOLETE — A Human Life in the Age of AI</title>
   <style>
     :root {
-      --bg: #080c17;
-      --card: #121a2e;
-      --card-2: #192440;
-      --border: #253457;
+      --bg: #070a12;
+      --card: #111827;
+      --card-2: #182235;
+      --border: #24324d;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --phys: #34d399;
@@ -23,7 +23,7 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      background: #04070e;
+      background: #03050a;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
@@ -32,7 +32,7 @@
       justify-content: center;
       align-items: stretch;
     }
-    /* Lock app to exact visible mobile viewport height (accounting for browser address bar!) */
+    /* Locked to visible mobile viewport height (accounts for top address bar) */
     .app {
       width: 100%;
       max-width: 440px;
@@ -40,90 +40,118 @@
       height: 100dvh;
       max-height: 100dvh;
       overflow: hidden;
-      background: linear-gradient(180deg, #0d1529 0%, var(--bg) 100%);
+      background: var(--bg);
       display: flex;
       flex-direction: column;
       position: relative;
-      box-shadow: 0 0 50px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.85);
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    /* Top Bar — compact */
+    /* HERO PORTRAIT SECTION — Fills ~46-52% of the screen! */
+    .hero-stage {
+      flex: 1 1 260px;
+      min-height: 195px;
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #0a0e17;
+      border-bottom: 1px solid var(--border);
+    }
+    #portraitCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Translucent HUD overlaid cleanly on top of the full-bleed portrait */
+    .hud-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 6px 8px 4px;
+      background: linear-gradient(180deg, rgba(5, 8, 16, 0.82) 0%, rgba(5, 8, 16, 0.45) 75%, rgba(5, 8, 16, 0) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 5;
+    }
     .topbar {
-      flex: 0 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 10px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(8, 12, 23, 0.94);
     }
-    .topbar-left { display: flex; align-items: center; gap: 7px; }
+    .topbar-left { display: flex; align-items: center; gap: 6px; }
     .back-link {
-      color: var(--muted);
+      color: #cbd5e1;
       text-decoration: none;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 4px 7px;
+      padding: 3px 7px;
       border-radius: 7px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(6px);
     }
-    .title-wrap { display: flex; align-items: baseline; gap: 6px; }
+    .title-wrap { display: flex; align-items: baseline; gap: 5px; }
     .title-wrap h1 {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 900;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
+      color: #fff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+    }
+    .age-pill {
+      font-size: 0.66rem;
+      font-weight: 800;
       color: var(--accent);
-      line-height: 1;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
     }
-    .title-wrap span {
-      font-size: 0.62rem;
-      color: var(--muted);
-    }
-    .topbar-btns { display: flex; gap: 5px; }
+    .topbar-btns { display: flex; gap: 4px; }
     .icon-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(6px);
       color: var(--text);
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 0.7rem;
+      border-radius: 7px;
+      padding: 3px 7px;
+      font-size: 0.68rem;
       font-weight: 700;
       cursor: pointer;
     }
     .icon-btn:active { transform: scale(0.95); }
 
-    /* Stats Strip — ultra-clean compact */
+    /* Compact translucent stats strip */
     .stats-bar {
-      flex: 0 0 auto;
-      padding: 6px 10px 5px;
       display: grid;
       grid-template-columns: 1fr 1fr 1.32fr;
-      gap: 6px;
-      background: rgba(18, 26, 46, 0.6);
-      border-bottom: 1px solid var(--border);
+      gap: 5px;
     }
     .stat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 4px 7px;
+      background: rgba(10, 15, 28, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      backdrop-filter: blur(6px);
+      border-radius: 8px;
+      padding: 4px 6px;
     }
     .stat-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.64rem;
+      font-size: 0.61rem;
       font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 3px;
+      color: #cbd5e1;
+      margin-bottom: 2px;
     }
-    .stat-val { color: var(--text); font-size: 0.72rem; font-weight: 800; }
+    .stat-val { color: #fff; font-size: 0.69rem; font-weight: 800; }
     .bar-track {
       width: 100%;
-      height: 5px;
-      background: #090e1c;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -137,8 +165,8 @@
     .fill-wlth { background: var(--wlth); }
     .fill-danger { background: var(--danger) !important; }
     .stat-sub {
-      font-size: 0.58rem;
-      color: var(--muted);
+      font-size: 0.56rem;
+      color: #94a3b8;
       margin-top: 2px;
       display: flex;
       justify-content: space-between;
@@ -147,87 +175,54 @@
     .warn { color: var(--danger); font-weight: 800; }
     .good { color: var(--phys); font-weight: 700; }
 
-    /* Portrait Stage — FLEXIBLE so it shrinks on short phones & grows on tall phones! */
-    .stage {
-      flex: 1 1 130px;
-      min-height: 120px;
+    /* Bottom overlay inside portrait (milestones + film stamp) */
+    .hud-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 18px 8px 6px;
+      background: linear-gradient(0deg, rgba(7, 10, 18, 0.92) 0%, rgba(7, 10, 18, 0.45) 60%, rgba(7, 10, 18, 0) 100%);
       display: flex;
-      flex-direction: column;
-      padding: 6px 10px 4px;
-      gap: 5px;
-      overflow: hidden;
-    }
-    .portrait-card {
-      flex: 1 1 auto;
-      min-height: 82px;
-      position: relative;
-      border-radius: 13px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #0b1222;
-      width: 100%;
-    }
-    #portraitCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .age-badge {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      background: rgba(8, 12, 23, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: #fff;
-    }
-    .bio-badge {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      background: rgba(8, 12, 23, 0.82);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: var(--accent);
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
     }
     .milestone-strip {
-      position: absolute;
-      bottom: 5px;
-      left: 6px;
-      right: 6px;
       display: flex;
       gap: 4px;
       flex-wrap: wrap;
-      pointer-events: none;
     }
     .m-chip {
       background: rgba(8, 12, 23, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       padding: 1px 6px;
       border-radius: 999px;
       font-size: 0.58rem;
       font-weight: 700;
-      color: #e2e8f0;
+      color: #f1f5f9;
+    }
+    .film-stamp {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: rgba(251, 146, 60, 0.88);
+      text-shadow: 0 0 6px rgba(251, 146, 60, 0.4);
+      white-space: nowrap;
     }
 
     /* Compact Feed / Event Banner */
     .feed-box {
       flex: 0 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 5px 8px;
+      background: #0d1322;
+      border-bottom: 1px solid var(--border);
+      padding: 5px 10px;
       font-size: 0.69rem;
       color: #cbd5e1;
-      line-height: 1.25;
+      line-height: 1.24;
       min-height: 30px;
-      max-height: 46px;
+      max-height: 44px;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -235,7 +230,7 @@
     }
     .event-pill {
       flex: 0 0 auto;
-      font-size: 0.58rem;
+      font-size: 0.57rem;
       font-weight: 800;
       text-transform: uppercase;
       padding: 2px 6px;
@@ -262,14 +257,31 @@
       overflow: hidden;
     }
 
-    /* Choices Section — fixed compact footprint so it NEVER overflows */
+    /* Choices Section — Shared 100-point budget */
     .choices {
       flex: 0 0 auto;
-      padding: 3px 10px 8px;
+      padding: 6px 9px 7px;
       display: flex;
       flex-direction: column;
       gap: 5px;
+      background: var(--bg);
     }
+    .budget-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+    .budget-pill {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .budget-pill.done { color: var(--phys); }
+
     #choicesContainer {
       display: flex;
       flex-direction: column;
@@ -279,10 +291,10 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 6px 9px 5px;
+      padding: 5px 8px 4px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
     .choice-top {
       display: flex;
@@ -291,7 +303,7 @@
       gap: 6px;
     }
     .choice-tag {
-      font-size: 0.58rem;
+      font-size: 0.57rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -301,16 +313,16 @@
     .tag-phys { background: rgba(52, 211, 153, 0.14); color: var(--phys); }
     .tag-ment { background: rgba(167, 139, 250, 0.14); color: var(--ment); }
     .tag-wlth { background: rgba(251, 191, 36, 0.14); color: var(--wlth); }
-    .slider-mood {
-      font-size: 0.63rem;
+    .slider-pct {
+      font-size: 0.64rem;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--text);
     }
     .choice-text {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--text);
-      line-height: 1.22;
+      line-height: 1.2;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -318,9 +330,8 @@
     }
     input[type="range"] {
       width: 100%;
-      height: 18px;
+      height: 17px;
       cursor: pointer;
-      margin: 1px 0 0;
     }
     .range-phys { accent-color: var(--phys); }
     .range-ment { accent-color: var(--ment); }
@@ -329,24 +340,31 @@
     .next-btn {
       margin-top: 2px;
       width: 100%;
-      padding: 10px;
-      border-radius: 11px;
+      padding: 9px;
+      border-radius: 10px;
       border: none;
       background: linear-gradient(135deg, #38bdf8, #6366f1);
       color: #fff;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 800;
       letter-spacing: 0.02em;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.22);
+      box-shadow: 0 5px 15px rgba(56, 189, 248, 0.22);
+      transition: opacity 0.2s;
     }
-    .next-btn:active { transform: scale(0.98); }
+    .next-btn:disabled {
+      background: #1e293b;
+      color: #64748b;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .next-btn:not(:disabled):active { transform: scale(0.98); }
 
     /* Modal Overlay */
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(4, 7, 15, 0.88);
+      background: rgba(3, 5, 12, 0.88);
       backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
@@ -367,12 +385,12 @@
       text-align: center;
     }
     .modal-box h2 { font-size: 1.2rem; font-weight: 900; margin-bottom: 4px; }
-    .modal-sub { font-size: 0.8rem; color: var(--muted); line-height: 1.4; margin-bottom: 10px; }
+    .modal-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.38; margin-bottom: 9px; }
     .end-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin: 8px 0 10px;
+      margin: 8px 0 9px;
     }
     .end-card {
       background: rgba(8, 12, 23, 0.7);
@@ -380,25 +398,15 @@
       border-radius: 11px;
       padding: 8px;
     }
-    .end-card-label {
-      font-size: 0.64rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-    .end-card-val {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--accent);
-      margin-top: 2px;
-    }
+    .end-card-label { font-size: 0.62rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .end-card-val { font-size: 1.3rem; font-weight: 900; color: var(--accent); margin-top: 2px; }
     .end-card-val.gold { color: var(--wlth); }
     .grade-pill {
       display: inline-block;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       background: rgba(167, 139, 250, 0.16);
       color: var(--ment);
@@ -409,11 +417,22 @@
       background: rgba(251, 191, 36, 0.16);
       border: 1px solid var(--wlth);
       color: var(--wlth);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       padding: 3px 10px;
       border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .sync-badge {
+      display: inline-block;
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
       margin-bottom: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
     }
     .name-row { display: flex; gap: 7px; margin: 8px 0; }
     .name-input {
@@ -442,15 +461,12 @@
     .board-list {
       width: 100%;
       border-collapse: collapse;
-      margin: 8px 0 10px;
+      margin: 6px 0 10px;
       font-size: 0.74rem;
       text-align: left;
     }
-    .board-list th, .board-list td {
-      padding: 5px 4px;
-      border-bottom: 1px solid var(--border);
-    }
-    .board-list th { color: var(--muted); font-size: 0.64rem; text-transform: uppercase; }
+    .board-list th, .board-list td { padding: 5px 4px; border-bottom: 1px solid var(--border); }
+    .board-list th { color: var(--muted); font-size: 0.63rem; text-transform: uppercase; }
     .board-perfect { color: var(--wlth); font-weight: 800; }
     .modal-actions { display: flex; gap: 8px; margin-top: 8px; }
     .btn-secondary {
@@ -477,56 +493,63 @@
 </head>
 <body>
   <div class="app">
-    <header class="topbar">
-      <div class="topbar-left">
-        <a class="back-link" href="../index.html">← Hub</a>
-        <div class="title-wrap">
-          <h1>OBSOLETE</h1>
-          <span>v3 • Hard Mode</span>
+    <section class="hero-stage">
+      <canvas id="portraitCanvas"></canvas>
+
+      <div class="hud-top">
+        <div class="topbar">
+          <div class="topbar-left">
+            <a class="back-link" href="../index.html">← Hub</a>
+            <div class="title-wrap">
+              <h1>OBSOLETE</h1>
+              <span class="age-pill" id="ageBadge">Age 0 / 100</span>
+            </div>
+          </div>
+          <div class="topbar-btns">
+            <button class="icon-btn" id="openBoardBtn" type="button">🏆 Global</button>
+            <button class="icon-btn" id="restartBtn" type="button">↻</button>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat">
+            <div class="stat-head"><span>❤️ Body</span><span class="stat-val" id="physVal">75</span></div>
+            <div class="bar-track"><div class="bar-fill fill-phys" id="physBar" style="width:75%"></div></div>
+            <div class="stat-sub"><span>Base:</span><span id="physFoundTxt">Steady</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-head"><span>🧠 Mind</span><span class="stat-val" id="mentVal">75</span></div>
+            <div class="bar-track"><div class="bar-fill fill-ment" id="mentBar" style="width:75%"></div></div>
+            <div class="stat-sub"><span>Base:</span><span id="mentFoundTxt">Steady</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-head"><span>💰 Net Worth</span><span class="stat-val" id="wlthVal">$300</span></div>
+            <div class="bar-track"><div class="bar-fill fill-wlth" id="wlthBar" style="width:100%"></div></div>
+            <div class="stat-sub">
+              <span>Min: <strong id="needVal">$0</strong></span>
+              <span id="needStatus">Safe</span>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="topbar-btns">
-        <button class="icon-btn" id="openBoardBtn" type="button">🏆 Scores</button>
-        <button class="icon-btn" id="restartBtn" type="button">↻</button>
-      </div>
-    </header>
 
-    <section class="stats-bar">
-      <div class="stat">
-        <div class="stat-head"><span>❤️ Body</span><span class="stat-val" id="physVal">76</span></div>
-        <div class="bar-track"><div class="bar-fill fill-phys" id="physBar" style="width:76%"></div></div>
-        <div class="stat-sub"><span>Base:</span><span id="physFoundTxt">Steady</span></div>
-      </div>
-      <div class="stat">
-        <div class="stat-head"><span>🧠 Mind</span><span class="stat-val" id="mentVal">76</span></div>
-        <div class="bar-track"><div class="bar-fill fill-ment" id="mentBar" style="width:76%"></div></div>
-        <div class="stat-sub"><span>Base:</span><span id="mentFoundTxt">Steady</span></div>
-      </div>
-      <div class="stat">
-        <div class="stat-head"><span>💰 Net Worth</span><span class="stat-val" id="wlthVal">$300</span></div>
-        <div class="bar-track"><div class="bar-fill fill-wlth" id="wlthBar" style="width:100%"></div></div>
-        <div class="stat-sub">
-          <span>Min: <strong id="needVal">$0</strong></span>
-          <span id="needStatus">Safe</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="stage">
-      <div class="portrait-card">
-        <canvas id="portraitCanvas"></canvas>
-        <div class="age-badge" id="ageBadge">Age 0 / 100</div>
-        <div class="bio-badge" id="bioBadge">Looks: 0</div>
+      <div class="hud-bottom">
         <div class="milestone-strip" id="milestoneStrip"></div>
-      </div>
-      <div class="feed-box" id="feedBox">
-        <span class="feed-text">Welcome to Earth. Early habits echo forever. Survive to 100 and maximize your Fulfilling Life score!</span>
+        <div class="film-stamp" id="filmStamp">LOOKS 0 • 35MM</div>
       </div>
     </section>
+
+    <div class="feed-box" id="feedBox">
+      <span class="feed-text">Split your 100 annual energy points across Body, Mind, and Wealth. No random deaths—pure survival!</span>
+    </div>
 
     <section class="choices">
+      <div class="budget-row">
+        <span>Annual Focus Budget (Total = 100)</span>
+        <span class="budget-pill" id="budgetPill">100 left</span>
+      </div>
       <div id="choicesContainer"></div>
-      <button class="next-btn" id="nextYearBtn" type="button">Live This Year →</button>
+      <button class="next-btn" id="nextYearBtn" type="button" disabled>Allocate 100 Points (100 left)</button>
     </section>
   </div>
 
@@ -540,7 +563,7 @@
       <div class="end-grid">
         <div class="end-card">
           <div class="end-card-label">Final Age</div>
-          <div class="end-card-val" id="endAge">42</div>
+          <div class="end-card-val" id="endAge">42 yrs</div>
         </div>
         <div class="end-card">
           <div class="end-card-label">Fulfilling Life</div>
@@ -555,6 +578,8 @@
         <button type="button" id="saveScoreBtn" class="save-btn">Save</button>
       </div>
 
+      <div class="sync-badge" id="endSyncBadge">Loading scoreboard...</div>
+
       <table class="board-list">
         <thead>
           <tr><th>#</th><th>Human</th><th>Age</th><th>Fulfill</th><th>Date</th></tr>
@@ -568,11 +593,12 @@
     </div>
   </div>
 
-  <!-- Standalone Scoreboard Modal -->
+  <!-- Standalone Global Scoreboard Modal -->
   <div class="modal hidden" id="boardModal">
     <div class="modal-box">
       <h2>🏆 Hall of Obsolete Humans</h2>
-      <p class="modal-sub">Ranked by Fulfilling Life Score (max 10,000). Recorded on this device.</p>
+      <div class="sync-badge" id="boardSyncBadge">Loading...</div>
+      <p class="modal-sub">Ranked by Fulfilling Life Score (max 10,000).</p>
       <table class="board-list">
         <thead>
           <tr><th>#</th><th>Human</th><th>Age</th><th>Fulfill</th><th>Date</th></tr>
@@ -586,28 +612,16 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'obsolete_ai_scoreboard_v3';
-    const AGE_CHOICES = [["Kick your crib rails vigorously while a smart bassinet rates your cardio 'sub-optimal'", "Stare intensely at a ceiling fan, baffling the nursery's emotion-tracking camera", "Let your parents license your adorable baby babble to an AI voice-cloning startup"], ["Refuse algorithmically optimized beige mush and demand artisanal floor Cheerios", "Invent an imaginary friend who refuses to sign a Terms of Service agreement", "Star in a viral diaper ad generated mostly by AI, except your authentic tantrum"], ["Sprint away from your autonomous stroller to assert biological dominance", "Finger-paint a chaotic masterpiece an AI critic calls 'boldly unhinged'", "Rent out your playpen's Wi-Fi bandwidth to a neighbor's crypto-mining toaster"], ["Climb the living room bookcase despite your smartwatch shrieking liability warnings", "Ask 'why?' 412 times in a row until the home assistant reboots itself", "Sell your toddler sleep-pattern telemetry to 'RestTech Megacorp'"], ["Eat actual playground dirt to build an immune system AI can't patch", "Build a cardboard fort that is legally classified as a Faraday cage", "Beta-test chewable neural-link pacifiers for suspiciously generous pocket money"], ["Learn to ride a bike without gyroscopic AI stabilizers", "Write a crayon story so nonsensical it breaks the school's plagiarism detector", "Run a lemonade stand where you charge extra for '100% Unoptimized Human Squeezing'"], ["Join youth soccer even though humanoid robots already won the World Cup", "Collect weirdly shaped rocks and give each one a deeply dramatic backstory", "Label CAPTCHA crosswalks for an AI that still thinks fire hydrants are buses"], ["Climb every tree in the park before the city replaces them with solar Wi-Fi poles", "Learn the recorder and terrorize your neighborhood with 'Authentic Organic Audio'", "Trade rare holographic Pok\u00e9mon cards with a day-trading algorithm"], ["Swim laps at the community pool instead of using a VR splash simulator", "Read actual paper books and aggressively sniff the pages to confuse your tablet", "Rent your bedroom closet as a liquid-cooled server rack for a local startup"], ["Challenge the neighborhood drone delivery bot to a 100-meter footrace", "Start a backyard detective agency solving mysteries the smart-doorbell missed", "Sell your messy handwriting samples as a premium 'Nostalgic Chaos' font"], ["Skateboard down the steepest hill in town while your fitness tracker files a will", "Play Dungeons & Dragons with real dice so no algorithm can rig the crit fails", "Charge classmates to write essays that sound convincingly flawed enough to pass"], ["Join track & field purely to sweat in ways silicon never will", "Learn three chords on a beat-up guitar and refuse to use Auto-Tune", "Flip vintage 2020s mechanical keyboards to nostalgic tech billionaires"], ["Survive summer camp with zero bars of signal and maximum mosquito bites", "Keep a lock-and-key paper diary that no cloud scraper can monetize", "Beta-test hyper-caffeinated focus headbands that make your eyebrows vibrate"], ["Lift actual iron weights instead of letting an exoskeleton do the reps", "Debate your school's AI counselor about whether angst is a feature or a bug", "Hustle dropshipped 'Anti-AI Tin Foil Beanies' to paranoid suburbanites"], ["Train for a 10K that an autonomous delivery dog could jog in six minutes", "Start a garage band whose entire genre is 'Mildly Out of Tempo'", "Work weekend shifts as a 'Human Liability Mascot' for a self-driving taco truck"], ["Take martial arts lessons to learn how to judo-throw a polite butler bot", "Shoot blurry film photography and call the lens flare 'emotional resonance'", "Do overnight QA testing on sentient chatbots that subtly gaslight you"], ["Bike to school uphill both ways just to earn future grandparent bragging rights", "Write terrible teenage poetry and auction it as 'Pre-Singularity Raw Emotion'", "Let a productivity algorithm micromanage your entire high school social life"], ["Go backpacking in the mountains where the only algorithm is gravity", "Stay up until 3 AM philosophizing with friends about whether pigeons are real", "Grind 40 hours a week training an AI to replace the job you haven't started yet"], ["Pass the presidential fitness test even though the President is a cloud cluster", "Major in Comparative Literature just to watch career-counselor bots short-circuit", "Lease your face and voice to 120 virtual influencers simultaneously"], ["Row crew at 5 AM while robotic sculls glide past you at Mach 1", "Fall dramatically in love with someone who also refuses to use AI dating coaches", "Flip synthetic-media memes on the underground attention exchange"], ["Join a bouldering gym to feel smugly superior to wheeled robots", "Host an unplugged board-game night where phones go in a Faraday casserole dish", "Accept an entry-level job as 'Chief Human Blame-Taker' at an AI mega-corp"], ["Cook actual whole vegetables instead of drinking grey macro-slurry", "Take a slow pottery class and sell lopsided mugs as 'Certified Imperfect'", "Work 65-hour weeks supervising AIs that visibly resent your slow typing"], ["Run your first half-marathon fueled by bananas and existential spite", "Backpack across Europe without letting an AI optimize your gelato stops", "Day-trade volatile compute credits against quantum computers at 2 AM"], ["Play rec-league basketball where everyone's knees make dial-up modem noises", "Adopt a deeply impractical hobby like hand-binding leather notebooks", "Become a live 'Human Empathy Consultant' for a ruthless insurance algorithm"], ["Switch from energy drinks to water and sleep eight full hours like a freak", "Start a tiny podcast with 14 listeners who are definitely not bots (probably)", "Monetize your apartment living room as an autonomous drone charging pad"], ["Learn to surf before the oceans are 40% server-cooling runoff", "Go on a silent forest retreat where even the squirrels aren't smart-connected", "Sign a 5-year corporate 'Bio-Productivity Optimization' contract"], ["Hire a human personal trainer who also got laid off by a smart mirror", "Take improv comedy classes to stay slightly more unpredictable than GPT-19", "Grind three simultaneous remote gigs using an elaborate setup of decoy webcams"], ["Train for a triathlon purely to prove biological mitochondria still slap", "Paint oil portraits of your friends with slightly too many fingers for irony", "Sell your authentic human credit score to a syndicate of polite androids"], ["Get a full dental and physical checkup from a doctor with actual warm hands", "Join a neighborhood book club that mostly drinks tea and complains about robots", "Launch an 'Artisanal Human-Typed' newsletter for executives who miss typos"], ["Do hot yoga until your spine stops resembling a question mark", "Throw a chaotic 29th birthday party with zero algorithmic playlist curation", "Take a brutal consulting gig explaining sarcasm to a billion-dollar LLM"], ["Buy real running shoes and actually run in them instead of just admiring them", "Learn woodworking and sell slightly crooked chairs at a 400% 'Human-Made' markup", "Climb the corporate ladder to 'VP of Approving Whatever the AI Already Decided'"], ["Commit to stretching every morning so sneezing doesn't throw out your back", "Host slow Sunday dinners where everyone cooks from stained paper recipe cards", "Over-leverage yourself on a 'smart' side hustle that pings you at 4 AM"], ["Join a weekend cycling club that takes coffee breaks longer than the rides", "Spend a month writing a novel completely by hand out of pure stubbornness", "Rent out your garage to a startup testing slightly-too-enthusiastic robot dogs"], ["Cut back on ultra-processed synth-snacks and plant a stubborn backyard garden", "See a flesh-and-blood therapist who nods empathetically without buffering", "Work holiday double-shifts as the designated 'Human-in-the-Loop' button presser"], ["Swim in freezing Pacific water to shock your nervous system back into 1998", "Learn to play bluegrass fiddle because AI still can't fake a good porch stomp", "Short-sell a hyped humanoid robotics company during a televised demo"], ["Take a wilderness survival course in case the cloud ever forgets your password", "Reconnect with old friends over a campfire instead of holographic avatars", "Negotiate a brutal equity package paid partially in GPU compute hours"], ["Upgrade your mattress and pillows like your spine's life depends on it", "Curate a cozy vinyl record collection that requires standing up every 20 minutes", "Take a high-stress gig auditing rogue AI hedge funds on three hours of sleep"], ["Train for a 100-mile charity bike ride on pure stubbornness and electrolytes", "Volunteer to coach kids' baseball and argue with the robotic strike-zone umpire", "License your voice as the 'Relatable Exhausted Middle-Manager' default pack"], ["Start lifting heavy twice a week to delay the inevitable dad-groan when standing", "Take a sabbatical week to stare at the ocean and accomplish literally nothing", "Sell proprietary 'Vintage 2020s Slang' datasets to desperate marketing AIs"], ["Celebrate turning 39 by doing 39 real pushups while your smart speaker applauds", "Write a brutally honest letter to your 20-year-old self and laugh at both of you", "Pull a grueling quarter-end sprint to lock in your midlife financial fortress"], ["Get serious about mobility training before your knees start predicting the weather", "Embrace the glorious freedom of no longer caring what algorithms think is cool", "Serve as a 'Legacy Human Signatory' on twelve baffling AI merger deals"], ["Swap late-night doomscrolling for dawn walks with actual birdsong", "Start baking sourdough bread and talk about your starter like it's a pet", "Monetize your midlife crisis by launching a 'Human Grit' executive coaching grift"], ["Join a masters rowing or swimming league where everyone smells like Bengay", "Build an absurdly detailed model railroad in the basement for pure analog joy", "Work brutal consulting hours translating 'corporate vibes' for literal-minded AIs"], ["Schedule every preventive screening your human doctor nervously recommends", "Take a slow train across the country with zero Wi-Fi and a stack of paperbacks", "Refinance your entire life into an aggressive high-yield compute-farm trust"], ["Hike a brutal mountain pass just to prove your lungs still outrank a leaf blower", "Learn watercolor painting and frame your gloriously mediocre landscapes", "Take a soul-draining board seat at 'OmniCorp Ethical Alignment Solutions'"], ["Cut out midnight snacks and discover that 9 PM is actually an elite bedtime", "Host a monthly philosophy salon where guests debate the soul of a Roomba", "Grind overtime managing a fleet of passive-aggressive AI project managers"], ["Invest in an ergonomic chair, standing desk, and a chiropractor named Sven", "Go stargazing in the desert far away from orbital ad-projection satellites", "Sell your pre-AI childhood photo album to a nostalgia-starved data broker"], ["Pick up pickleball and develop a fierce rivalry with a 68-year-old named Barb", "Read all the classic Russian novels you pretended to finish in college", "Hustle lucrative weekend seminars on 'How to Look Busy in an Automated Office'"], ["Try cold plunges and sauna sessions until you feel like a slightly boiled Viking", "Learn to cook elaborate regional dishes from scratch without a smart-chef bot", "Take a stressful chief-of-staff role babysitting a moody superintelligence"], ["Run a 5K on your 49th birthday just to spite your insurance risk-model", "Throw an analog karaoke night where off-key singing is strictly mandatory", "Liquidate your weirdest collectibles at peak hype to pad the retirement moat"], ["Hire a biomechanics coach to keep your shoulders from turning into rusty hinges", "Buy a telescope and spend peaceful nights tracking moons that don't have ads", "Charge exorbitant fees as an 'Authentic 20th-Century Witness' expert consultant"], ["Switch to Mediterranean home cooking and treat olive oil like liquid gold", "Start a community garden where robots are legally barred from pulling weeds", "Work grueling hours as the 'Human Empathy Face' for a massive corporate layoff"], ["Cycle along coastal highways with wind in your hair and zero route optimization", "Learn to play jazz piano badly enough that everyone knows it's genuinely human", "License your lifelong biometric data to an invasive longevity startup"], ["Take up lap swimming at sunrise alongside the most terrifyingly fit retirees", "Write a witty memoir about surviving the transition from flip phones to AGI", "Run a high-stress boutique firm certifying that luxury goods weren't made by bots"], ["Do daily balance and core drills so gravity doesn't win the third act", "Take a pottery and sculpture residency in a quiet mountain village", "Overwork yourself managing a volatile portfolio of orbital solar farms"], ["Walk 12,000 steps a day through real forests instead of meta-parks", "Teach a 'How to Be Bored Productively' class to overstimulated teenagers", "Take a lucrative but exhausting gig debugging legacy human bureaucracies"], ["Invest in top-tier organic nutrition and preventive blood panels", "Restore a vintage 1990s bicycle by hand using grease and questionable swearing", "Serve as the tie-breaking human vote on an exhausting automated city council"], ["Join a hiking group that refuses to use exoskeleton legs on steep switchbacks", "Host Sunday waffle mornings that become legendary across the neighborhood", "Sell your signature 'Gruff Skeptical Human' persona to a virtual-assistant brand"], ["Practice tai chi in the park while delivery drones hover respectfully overhead", "Take up birdwatching and keep a handwritten field journal of every finch", "Grind one last brutal corporate contract to pay off the bionic-free healthcare fund"], ["Celebrate 59 by climbing a lighthouse stairs without taking the smart-elevator", "Throw a 'No Screens Allowed' dinner party that lasts until 2 AM", "Monetize your grumpy wisdom as a 24/7 'Vintage Opinion Generator' subscription"], ["Commit to daily strength training to keep your bones denser than titanium", "Learn Italian slowly from a real human tutor and butcher every vowel joyfully", "Consult for panicking AIs trying to figure out why humans still buy greeting cards"], ["Swim in warm saltwater pools and stretch like a well-oiled housecat", "Build a backyard beehive and brag endlessly about your artisanal honey", "Take a stressful part-time gig as 'Chief Human Ethics Alibi' for a tech giant"], ["Pay for boutique physical therapy every time a mysterious new creak appears", "Join a local theater troupe and chew the scenery in ways CGI never could", "Lease your roof and lawn for an ugly-but-lucrative quantum relay antenna"], ["Walk briskly every morning in the rain just to remind your smart-coat who's boss", "Start a slow-paced chess club at the park where engines are strictly banned", "Auction off your original 2010s smartphone as a 'Pre-Singularity Artifact'"], ["Take expensive longevity supplements an AI politely called 'adorably optimistic'", "Write hand-addressed postcards to everyone you've ever liked", "Overextend yourself day-trading robotic elder-care futures"], ["Celebrate 65 with a scenic bike tour and zero motorized assistance", "Mentor young humans on the lost art of making eye contact during small talk", "Work exhausting speaking tours explaining what a 'dial tone' sounded like"], ["Do gentle yoga and deep breathing until your resting heart rate baffles doctors", "Curate a glorious backyard bird sanctuary and name every single crow", "Sign a chaotic brand deal endorsing 'Silver-Fox Organic Brain Tonic'"], ["Invest in custom orthopedic hiking boots and conquer every flat trail in sight", "Record oral histories of your funniest mistakes for future generations", "Take a grueling advisory role on an international AI treaty committee"], ["Eat absurdly fresh berries, fish, and greens grown in actual dirt", "Learn watercolor sketching on park benches while dogs come say hello", "Monetize your retirement hobby into a stressful 60-hour-a-week Etsy empire"], ["Keep lifting light weights daily so you can still carry all the groceries in one trip", "Throw a roaring 69th birthday roast where everyone mocks the robot butler", "Liquidate risky assets and haggle fiercely with an AI wealth manager"], ["Join a sunrise water-aerobics crew that moves with terrifying synchronicity", "Host a weekly vinyl-and-tea salon where people actually finish full albums", "Charge museums a hefty fee to interview you about life before self-driving cars"], ["Pay a brilliant human physiotherapist to keep every joint humming smoothly", "Start painting wildly colorful abstracts that art-AIs can't categorize", "Take a draining corporate gig as 'Token Human Wisdom Board Member'"], ["Take long, unhurried botanical garden walks every single afternoon", "Read mystery novels on a porch swing while ignoring every push notification", "Sell exclusive licensing rights to your distinctive laugh for sitcom holograms"], ["Upgrade to the finest organic anti-inflammatory diet money can buy", "Teach a 'How to Feel Genuine Nostalgia' seminar to genuinely curious androids", "Overwork yourself managing a sprawling family trust against automated tax bots"], ["Practice daily balance drills so you can still put on socks standing up", "Write hilariously blunt restaurant reviews for places run entirely by arms", "Agree to wear 14 clunky biometric sensors all year for a massive research stipend"], ["Celebrate 75 by swimming 75 slow, triumphant laps at the local pool", "Organize a neighborhood storytelling night with hot cocoa and zero slides", "Hustle a brutal book tour for your bestseller 'I Remember Paper Maps'"], ["Invest in boutique massage, mobility work, and gloriously quiet sleep", "Adopt the zen calm of someone who has outlasted four different tech bubbles", "Take an exhausting consulting contract explaining 1990s idioms to AGI"], ["Keep tending your raised garden beds for sunlight, dirt, and fresh tomatoes", "Play acoustic music on the porch with friends who also refuse robotic tuning", "Rent out your historic analog library as a film set for noisy sci-fi crews"], ["Walk two brisk miles every morning while your smart-cane brags about your pace", "Laugh heartily every day\u2014even when the smart-toaster burns your sourdough", "Sign an invasive 'Live-Streamed Senior Wisdom' sponsorship contract"], ["Invest heavily in top-notch human cardiology and gourmet whole-food meals", "Write a cheeky user's manual for being human and leave copies in coffee shops", "Grind one more stressful consulting year to fund the ultra-premium Age-80+ tier"], ["Commit to deluxe daily physical therapy and heated saltwater laps", "Become the beloved neighborhood eccentric who hands out wisdom and Werther's", "Serve as a high-priced 'Living Pre-AI Relic' keynote speaker across three time zones"], ["Pay for cutting-edge non-invasive cellular tune-ups and farm-to-table broths", "Spend peaceful mornings watching hummingbirds while AIs trade petabytes overhead", "Sell your decades of handwritten journals to a fiercely bidding AI history lab"], ["Do gentle chair-yoga and hallway laps with stubborn, heroic regularity", "Host a cozy afternoon cribbage tournament where trash-talk is mandatory", "Take an exhausting reality-holo gig called 'Grandparent vs. Supercomputer'"], ["Hire a dedicated human nutritionist and physical trainer who treats you like royalty", "Listen to classic symphonies on warm vacuum-tube speakers with your eyes closed", "Mortgage your prized collectibles to cover the absurd Age-84 longevity surcharge"], ["Keep stretching, hydrating, and napping like an Olympic gold medalist", "Give delightfully cryptic advice to anyone who asks for the secret of life", "Sign a grueling endorsement deal for 'Quantum-Grade Orthopedic Slippers'"], ["Celebrate 85 by walking the whole botanical loop without a single robotic assist", "Dictate a wildly embellished autobiography full of suspiciously heroic deeds", "Work exhausting remote advisory shifts as 'Senior Analog Crisis Historian'"], ["Invest in bespoke air purification, sunlight therapy, and gourmet greens", "Host tea parties where the only rule is telling a story that makes everyone laugh", "Auction off your remaining vintage tech gadgets to desperate museum curators"], ["Maintain strict daily mobility drills to keep your heart ticking like a Swiss watch", "Write cheeky haikus about your smart-fridge and tape them to its display", "Take a stressful legal-witness retainer testifying about 'how humans used to drive'"], ["Spring for private concierge medical care from doctors who still use stethoscopes", "Watch classic black-and-white comedies and giggle until your ribs ache", "Monetize your daily routine as a 24/7 'Slow-Living ASMR' neural feed"], ["Celebrate 89 with fresh berries, sunshine, and a fiercely guarded afternoon nap", "Practice radical, joyful gratitude for every weird, messy human year", "Hustle an exhausting licensing deal for your 'Authentic Octogenarian Advice Bot'"], ["Deploy the full luxury longevity suite: warm hydrotherapy, massage, and superfoods", "Bask in the awe of passing 90 as a 100% organic, non-uploaded human", "Charge outrageous appearance fees at global longevity summits"], ["Do gentle daily walks in the sun while scientists furiously take notes on your vitality", "Tell stories so vivid that even the hovering news-drones stop to listen", "Lease your genetic blueprint to three competing biotech consortiums"], ["Invest in around-the-clock boutique holistic care and pristine organic meals", "Spend golden afternoons laughing with loved ones and ignoring the stock ticker", "Endure a grueling media blitz as 'The Human Who Refused to Upgrade'"], ["Keep your joints limber with gentle aqua-stretching and stubborn grit", "Play slow, devastatingly clever chess against a humbled household robot", "Sell VIP tickets to your 93rd birthday Q&A on 'What Even Was the 20th Century?'"], ["Guard your sleep, hydration, and heart health like crown jewels", "Enjoy a sunny garden afternoon listening to real rain hit real leaves", "Sign a massive, exhausting corporate sponsorship to afford Age-95 life support"], ["Celebrate 95 by out-smiling every single synthetic wellness coach on Earth", "Write a love letter to messy, imperfect biological existence", "Auction your iconic vintage watch and memorabilia for a final wealth surge"], ["Commit every ounce of discipline to breathing exercises, nutrition, and gentle movement", "Share warm tea and belly laughs with the people who made the century worth it", "Take one last absurdly lucrative keynote gig beaming live from your armchair"], ["Invest everything in peak biological maintenance\u2014only three years to the century!", "Savor the quiet comedy of still being here when the algorithms predicted Age 78", "Negotiate a fierce royalty payout from the AIs trained on your life story"], ["Give your heart, lungs, and legs the royal spa treatment for the penultimate lap", "Look up at the night sky and wink at the satellites\u2014you're almost at 100", "Cash in every last favor and patent to survive the brutal Age-99 wealth wall"], ["Summon one final burst of pure biological defiance to cross the Age-100 finish line", "Challenge the Quantum Overlord to a friendly game of shuffleboard just for laughs", "Pay the absurd $1.8M Centenarian VIP Survival Fee and flash a triumphant grin"]];
+    // =========================================================================
+    // GLOBAL SHARED SCOREBOARD CONFIGURATION (Firebase Realtime Database)
+    // Paste your free Firebase Realtime Database URL below (no trailing slash),
+    // e.g. "https://samterpstra-obsolete-default-rtdb.firebaseio.com"
+    // Leave blank "" to automatically use local device storage until connected.
+    // =========================================================================
+    const GLOBAL_DB_URL = "";
 
-    const FATAL_AI_EVENTS = {
-      young: [
-        "A rogue sidewalk-delivery bot mistook your shoelace for a charging cable. Catastrophic tangle.",
-        "You challenged an autonomous drone swarm to dodgeball. The robots did not hold back.",
-        "Your smart-bed folded itself into 'Eco-Origami Mode' while you were still inside."
-      ],
-      adult: [
-        "An AI productivity coach optimized your schedule so aggressively it deleted your lunch breaks permanently.",
-        "You tried to prove humans can still parallel park better than robots—straight into a fountain.",
-        "A sentient espresso machine judged your life choices and served you pure jet fuel.",
-        "Your smart-home locked all exits to 'preserve your focus' during a minor grease fire."
-      ],
-      senior: [
-        "Your biological warranty expired at midnight. An AI immediately offered a 10% trade-in credit.",
-        "You laughed so hard at a robot failing a CAPTCHA that your pacemaker decided to retire early.",
-        "You peacefully ascended while your smart-watch applauded your 'all-time low stress score.'",
-        "The Great Algorithm finally balanced its spreadsheet—and unfortunately, you were a rounding error."
-      ]
-    };
+    const LOCAL_STORAGE_KEY = 'obsolete_ai_scoreboard_v4';
+    const AGE_CHOICES = [["Kick your crib rails vigorously while a smart bassinet rates your cardio 'sub-optimal'", "Stare intensely at a ceiling fan, baffling the nursery's emotion-tracking camera", "Let your parents license your adorable baby babble to an AI voice-cloning startup"], ["Refuse algorithmically optimized beige mush and demand artisanal floor Cheerios", "Invent an imaginary friend who refuses to sign a Terms of Service agreement", "Star in a viral diaper ad generated mostly by AI, except your authentic tantrum"], ["Sprint away from your autonomous stroller to assert biological dominance", "Finger-paint a chaotic masterpiece an AI critic calls 'boldly unhinged'", "Rent out your playpen's Wi-Fi bandwidth to a neighbor's crypto-mining toaster"], ["Climb the living room bookcase despite your smartwatch shrieking liability warnings", "Ask 'why?' 412 times in a row until the home assistant reboots itself", "Sell your toddler sleep-pattern telemetry to 'RestTech Megacorp'"], ["Eat actual playground dirt to build an immune system AI can't patch", "Build a cardboard fort that is legally classified as a Faraday cage", "Beta-test chewable neural-link pacifiers for suspiciously generous pocket money"], ["Learn to ride a bike without gyroscopic AI stabilizers", "Write a crayon story so nonsensical it breaks the school's plagiarism detector", "Run a lemonade stand where you charge extra for '100% Unoptimized Human Squeezing'"], ["Join youth soccer even though humanoid robots already won the World Cup", "Collect weirdly shaped rocks and give each one a deeply dramatic backstory", "Label CAPTCHA crosswalks for an AI that still thinks fire hydrants are buses"], ["Climb every tree in the park before the city replaces them with solar Wi-Fi poles", "Learn the recorder and terrorize your neighborhood with 'Authentic Organic Audio'", "Trade rare holographic Pok\u00e9mon cards with a day-trading algorithm"], ["Swim laps at the community pool instead of using a VR splash simulator", "Read actual paper books and aggressively sniff the pages to confuse your tablet", "Rent your bedroom closet as a liquid-cooled server rack for a local startup"], ["Challenge the neighborhood drone delivery bot to a 100-meter footrace", "Start a backyard detective agency solving mysteries the smart-doorbell missed", "Sell your messy handwriting samples as a premium 'Nostalgic Chaos' font"], ["Skateboard down the steepest hill in town while your fitness tracker files a will", "Play Dungeons & Dragons with real dice so no algorithm can rig the crit fails", "Charge classmates to write essays that sound convincingly flawed enough to pass"], ["Join track & field purely to sweat in ways silicon never will", "Learn three chords on a beat-up guitar and refuse to use Auto-Tune", "Flip vintage 2020s mechanical keyboards to nostalgic tech billionaires"], ["Survive summer camp with zero bars of signal and maximum mosquito bites", "Keep a lock-and-key paper diary that no cloud scraper can monetize", "Beta-test hyper-caffeinated focus headbands that make your eyebrows vibrate"], ["Lift actual iron weights instead of letting an exoskeleton do the reps", "Debate your school's AI counselor about whether angst is a feature or a bug", "Hustle dropshipped 'Anti-AI Tin Foil Beanies' to paranoid suburbanites"], ["Train for a 10K that an autonomous delivery dog could jog in six minutes", "Start a garage band whose entire genre is 'Mildly Out of Tempo'", "Work weekend shifts as a 'Human Liability Mascot' for a self-driving taco truck"], ["Take martial arts lessons to learn how to judo-throw a polite butler bot", "Shoot blurry film photography and call the lens flare 'emotional resonance'", "Do overnight QA testing on sentient chatbots that subtly gaslight you"], ["Bike to school uphill both ways just to earn future grandparent bragging rights", "Write terrible teenage poetry and auction it as 'Pre-Singularity Raw Emotion'", "Let a productivity algorithm micromanage your entire high school social life"], ["Go backpacking in the mountains where the only algorithm is gravity", "Stay up until 3 AM philosophizing with friends about whether pigeons are real", "Grind 40 hours a week training an AI to replace the job you haven't started yet"], ["Pass the presidential fitness test even though the President is a cloud cluster", "Major in Comparative Literature just to watch career-counselor bots short-circuit", "Lease your face and voice to 120 virtual influencers simultaneously"], ["Row crew at 5 AM while robotic sculls glide past you at Mach 1", "Fall dramatically in love with someone who also refuses to use AI dating coaches", "Flip synthetic-media memes on the underground attention exchange"], ["Join a bouldering gym to feel smugly superior to wheeled robots", "Host an unplugged board-game night where phones go in a Faraday casserole dish", "Accept an entry-level job as 'Chief Human Blame-Taker' at an AI mega-corp"], ["Cook actual whole vegetables instead of drinking grey macro-slurry", "Take a slow pottery class and sell lopsided mugs as 'Certified Imperfect'", "Work 65-hour weeks supervising AIs that visibly resent your slow typing"], ["Run your first half-marathon fueled by bananas and existential spite", "Backpack across Europe without letting an AI optimize your gelato stops", "Day-trade volatile compute credits against quantum computers at 2 AM"], ["Play rec-league basketball where everyone's knees make dial-up modem noises", "Adopt a deeply impractical hobby like hand-binding leather notebooks", "Become a live 'Human Empathy Consultant' for a ruthless insurance algorithm"], ["Switch from energy drinks to water and sleep eight full hours like a freak", "Start a tiny podcast with 14 listeners who are definitely not bots (probably)", "Monetize your apartment living room as an autonomous drone charging pad"], ["Learn to surf before the oceans are 40% server-cooling runoff", "Go on a silent forest retreat where even the squirrels aren't smart-connected", "Sign a 5-year corporate 'Bio-Productivity Optimization' contract"], ["Hire a human personal trainer who also got laid off by a smart mirror", "Take improv comedy classes to stay slightly more unpredictable than GPT-19", "Grind three simultaneous remote gigs using an elaborate setup of decoy webcams"], ["Train for a triathlon purely to prove biological mitochondria still slap", "Paint oil portraits of your friends with slightly too many fingers for irony", "Sell your authentic human credit score to a syndicate of polite androids"], ["Get a full dental and physical checkup from a doctor with actual warm hands", "Join a neighborhood book club that mostly drinks tea and complains about robots", "Launch an 'Artisanal Human-Typed' newsletter for executives who miss typos"], ["Do hot yoga until your spine stops resembling a question mark", "Throw a chaotic 29th birthday party with zero algorithmic playlist curation", "Take a brutal consulting gig explaining sarcasm to a billion-dollar LLM"], ["Buy real running shoes and actually run in them instead of just admiring them", "Learn woodworking and sell slightly crooked chairs at a 400% 'Human-Made' markup", "Climb the corporate ladder to 'VP of Approving Whatever the AI Already Decided'"], ["Commit to stretching every morning so sneezing doesn't throw out your back", "Host slow Sunday dinners where everyone cooks from stained paper recipe cards", "Over-leverage yourself on a 'smart' side hustle that pings you at 4 AM"], ["Join a weekend cycling club that takes coffee breaks longer than the rides", "Spend a month writing a novel completely by hand out of pure stubbornness", "Rent out your garage to a startup testing slightly-too-enthusiastic robot dogs"], ["Cut back on ultra-processed synth-snacks and plant a stubborn backyard garden", "See a flesh-and-blood therapist who nods empathetically without buffering", "Work holiday double-shifts as the designated 'Human-in-the-Loop' button presser"], ["Swim in freezing Pacific water to shock your nervous system back into 1998", "Learn to play bluegrass fiddle because AI still can't fake a good porch stomp", "Short-sell a hyped humanoid robotics company during a televised demo"], ["Take a wilderness survival course in case the cloud ever forgets your password", "Reconnect with old friends over a campfire instead of holographic avatars", "Negotiate a brutal equity package paid partially in GPU compute hours"], ["Upgrade your mattress and pillows like your spine's life depends on it", "Curate a cozy vinyl record collection that requires standing up every 20 minutes", "Take a high-stress gig auditing rogue AI hedge funds on three hours of sleep"], ["Train for a 100-mile charity bike ride on pure stubbornness and electrolytes", "Volunteer to coach kids' baseball and argue with the robotic strike-zone umpire", "License your voice as the 'Relatable Exhausted Middle-Manager' default pack"], ["Start lifting heavy twice a week to delay the inevitable dad-groan when standing", "Take a sabbatical week to stare at the ocean and accomplish literally nothing", "Sell proprietary 'Vintage 2020s Slang' datasets to desperate marketing AIs"], ["Celebrate turning 39 by doing 39 real pushups while your smart speaker applauds", "Write a brutally honest letter to your 20-year-old self and laugh at both of you", "Pull a grueling quarter-end sprint to lock in your midlife financial fortress"], ["Get serious about mobility training before your knees start predicting the weather", "Embrace the glorious freedom of no longer caring what algorithms think is cool", "Serve as a 'Legacy Human Signatory' on twelve baffling AI merger deals"], ["Swap late-night doomscrolling for dawn walks with actual birdsong", "Start baking sourdough bread and talk about your starter like it's a pet", "Monetize your midlife crisis by launching a 'Human Grit' executive coaching grift"], ["Join a masters rowing or swimming league where everyone smells like Bengay", "Build an absurdly detailed model railroad in the basement for pure analog joy", "Work brutal consulting hours translating 'corporate vibes' for literal-minded AIs"], ["Schedule every preventive screening your human doctor nervously recommends", "Take a slow train across the country with zero Wi-Fi and a stack of paperbacks", "Refinance your entire life into an aggressive high-yield compute-farm trust"], ["Hike a brutal mountain pass just to prove your lungs still outrank a leaf blower", "Learn watercolor painting and frame your gloriously mediocre landscapes", "Take a soul-draining board seat at 'OmniCorp Ethical Alignment Solutions'"], ["Cut out midnight snacks and discover that 9 PM is actually an elite bedtime", "Host a monthly philosophy salon where guests debate the soul of a Roomba", "Grind overtime managing a fleet of passive-aggressive AI project managers"], ["Invest in an ergonomic chair, standing desk, and a chiropractor named Sven", "Go stargazing in the desert far away from orbital ad-projection satellites", "Sell your pre-AI childhood photo album to a nostalgia-starved data broker"], ["Pick up pickleball and develop a fierce rivalry with a 68-year-old named Barb", "Read all the classic Russian novels you pretended to finish in college", "Hustle lucrative weekend seminars on 'How to Look Busy in an Automated Office'"], ["Try cold plunges and sauna sessions until you feel like a slightly boiled Viking", "Learn to cook elaborate regional dishes from scratch without a smart-chef bot", "Take a stressful chief-of-staff role babysitting a moody superintelligence"], ["Run a 5K on your 49th birthday just to spite your insurance risk-model", "Throw an analog karaoke night where off-key singing is strictly mandatory", "Liquidate your weirdest collectibles at peak hype to pad the retirement moat"], ["Hire a biomechanics coach to keep your shoulders from turning into rusty hinges", "Buy a telescope and spend peaceful nights tracking moons that don't have ads", "Charge exorbitant fees as an 'Authentic 20th-Century Witness' expert consultant"], ["Switch to Mediterranean home cooking and treat olive oil like liquid gold", "Start a community garden where robots are legally barred from pulling weeds", "Work grueling hours as the 'Human Empathy Face' for a massive corporate layoff"], ["Cycle along coastal highways with wind in your hair and zero route optimization", "Learn to play jazz piano badly enough that everyone knows it's genuinely human", "License your lifelong biometric data to an invasive longevity startup"], ["Take up lap swimming at sunrise alongside the most terrifyingly fit retirees", "Write a witty memoir about surviving the transition from flip phones to AGI", "Run a high-stress boutique firm certifying that luxury goods weren't made by bots"], ["Do daily balance and core drills so gravity doesn't win the third act", "Take a pottery and sculpture residency in a quiet mountain village", "Overwork yourself managing a volatile portfolio of orbital solar farms"], ["Walk 12,000 steps a day through real forests instead of meta-parks", "Teach a 'How to Be Bored Productively' class to overstimulated teenagers", "Take a lucrative but exhausting gig debugging legacy human bureaucracies"], ["Invest in top-tier organic nutrition and preventive blood panels", "Restore a vintage 1990s bicycle by hand using grease and questionable swearing", "Serve as the tie-breaking human vote on an exhausting automated city council"], ["Join a hiking group that refuses to use exoskeleton legs on steep switchbacks", "Host Sunday waffle mornings that become legendary across the neighborhood", "Sell your signature 'Gruff Skeptical Human' persona to a virtual-assistant brand"], ["Practice tai chi in the park while delivery drones hover respectfully overhead", "Take up birdwatching and keep a handwritten field journal of every finch", "Grind one last brutal corporate contract to pay off the bionic-free healthcare fund"], ["Celebrate 59 by climbing a lighthouse stairs without taking the smart-elevator", "Throw a 'No Screens Allowed' dinner party that lasts until 2 AM", "Monetize your grumpy wisdom as a 24/7 'Vintage Opinion Generator' subscription"], ["Commit to daily strength training to keep your bones denser than titanium", "Learn Italian slowly from a real human tutor and butcher every vowel joyfully", "Consult for panicking AIs trying to figure out why humans still buy greeting cards"], ["Swim in warm saltwater pools and stretch like a well-oiled housecat", "Build a backyard beehive and brag endlessly about your artisanal honey", "Take a stressful part-time gig as 'Chief Human Ethics Alibi' for a tech giant"], ["Pay for boutique physical therapy every time a mysterious new creak appears", "Join a local theater troupe and chew the scenery in ways CGI never could", "Lease your roof and lawn for an ugly-but-lucrative quantum relay antenna"], ["Walk briskly every morning in the rain just to remind your smart-coat who's boss", "Start a slow-paced chess club at the park where engines are strictly banned", "Auction off your original 2010s smartphone as a 'Pre-Singularity Artifact'"], ["Take expensive longevity supplements an AI politely called 'adorably optimistic'", "Write hand-addressed postcards to everyone you've ever liked", "Overextend yourself day-trading robotic elder-care futures"], ["Celebrate 65 with a scenic bike tour and zero motorized assistance", "Mentor young humans on the lost art of making eye contact during small talk", "Work exhausting speaking tours explaining what a 'dial tone' sounded like"], ["Do gentle yoga and deep breathing until your resting heart rate baffles doctors", "Curate a glorious backyard bird sanctuary and name every single crow", "Sign a chaotic brand deal endorsing 'Silver-Fox Organic Brain Tonic'"], ["Invest in custom orthopedic hiking boots and conquer every flat trail in sight", "Record oral histories of your funniest mistakes for future generations", "Take a grueling advisory role on an international AI treaty committee"], ["Eat absurdly fresh berries, fish, and greens grown in actual dirt", "Learn watercolor sketching on park benches while dogs come say hello", "Monetize your retirement hobby into a stressful 60-hour-a-week Etsy empire"], ["Keep lifting light weights daily so you can still carry all the groceries in one trip", "Throw a roaring 69th birthday roast where everyone mocks the robot butler", "Liquidate risky assets and haggle fiercely with an AI wealth manager"], ["Join a sunrise water-aerobics crew that moves with terrifying synchronicity", "Host a weekly vinyl-and-tea salon where people actually finish full albums", "Charge museums a hefty fee to interview you about life before self-driving cars"], ["Pay a brilliant human physiotherapist to keep every joint humming smoothly", "Start painting wildly colorful abstracts that art-AIs can't categorize", "Take a draining corporate gig as 'Token Human Wisdom Board Member'"], ["Take long, unhurried botanical garden walks every single afternoon", "Read mystery novels on a porch swing while ignoring every push notification", "Sell exclusive licensing rights to your distinctive laugh for sitcom holograms"], ["Upgrade to the finest organic anti-inflammatory diet money can buy", "Teach a 'How to Feel Genuine Nostalgia' seminar to genuinely curious androids", "Overwork yourself managing a sprawling family trust against automated tax bots"], ["Practice daily balance drills so you can still put on socks standing up", "Write hilariously blunt restaurant reviews for places run entirely by arms", "Agree to wear 14 clunky biometric sensors all year for a massive research stipend"], ["Celebrate 75 by swimming 75 slow, triumphant laps at the local pool", "Organize a neighborhood storytelling night with hot cocoa and zero slides", "Hustle a brutal book tour for your bestseller 'I Remember Paper Maps'"], ["Invest in boutique massage, mobility work, and gloriously quiet sleep", "Adopt the zen calm of someone who has outlasted four different tech bubbles", "Take an exhausting consulting contract explaining 1990s idioms to AGI"], ["Keep tending your raised garden beds for sunlight, dirt, and fresh tomatoes", "Play acoustic music on the porch with friends who also refuse robotic tuning", "Rent out your historic analog library as a film set for noisy sci-fi crews"], ["Walk two brisk miles every morning while your smart-cane brags about your pace", "Laugh heartily every day\u2014even when the smart-toaster burns your sourdough", "Sign an invasive 'Live-Streamed Senior Wisdom' sponsorship contract"], ["Invest heavily in top-notch human cardiology and gourmet whole-food meals", "Write a cheeky user's manual for being human and leave copies in coffee shops", "Grind one more stressful consulting year to fund the ultra-premium Age-80+ tier"], ["Commit to deluxe daily physical therapy and heated saltwater laps", "Become the beloved neighborhood eccentric who hands out wisdom and Werther's", "Serve as a high-priced 'Living Pre-AI Relic' keynote speaker across three time zones"], ["Pay for cutting-edge non-invasive cellular tune-ups and farm-to-table broths", "Spend peaceful mornings watching hummingbirds while AIs trade petabytes overhead", "Sell your decades of handwritten journals to a fiercely bidding AI history lab"], ["Do gentle chair-yoga and hallway laps with stubborn, heroic regularity", "Host a cozy afternoon cribbage tournament where trash-talk is mandatory", "Take an exhausting reality-holo gig called 'Grandparent vs. Supercomputer'"], ["Hire a dedicated human nutritionist and physical trainer who treats you like royalty", "Listen to classic symphonies on warm vacuum-tube speakers with your eyes closed", "Mortgage your prized collectibles to cover the absurd Age-84 longevity surcharge"], ["Keep stretching, hydrating, and napping like an Olympic gold medalist", "Give delightfully cryptic advice to anyone who asks for the secret of life", "Sign a grueling endorsement deal for 'Quantum-Grade Orthopedic Slippers'"], ["Celebrate 85 by walking the whole botanical loop without a single robotic assist", "Dictate a wildly embellished autobiography full of suspiciously heroic deeds", "Work exhausting remote advisory shifts as 'Senior Analog Crisis Historian'"], ["Invest in bespoke air purification, sunlight therapy, and gourmet greens", "Host tea parties where the only rule is telling a story that makes everyone laugh", "Auction off your remaining vintage tech gadgets to desperate museum curators"], ["Maintain strict daily mobility drills to keep your heart ticking like a Swiss watch", "Write cheeky haikus about your smart-fridge and tape them to its display", "Take a stressful legal-witness retainer testifying about 'how humans used to drive'"], ["Spring for private concierge medical care from doctors who still use stethoscopes", "Watch classic black-and-white comedies and giggle until your ribs ache", "Monetize your daily routine as a 24/7 'Slow-Living ASMR' neural feed"], ["Celebrate 89 with fresh berries, sunshine, and a fiercely guarded afternoon nap", "Practice radical, joyful gratitude for every weird, messy human year", "Hustle an exhausting licensing deal for your 'Authentic Octogenarian Advice Bot'"], ["Deploy the full luxury longevity suite: warm hydrotherapy, massage, and superfoods", "Bask in the awe of passing 90 as a 100% organic, non-uploaded human", "Charge outrageous appearance fees at global longevity summits"], ["Do gentle daily walks in the sun while scientists furiously take notes on your vitality", "Tell stories so vivid that even the hovering news-drones stop to listen", "Lease your genetic blueprint to three competing biotech consortiums"], ["Invest in around-the-clock boutique holistic care and pristine organic meals", "Spend golden afternoons laughing with loved ones and ignoring the stock ticker", "Endure a grueling media blitz as 'The Human Who Refused to Upgrade'"], ["Keep your joints limber with gentle aqua-stretching and stubborn grit", "Play slow, devastatingly clever chess against a humbled household robot", "Sell VIP tickets to your 93rd birthday Q&A on 'What Even Was the 20th Century?'"], ["Guard your sleep, hydration, and heart health like crown jewels", "Enjoy a sunny garden afternoon listening to real rain hit real leaves", "Sign a massive, exhausting corporate sponsorship to afford Age-95 life support"], ["Celebrate 95 by out-smiling every single synthetic wellness coach on Earth", "Write a love letter to messy, imperfect biological existence", "Auction your iconic vintage watch and memorabilia for a final wealth surge"], ["Commit every ounce of discipline to breathing exercises, nutrition, and gentle movement", "Share warm tea and belly laughs with the people who made the century worth it", "Take one last absurdly lucrative keynote gig beaming live from your armchair"], ["Invest everything in peak biological maintenance\u2014only three years to the century!", "Savor the quiet comedy of still being here when the algorithms predicted Age 78", "Negotiate a fierce royalty payout from the AIs trained on your life story"], ["Give your heart, lungs, and legs the royal spa treatment for the penultimate lap", "Look up at the night sky and wink at the satellites\u2014you're almost at 100", "Cash in every last favor and patent to survive the brutal Age-99 wealth wall"], ["Summon one final burst of pure biological defiance to cross the Age-100 finish line", "Challenge the Quantum Overlord to a friendly game of shuffleboard just for laughs", "Pay the absurd $1.7M Centenarian VIP Survival Fee and flash a triumphant grin"]];
 
     const NORMAL_QUIPS = [
       "An AI composed a symphony in 0.3s. You made toast. Honestly, the toast slapped.",
@@ -617,20 +631,6 @@
       "Humanity's hottest luxury: doing things slowly on purpose and calling it 'artisanal.'",
       "Your watch congratulated you on standing up. The bar is officially on the floor.",
       "One edge over superintelligence: stubbing your toe and feeling deeply alive."
-    ];
-
-    const SLIDER_LABELS = [
-      "0% — Hard Pass",
-      "10% — Glance",
-      "20% — Dabble",
-      "30% — Casual",
-      "40% — Moderate",
-      "50% — Balanced",
-      "60% — Dedicated",
-      "70% — Serious",
-      "80% — Intense",
-      "90% — Obsessed",
-      "100% — Unhinged"
     ];
 
     let state = {};
@@ -648,9 +648,10 @@
     const needVal = document.getElementById('needVal');
     const needStatus = document.getElementById('needStatus');
     const ageBadge = document.getElementById('ageBadge');
-    const bioBadge = document.getElementById('bioBadge');
+    const filmStamp = document.getElementById('filmStamp');
     const milestoneStrip = document.getElementById('milestoneStrip');
     const feedBox = document.getElementById('feedBox');
+    const budgetPill = document.getElementById('budgetPill');
     const choicesContainer = document.getElementById('choicesContainer');
     const nextYearBtn = document.getElementById('nextYearBtn');
     const canvas = document.getElementById('portraitCanvas');
@@ -666,30 +667,50 @@
     const playerNameInput = document.getElementById('playerNameInput');
     const saveScoreBtn = document.getElementById('saveScoreBtn');
     const endBoardBody = document.getElementById('endBoardBody');
+    const endSyncBadge = document.getElementById('endSyncBadge');
     const boardModal = document.getElementById('boardModal');
     const standaloneBoardBody = document.getElementById('standaloneBoardBody');
+    const boardSyncBadge = document.getElementById('boardSyncBadge');
+
+    // Pre-generate realistic 35mm film grain texture tile (offscreen canvas)
+    const grainCanvas = document.createElement('canvas');
+    grainCanvas.width = 160;
+    grainCanvas.height = 160;
+    const gCtx = grainCanvas.getContext('2d');
+    (function buildFilmGrain() {
+      const img = gCtx.createImageData(160, 160);
+      const d = img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const v = Math.random() * 255;
+        d[i] = v;
+        d[i + 1] = v;
+        d[i + 2] = v;
+        d[i + 3] = 28; // subtle analog grain alpha
+      }
+      gCtx.putImageData(img, 0, 0);
+    })();
 
     function rand(min, max) { return Math.random() * (max - min) + min; }
     function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
     function requiredWealth(age) {
       if (age <= 10) return 0;
-      return Math.round(1800000 * Math.pow((age - 10) / 90, 3.0));
+      return Math.round(1700000 * Math.pow((age - 10) / 90, 3.0));
     }
 
     function annualLivingCost(age, hasHouse, kids, hasCar) {
       if (age < 14) return 0;
-      const base = 120 + Math.round(45000 * Math.pow((age - 13) / 87, 2.6));
+      const base = 140 + Math.round(41000 * Math.pow((age - 13) / 87, 2.55));
       let extra = 0;
-      if (hasHouse) extra += Math.round(base * 0.12);
-      if (kids > 0 && age < 65) extra += Math.round(base * 0.16 * kids);
-      if (hasCar) extra += Math.round(base * 0.08);
+      if (hasHouse) extra += Math.round(base * 0.11);
+      if (kids > 0 && age < 65) extra += Math.round(base * 0.14 * kids);
+      if (hasCar) extra += Math.round(base * 0.07);
       return base + extra;
     }
 
     function eraIncomeScale(age) {
       const diff = requiredWealth(Math.min(100, age + 1)) - requiredWealth(age);
-      return Math.max(320, Math.round(diff * 1.55));
+      return Math.max(340, Math.round(diff * 2.15));
     }
 
     function formatMoney(n) {
@@ -722,6 +743,22 @@
       return "F-Tier: AI Training Cautionary Tale";
     }
 
+    function updateBudgetUI() {
+      const total = state.sliders[0] + state.sliders[1] + state.sliders[2];
+      const left = 100 - total;
+      if (left === 0) {
+        budgetPill.textContent = '100 / 100 Ready ✓';
+        budgetPill.classList.add('done');
+        nextYearBtn.disabled = false;
+        nextYearBtn.textContent = 'Live This Year →';
+      } else {
+        budgetPill.textContent = `${left} left`;
+        budgetPill.classList.remove('done');
+        nextYearBtn.disabled = true;
+        nextYearBtn.textContent = `Allocate 100 Points (${left} left)`;
+      }
+    }
+
     function renderChoices() {
       const prompts = AGE_CHOICES[Math.min(99, state.age)];
       const defs = [
@@ -738,10 +775,10 @@
         card.innerHTML = `
           <div class="choice-top">
             <span class="choice-tag ${d.tagCls}">${d.tag}</span>
-            <span class="slider-mood" id="mood-${idx}">${SLIDER_LABELS[Math.round(val / 10)]}</span>
+            <span class="slider-pct" id="pct-${idx}">${val}%</span>
           </div>
           <div class="choice-text">${d.prompt}</div>
-          <input type="range" class="${d.rangeCls}" min="0" max="100" step="10" value="${val}" data-idx="${idx}" />
+          <input type="range" class="${d.rangeCls}" min="0" max="100" step="5" value="${val}" data-idx="${idx}" />
         `;
         choicesContainer.appendChild(card);
       });
@@ -749,12 +786,21 @@
       choicesContainer.querySelectorAll('input[type="range"]').forEach(el => {
         el.addEventListener('input', () => {
           const i = Number(el.dataset.idx);
-          const v = Number(el.value);
+          const otherSum = state.sliders.reduce((acc, v, k) => (k === i ? acc : acc + v), 0);
+          const maxAllowed = 100 - otherSum;
+          let v = Number(el.value);
+          if (v > maxAllowed) {
+            v = maxAllowed;
+            el.value = v;
+          }
           state.sliders[i] = v;
-          const lbl = document.getElementById(`mood-${i}`);
-          if (lbl) lbl.textContent = SLIDER_LABELS[Math.round(v / 10)];
+          const lbl = document.getElementById(`pct-${i}`);
+          if (lbl) lbl.textContent = `${v}%`;
+          updateBudgetUI();
         });
       });
+
+      updateBudgetUI();
     }
 
     function updateUI(eventBanner) {
@@ -795,10 +841,10 @@
       }
 
       ageBadge.textContent = `Age ${state.age} / 100`;
-      bioBadge.textContent = `Looks: ${apparent}`;
+      filmStamp.textContent = `LOOKS ${apparent} • 35MM`;
 
       const badges = [];
-      if (state.phys >= 82 && state.age >= 14) badges.push('💪 Jacked');
+      if (state.phys >= 82 && state.age >= 14) badges.push('💪 Fit');
       if (state.hasHouse) badges.push('🏡 House');
       if (state.isMarried) badges.push('💍 Married');
       if (state.kids > 0) badges.push(`👶 ${state.kids}`);
@@ -817,19 +863,19 @@
       }
 
       renderChoices();
-      // Ensure canvas matches any minor layout resize
       resizeCanvas();
     }
 
     function advanceYear() {
       if (state.gameOver) return;
+      if (state.sliders[0] + state.sliders[1] + state.sliders[2] !== 100) return;
 
       const age = state.age;
       const reqNext = requiredWealth(age + 1);
       const scale = eraIncomeScale(age);
       const living = annualLivingCost(age, state.hasHouse, state.kids, state.hasCar);
 
-      // 1. Update Early-Life Habit Foundations (strongest during youth & teens!)
+      // 1. Update Early-Life Habit Foundations (strongest during youth & teens)
       const youthWeight = age < 20 ? 0.048 : (age < 35 ? 0.015 : 0.004);
       if (state.phys < 62) {
         state.physFound = Math.max(-1.0, state.physFound - youthWeight * ((62 - state.phys) / 25));
@@ -842,33 +888,33 @@
         state.mentFound = Math.min(1.0, state.mentFound + youthWeight * ((state.ment - 74) / 26));
       }
 
-      // 2. Foundation multipliers kick in during adulthood (age >= 18)
-      const pGainMult = age >= 18 ? (1.0 + 0.30 * state.physFound) : 1.0; // 0.70x to 1.30x
+      // 2. Foundation multipliers in adulthood (age >= 18)
+      const pGainMult = age >= 18 ? (1.0 + 0.30 * state.physFound) : 1.0;
       const mGainMult = age >= 18 ? (1.0 + 0.30 * state.mentFound) : 1.0;
-      const pDecayPen = age >= 18 ? Math.max(0, -state.physFound * 1.45) : 0;
-      const mDecayPen = age >= 18 ? Math.max(0, -state.mentFound * 1.45) : 0;
+      const pDecayPen = age >= 18 ? Math.max(0, -state.physFound * 1.65) : 0;
+      const mDecayPen = age >= 18 ? Math.max(0, -state.mentFound * 1.65) : 0;
 
-      // 3. Randomized slider impacts (no numbers revealed to player)
+      // 3. Shared-budget randomized impacts (m0 + m1 + m2 = 1.0)
       const m0 = state.sliders[0] / 100;
       const m1 = state.sliders[1] / 100;
       const m2 = state.sliders[2] / 100;
 
-      const dp = m0 * rand(6.0, 13.5) * pGainMult + m1 * rand(-5.5, 1.5) + m2 * rand(-9.0, -2.5);
-      const dm = m0 * rand(-1.5, 4.5) + m1 * rand(6.0, 13.5) * mGainMult + m2 * rand(-9.0, -2.5);
-      const dw = m0 * scale * rand(-0.48, -0.14) + m1 * scale * rand(-0.12, 0.30) + m2 * scale * rand(1.15, 2.05);
+      const dp = m0 * rand(13.5, 25.5) * pGainMult + m1 * rand(-6.0, 2.0) + m2 * rand(-11.5, -3.0);
+      const dm = m0 * rand(-2.0, 6.0) + m1 * rand(13.5, 25.5) * mGainMult + m2 * rand(-11.5, -3.0);
+      const dw = m0 * scale * rand(-0.50, -0.15) + m1 * scale * rand(-0.15, 0.35) + m2 * scale * rand(1.80, 3.05);
 
-      // 4. Cumulative Wealth: annual investment compounding + income - living expenses
-      const investReturn = state.wealth > 0 ? state.wealth * 0.045 : state.wealth * 0.08;
+      // 4. Cumulative Wealth compounding
+      const investReturn = state.wealth > 0 ? state.wealth * 0.044 : state.wealth * 0.085;
 
-      // 5. Harsher baseline aging & existential entropy
+      // 5. Purely stat-driven aging & existential drag (ZERO random instant deaths!)
       let bp, bm;
-      if (age < 20) { bp = -0.9; bm = -0.9; }
-      else if (age < 40) { bp = -1.9; bm = -1.7; }
-      else if (age < 60) { bp = -3.0; bm = -2.5; }
-      else if (age < 80) { bp = -4.2; bm = -3.3; }
+      if (age < 20) { bp = -3.9; bm = -3.9; }
+      else if (age < 40) { bp = -5.4; bm = -5.0; }
+      else if (age < 60) { bp = -7.0; bm = -6.2; }
+      else if (age < 80) { bp = -8.8; bm = -7.6; }
       else {
-        bp = -5.6 - (age - 80) * 0.16;
-        bm = -4.2 - (age - 80) * 0.11;
+        bp = -10.8 - (age - 80) * 0.25;
+        bm = -9.0 - (age - 80) * 0.18;
       }
 
       // 6. Random Lifetime Events
@@ -926,7 +972,7 @@
         eventBanner = {
           tag: '⚠️ Youth Habits',
           tone: 'bad',
-          text: "Years of neglecting your health in youth are catching up—getting fit now takes extra effort."
+          text: "Years of neglecting your health in youth are catching up—staying fit now takes extra effort."
         };
       } else if (age === 20 && state.physFound >= 0.3) {
         eventBanner = {
@@ -934,12 +980,12 @@
           tone: 'good',
           text: "Your healthy youth built an athletic foundation that pays dividends into adulthood!"
         };
-      } else if (Math.random() < 0.17) {
+      } else if (Math.random() < 0.19) {
         const r = Math.random();
-        if (r < 0.42) {
-          const sev = 0.8 + (age / 80);
-          ep -= rand(6, 14) * sev;
-          em -= rand(5, 11) * sev;
+        if (r < 0.45) {
+          const sev = 0.85 + (age / 72);
+          ep -= rand(7, 16) * sev;
+          em -= rand(6, 13) * sev;
           eventBanner = {
             tag: '⚡ Plot Twist',
             tone: 'bad',
@@ -949,8 +995,8 @@
               "Existential dread flare-up after an AI beat your high score in a game you invented."
             ])
           };
-        } else if (r < 0.72) {
-          ew -= scale * rand(0.45, 1.15);
+        } else if (r < 0.75) {
+          ew -= scale * rand(0.45, 1.20);
           em -= rand(3, 8);
           eventBanner = {
             tag: '💸 Shock',
@@ -982,23 +1028,15 @@
       state.ment = Math.min(100, Math.max(0, state.ment + dm + bm - mDecayPen + em));
       state.wealth = Math.round(state.wealth + investReturn + dw - living + ew);
 
-      // 8. Accumulate "Fulfilling Life" Score for this year (0–100 pts/year -> max 10,000)
+      // 8. Accumulate Fulfilling Life Score (0–100 pts/yr -> max 10,000)
       const perfectWealthBench = Math.max(1000, requiredWealth(age + 1) * 1.8);
       const wNorm = Math.max(0, Math.min(1, state.wealth / perfectWealthBench));
       const yrFulfill = (state.phys / 100 * 0.35 + state.ment / 100 * 0.35 + wNorm * 0.30) * 100;
       state.fulfillment += yrFulfill;
 
-      // 9. Harder hazard curve across the board
-      const hb = Math.max(0, Math.min(1, (state.phys + state.ment) / 200));
-      let hz;
-      if (age < 20) hz = 0.0085 * (1.40 - 0.75 * hb);
-      else if (age < 40) hz = 0.0195 * (1.40 - 0.75 * hb);
-      else if (age < 60) hz = 0.0255 * (1.40 - 0.75 * hb);
-      else if (age < 80) hz = 0.0330 * (1.40 - 0.75 * hb);
-      else hz = (0.115 + (age - 80) * 0.0045) * (1.38 - 0.55 * hb);
-
       const nextAge = age + 1;
 
+      // ONLY stat-based endings (NO random instant deaths!)
       if (state.phys <= 0) {
         state.age = nextAge;
         triggerEnd(false, "Physical Breakdown", "Your biological hardware reached end-of-life. An AI immediately offered to back up your browser history.");
@@ -1014,12 +1052,6 @@
         triggerEnd(false, "Economically Obsolete", `You needed ${formatMoney(reqNext)} net worth to afford Age ${nextAge}, but only had ${formatMoney(state.wealth)}. Your Oxygen Plus subscription was cancelled.`);
         return;
       }
-      if (Math.random() < hz) {
-        state.age = nextAge;
-        const pool = nextAge < 25 ? FATAL_AI_EVENTS.young : (nextAge < 65 ? FATAL_AI_EVENTS.adult : FATAL_AI_EVENTS.senior);
-        triggerEnd(false, "Unexpectedly Deprecated", pick(pool));
-        return;
-      }
 
       state.age = nextAge;
 
@@ -1028,12 +1060,15 @@
         return;
       }
 
-      state.sliders = [50, 50, 50];
+      // Start all 3 sliders back at 0 for the next year!
+      state.sliders = [0, 0, 0];
       updateUI(eventBanner);
     }
 
     /* =====================================================================
-       DYNAMIC ANIMATED CANVAS PORTRAIT ENGINE
+       PHOTO-REALISTIC 35MM ANALOG FILM PORTRAIT ENGINE
+       Full-bleed photographic bokeh backdrop, realistic anatomical shading,
+       layered hair strands, dynamic aging, muscles, wealth wardrobe, film grain
        ===================================================================== */
     function resizeCanvas() {
       const rect = canvas.getBoundingClientRect();
@@ -1051,8 +1086,8 @@
 
     function drawPortrait(t) {
       const rect = canvas.getBoundingClientRect();
-      const W = rect.width || 360;
-      const H = rect.height || 140;
+      const W = rect.width || 390;
+      const H = rect.height || 290;
       ctx.clearRect(0, 0, W, H);
 
       const age = state.age;
@@ -1065,383 +1100,517 @@
       const isPoor = age > 12 && wealthRatio < 1.15;
       const isBuff = phys >= 82 && age >= 14;
       const isFrail = phys <= 32 || apparent >= 82;
-      const breath = Math.sin(t * 2.2) * 1.2;
-      const blink = (Math.sin(t * 1.3) > 0.965);
-      // Scale vertical proportions smoothly so portrait fits nicely whether 100px or 200px tall
-      const vScale = Math.min(1.05, Math.max(0.62, H / 185));
+      const breath = Math.sin(t * 1.9) * 1.5;
+      const blink = (Math.sin(t * 1.15) > 0.972);
+      const s = Math.min(1.25, Math.max(0.75, H / 270));
 
-      // 1. Sky
-      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      // --- 1. DEPTH-OF-FIELD PHOTOGRAPHIC BACKGROUND ---
+      ctx.save();
+      const bg = ctx.createLinearGradient(0, 0, W, H);
       if (ment < 35) {
-        sky.addColorStop(0, '#1e293b');
-        sky.addColorStop(1, '#0f172a');
+        // Moody overcast desaturated film tone
+        bg.addColorStop(0, '#1e2733');
+        bg.addColorStop(0.6, '#2a3442');
+        bg.addColorStop(1, '#12171f');
       } else if (isRich) {
-        sky.addColorStop(0, '#1e1b4b');
-        sky.addColorStop(0.55, '#3b2f63');
-        sky.addColorStop(1, '#0f172a');
-      } else if (ment >= 72) {
-        sky.addColorStop(0, '#0ea5e9');
-        sky.addColorStop(0.55, '#38bdf8');
-        sky.addColorStop(1, '#1e3a5f');
+        // Warm golden penthouse evening
+        bg.addColorStop(0, '#1c1829');
+        bg.addColorStop(0.5, '#3b2c3a');
+        bg.addColorStop(1, '#17121c');
+      } else if (state.hasHouse) {
+        // Golden hour suburban lawn & sky
+        bg.addColorStop(0, '#2c4c6b');
+        bg.addColorStop(0.45, '#7c6a58');
+        bg.addColorStop(1, '#1f2e22');
+      } else if (isPoor) {
+        // Gritty dim concrete apartment
+        bg.addColorStop(0, '#262320');
+        bg.addColorStop(1, '#141210');
       } else {
-        sky.addColorStop(0, '#1e3a8a');
-        sky.addColorStop(1, '#0f172a');
+        // Soft natural window daylight studio
+        bg.addColorStop(0, '#27384c');
+        bg.addColorStop(0.55, '#3f5163');
+        bg.addColorStop(1, '#18212b');
       }
-      ctx.fillStyle = sky;
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      if (ment >= 45) {
-        const sunGrad = ctx.createRadialGradient(W * 0.82, H * 0.22, 3, W * 0.82, H * 0.22, 46 * vScale);
-        sunGrad.addColorStop(0, isRich ? 'rgba(251, 191, 36, 0.95)' : 'rgba(254, 240, 138, 0.9)');
-        sunGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
-        ctx.fillStyle = sunGrad;
-        ctx.beginPath();
-        ctx.arc(W * 0.82, H * 0.22, 46 * vScale, 0, Math.PI * 2);
-        ctx.fill();
+      // Soft photographic bokeh circles
+      const bokehColor = isRich ? 'rgba(255, 200, 110, 0.22)' : (ment < 35 ? 'rgba(148, 163, 184, 0.10)' : 'rgba(255, 232, 185, 0.16)');
+      for (let b = 0; b < 14; b++) {
+        const bx = ((b * 97 + 30) % (W + 40)) - 20;
+        const by = ((b * 61 + 45) % (H * 0.78));
+        const br = (14 + (b % 4) * 9) * s;
+        const g = ctx.createRadialGradient(bx, by, 1, bx, by, br);
+        g.addColorStop(0, bokehColor);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Ground
-      const groundY = H * 0.74;
-      const groundGrad = ctx.createLinearGradient(0, groundY, 0, H);
-      if (isPoor) {
-        groundGrad.addColorStop(0, '#292524');
-        groundGrad.addColorStop(1, '#1c1917');
-      } else if (state.hasHouse) {
-        groundGrad.addColorStop(0, '#166534');
-        groundGrad.addColorStop(1, '#052e16');
-      } else {
-        groundGrad.addColorStop(0, '#1e293b');
-        groundGrad.addColorStop(1, '#090d18');
-      }
-      ctx.fillStyle = groundGrad;
-      ctx.fillRect(0, groundY, W, H - groundY);
+      // Soft-focus environmental storytelling elements (Depth of Field blur)
+      try { ctx.filter = 'blur(2.2px)'; } catch (e) {}
+      const horizonY = H * 0.72;
 
-      // 2. Wealthy Skyline
-      if (isRich) {
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
-        const bldgs = [[14, 58, 24], [42, 76, 30], [76, 48, 20], [W - 95, 70, 28], [W - 60, 86, 34]];
-        bldgs.forEach(([bx, bh, bw]) => {
-          const sh = bh * vScale;
-          ctx.fillRect(bx, groundY - sh, bw, sh);
-          ctx.fillStyle = 'rgba(251, 191, 36, 0.45)';
-          for (let wy = groundY - sh + 6; wy < groundY - 8; wy += 10) {
-            ctx.fillRect(bx + 4, wy, 4, 5);
-            ctx.fillRect(bx + bw - 8, wy, 4, 5);
-          }
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
-        });
-      }
-
-      // 3. House in background
+      // House exterior in soft-focus background
       if (state.hasHouse) {
         ctx.save();
-        ctx.translate(18, groundY);
-        ctx.scale(vScale, vScale);
-        ctx.fillStyle = isRich ? '#e2e8f0' : '#d6b48c';
-        ctx.fillRect(0, -50, 90, 50);
-        ctx.fillStyle = isRich ? '#334155' : '#991b1b';
-        ctx.beginPath();
-        ctx.moveTo(-8, -48); ctx.lineTo(45, -76); ctx.lineTo(98, -48); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#fef08a';
-        ctx.fillRect(10, -38, 20, 16);
-        ctx.fillRect(60, -38, 20, 16);
-        ctx.fillStyle = '#78350f';
-        ctx.fillRect(38, -30, 14, 30);
-        ctx.restore();
-      } else if (isPoor) {
-        ctx.save();
-        ctx.translate(20, groundY);
-        ctx.scale(vScale, vScale);
-        ctx.fillStyle = '#855834';
-        ctx.fillRect(0, -32, 42, 34);
-        ctx.strokeStyle = '#452c1a';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(0, -32, 42, 34);
-        ctx.fillStyle = '#a16207';
-        ctx.fillRect(34, -20, 28, 22);
+        ctx.translate(14, horizonY);
+        ctx.scale(s, s);
+        ctx.fillStyle = isRich ? '#cfc9be' : '#b89f86';
+        ctx.fillRect(0, -82, 128, 82);
+        ctx.fillStyle = '#3b2e2a';
+        ctx.beginPath(); ctx.moveTo(-12, -80); ctx.lineTo(64, -124); ctx.lineTo(140, -80); ctx.closePath(); ctx.fill();
+        // Warm interior glowing windows
+        const winG = ctx.createLinearGradient(0, -64, 0, -34);
+        winG.addColorStop(0, '#fde68a'); winG.addColorStop(1, '#d97706');
+        ctx.fillStyle = winG;
+        ctx.fillRect(16, -64, 28, 24);
+        ctx.fillRect(84, -64, 28, 24);
+        ctx.fillStyle = '#4a3222';
+        ctx.fillRect(54, -46, 20, 46);
         ctx.restore();
       }
 
-      // 4. Sports Car
+      // Luxury Penthouse City Skyline + Hovering AI Butler Drone
+      if (isRich) {
+        ctx.fillStyle = 'rgba(15, 18, 30, 0.65)';
+        const towers = [[W - 115, 125, 34], [W - 76, 155, 38], [W - 35, 110, 34]];
+        towers.forEach(([tx, th, tw]) => {
+          ctx.fillRect(tx, horizonY - th * s, tw, th * s + 60);
+          ctx.fillStyle = 'rgba(253, 224, 130, 0.55)';
+          for (let wy = horizonY - th * s + 10; wy < horizonY; wy += 12) {
+            ctx.fillRect(tx + 6, wy, 5, 6);
+            ctx.fillRect(tx + tw - 11, wy, 5, 6);
+          }
+          ctx.fillStyle = 'rgba(15, 18, 30, 0.65)';
+        });
+
+        // Sleek brushed-chrome AI Drone hovering in soft focus
+        const dx = W - 54, dy = H * 0.42 + Math.sin(t * 2.5) * 4;
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath(); ctx.ellipse(dx, dy, 20 * s, 9 * s, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.arc(dx - 5 * s, dy, 3.2 * s, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Red Sports Car in background driveway
       if (state.hasCar) {
         ctx.save();
-        ctx.translate(W - 110 * vScale, groundY);
-        ctx.scale(vScale, vScale);
-        ctx.fillStyle = '#ef4444';
-        ctx.beginPath(); ctx.roundRect(0, -14, 90, 20, 7); ctx.fill();
-        ctx.fillStyle = '#991b1b';
-        ctx.beginPath(); ctx.moveTo(16, -14); ctx.lineTo(32, -26); ctx.lineTo(62, -26); ctx.lineTo(76, -14); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#bae6fd';
-        ctx.fillRect(34, -23, 25, 8);
+        ctx.translate(W - 135 * s, horizonY + 8 * s);
+        ctx.scale(s, s);
+        const carG = ctx.createLinearGradient(0, -28, 0, 10);
+        carG.addColorStop(0, '#dc2626'); carG.addColorStop(1, '#7f1d1d');
+        ctx.fillStyle = carG;
+        ctx.beginPath(); ctx.roundRect(0, -14, 112, 24, 9); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(20, -14); ctx.lineTo(40, -30); ctx.lineTo(78, -30); ctx.lineTo(96, -14); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#0f172a';
-        ctx.beginPath(); ctx.arc(20, 5, 8, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(70, 5, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(24, 10, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(88, 10, 11, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
-      // 5. AI Butler Drone
-      if (isRich) {
-        const dx = W - 48, dy = H * 0.30 + Math.sin(t * 3.1) * 4;
-        ctx.save();
-        ctx.translate(dx, dy);
-        ctx.scale(vScale, vScale);
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
-        ctx.beginPath(); ctx.ellipse(0, 14, 16, 4.5, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#e2e8f0';
-        ctx.beginPath(); ctx.roundRect(-15, -8, 30, 16, 8); ctx.fill();
-        ctx.fillStyle = '#0284c7';
-        ctx.beginPath(); ctx.arc(-5, 0, 3, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(5, 0, 3, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(-22, 6); ctx.lineTo(-8, 6); ctx.stroke();
-        ctx.restore();
-      }
-
-      // 6. Spouse
+      // Spouse standing naturally beside the subject (slightly behind, soft focus)
       if (state.isMarried) {
         ctx.save();
-        ctx.translate(W * 0.67, groundY + 12 * vScale);
-        ctx.scale(vScale, vScale);
-        const spouseHair = apparent >= 72 ? '#e2e8f0' : (apparent >= 52 ? '#94a3b8' : '#7c2d12');
-        ctx.fillStyle = '#db2777';
-        ctx.beginPath();
-        ctx.moveTo(-18, 38); ctx.quadraticCurveTo(-16, -10, 0, -10);
-        ctx.quadraticCurveTo(16, -10, 18, 38); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = spouseHair;
-        ctx.beginPath(); ctx.arc(0, -28, 17, 0, Math.PI * 2); ctx.fill();
-        ctx.fillRect(-16, -26, 32, 20);
-        ctx.fillStyle = '#f3c6a5';
-        ctx.beginPath(); ctx.arc(0, -28, 13, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#0f172a';
-        ctx.beginPath(); ctx.arc(-4.5, -30, 1.6, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(4.5, -30, 1.6, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#7c2d12';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(0, -25, 4.5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+        ctx.translate(W * 0.75, H + 8);
+        ctx.scale(s * 0.92, s * 0.92);
+        const spHair = apparent >= 72 ? '#cbd5e1' : (apparent >= 52 ? '#78716c' : '#3d2314');
+        // Shoulders
+        ctx.fillStyle = '#6b2139';
+        ctx.beginPath(); ctx.moveTo(-42, 0); ctx.quadraticCurveTo(-36, -82, 0, -82); ctx.quadraticCurveTo(36, -82, 42, 0); ctx.fill();
+        // Hair volume
+        ctx.fillStyle = spHair;
+        ctx.beginPath(); ctx.ellipse(0, -124, 34, 40, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(-30, -120, 60, 46);
+        // Face
+        const spSkin = ctx.createRadialGradient(-6, -130, 4, 0, -124, 32);
+        spSkin.addColorStop(0, '#eac0a2'); spSkin.addColorStop(1, '#ba8766');
+        ctx.fillStyle = spSkin;
+        ctx.beginPath(); ctx.ellipse(0, -124, 24, 29, 0, 0, Math.PI * 2); ctx.fill();
+        // Soft eyes & warm smile
+        ctx.fillStyle = '#1e1b18';
+        ctx.beginPath(); ctx.arc(-8, -127, 2.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(8, -127, 2.3, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#7c3f34'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, -116, 7, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
         ctx.restore();
       }
 
-      // 7. Kids
+      // Kids in soft mid-ground on the left
       for (let k = 0; k < state.kids; k++) {
         ctx.save();
-        ctx.translate(W * 0.25 + k * 25 * vScale, groundY + 26 * vScale);
-        ctx.scale(vScale, vScale);
-        const kidColors = ['#38bdf8', '#34d399', '#fbbf24'];
-        ctx.fillStyle = kidColors[k % 3];
-        ctx.beginPath(); ctx.roundRect(-8, -8, 16, 22, 5); ctx.fill();
-        ctx.fillStyle = '#f1c29b';
-        ctx.beginPath(); ctx.arc(0, -15, 8.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#451a03';
-        ctx.beginPath(); ctx.arc(-2.8, -16, 1.2, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(2.8, -16, 1.2, 0, Math.PI * 2); ctx.fill();
+        ctx.translate(W * (0.14 + k * 0.10), H + 10);
+        ctx.scale(s * 0.72, s * 0.72);
+        const kShirts = ['#2b5b84', '#2e6f56', '#8a5a2b'];
+        ctx.fillStyle = kShirts[k % 3];
+        ctx.beginPath(); ctx.roundRect(-24, -68, 48, 72, 16); ctx.fill();
+        ctx.fillStyle = '#3b2417';
+        ctx.beginPath(); ctx.arc(0, -96, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e5b996';
+        ctx.beginPath(); ctx.ellipse(0, -92, 19, 22, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1c1917';
+        ctx.beginPath(); ctx.arc(-6, -94, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(6, -94, 2, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
-      // 8. Pet Dog
+      // Pet Dog (warm golden retriever silhouette)
       if (state.hasPet) {
         ctx.save();
-        ctx.translate(W * 0.82, groundY + 24 * vScale);
-        ctx.scale(vScale, vScale);
-        ctx.fillStyle = '#b45309';
-        ctx.beginPath(); ctx.ellipse(0, 0, 13, 8, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(-9, -8, 7.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#78350f';
-        ctx.beginPath(); ctx.ellipse(-14, -6, 3, 5.5, 0.2, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#0f172a';
-        ctx.beginPath(); ctx.arc(-12, -9, 1.3, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#b45309';
-        ctx.lineWidth = 2.8;
-        ctx.beginPath(); ctx.moveTo(11, -2); ctx.lineTo(18, -9 + Math.sin(t * 10) * 4); ctx.stroke();
+        ctx.translate(W * 0.87, H - 10);
+        ctx.scale(s * 0.85, s * 0.85);
+        ctx.fillStyle = '#a1622a';
+        ctx.beginPath(); ctx.ellipse(0, -18, 22, 28, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(-4, -44, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#784418';
+        ctx.beginPath(); ctx.ellipse(-15, -40, 5, 11, 0.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(7, -40, 5, 11, -0.2, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
-      // 9. MAIN CHARACTER
+      try { ctx.filter = 'none'; } catch (e) {}
+      ctx.restore();
+
+      // --- 2. HERO SUBJECT: CLOSE-UP PHOTO-REALISTIC PORTRAIT ---
       const cx = W * 0.48;
       const isBaby = age < 5;
       const isChild = age >= 5 && age < 14;
-      const ageScale = isBaby ? 0.68 : (isChild ? 0.84 : 1.0);
-      const totalScale = ageScale * vScale;
-      const slouch = isFrail ? 6 : 0;
-      const baseY = H - 2;
+      const ageScale = isBaby ? 0.80 : (isChild ? 0.92 : 1.04);
+      const pScale = s * ageScale;
+      const slouch = isFrail ? 8 : 0;
 
       ctx.save();
-      ctx.translate(cx, baseY);
-      ctx.scale(totalScale, totalScale);
+      ctx.translate(cx, H + 4);
+      ctx.scale(pScale, pScale);
 
-      const skinBase = phys < 30 ? '#d6d3d1' : (phys < 55 ? '#e7c4a4' : '#f2be96');
-      const skinShade = phys < 30 ? '#a8a29e' : '#d69c72';
-      const hairCol = apparent >= 74 ? '#e2e8f0' : (apparent >= 52 ? '#94a3b8' : '#3b2417');
-      const shirtCol = isRich ? '#4f46e5' : (isPoor ? '#57534e' : (isBuff ? '#059669' : '#0284c7'));
+      // Realistic skin palette with health & light modeling
+      const skinHi = phys < 30 ? '#dcd4cc' : (phys < 55 ? '#ecc7aa' : '#f5cdb0');
+      const skinMid = phys < 30 ? '#b8ada3' : (phys < 55 ? '#d4a17e' : '#dfaa84');
+      const skinShad = phys < 30 ? '#877c72' : '#9c6644';
+      const hairBase = apparent >= 75 ? '#d8dce2' : (apparent >= 54 ? '#787e87' : '#2c1b12');
+      const hairHi = apparent >= 75 ? '#f8fafc' : (apparent >= 54 ? '#cbd5e1' : '#573a29');
 
+      const shoulderW = isBuff ? 96 : (isFrail ? 60 : 76);
+      const torsoTop = -94 + breath + slouch;
+
+      // Muscular Trapezius & Deltoids when physically fit!
       if (isBuff) {
-        const aura = ctx.createRadialGradient(0, -68, 12, 0, -68, 58);
-        aura.addColorStop(0, 'rgba(52, 211, 153, 0.28)');
-        aura.addColorStop(1, 'rgba(52, 211, 153, 0)');
-        ctx.fillStyle = aura;
-        ctx.beginPath(); ctx.arc(0, -68, 58, 0, Math.PI * 2); ctx.fill();
-      }
-
-      const shoulderW = isBuff ? 46 : (isFrail ? 26 : 34);
-      const torsoTopY = -66 + breath + slouch;
-
-      if (isBuff) {
-        ctx.fillStyle = skinBase;
-        ctx.beginPath(); ctx.ellipse(-shoulderW - 4, torsoTopY + 22, 13, 18, 0.25, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(shoulderW + 4, torsoTopY + 22, 13, 18, -0.25, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(-shoulderW - 10, torsoTopY + 42, 9, 14, -0.1, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(shoulderW + 10, torsoTopY + 42, 9, 14, 0.1, 0, Math.PI * 2); ctx.fill();
-      }
-
-      const shirtGrad = ctx.createLinearGradient(-shoulderW, torsoTopY, shoulderW, 4);
-      shirtGrad.addColorStop(0, shirtCol);
-      shirtGrad.addColorStop(1, '#0f172a');
-      ctx.fillStyle = shirtGrad;
-      ctx.beginPath();
-      ctx.moveTo(-shoulderW, 4);
-      ctx.quadraticCurveTo(-shoulderW + 2, torsoTopY, 0, torsoTopY);
-      ctx.quadraticCurveTo(shoulderW - 2, torsoTopY, shoulderW, 4);
-      ctx.closePath();
-      ctx.fill();
-
-      if (isRich && !isBaby) {
-        ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 2.6;
+        const trapG = ctx.createLinearGradient(-50, torsoTop - 16, 50, torsoTop + 20);
+        trapG.addColorStop(0, skinMid); trapG.addColorStop(0.5, skinHi); trapG.addColorStop(1, skinShad);
+        ctx.fillStyle = trapG;
         ctx.beginPath();
-        ctx.arc(0, torsoTopY + 4, 15, 0.15 * Math.PI, 0.85 * Math.PI);
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = skinShade;
-      ctx.beginPath(); ctx.roundRect(-9, torsoTopY - 14, 18, 20, 6); ctx.fill();
-
-      const headY = torsoTopY - 40;
-      const headGrad = ctx.createRadialGradient(-8, headY - 8, 5, 0, headY, 34);
-      headGrad.addColorStop(0, skinBase);
-      headGrad.addColorStop(1, skinShade);
-      ctx.fillStyle = headGrad;
-      ctx.beginPath(); ctx.ellipse(0, headY, 27, 30, 0, 0, Math.PI * 2); ctx.fill();
-
-      ctx.fillStyle = hairCol;
-      if (isBaby) {
-        ctx.strokeStyle = hairCol;
-        ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(-4, headY - 29); ctx.quadraticCurveTo(2, headY - 40, 8, headY - 28); ctx.stroke();
-      } else if (apparent >= 75) {
-        ctx.beginPath(); ctx.arc(-22, headY - 8, 8, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(22, headY - 8, 8, 0, Math.PI * 2); ctx.fill();
-      } else {
-        ctx.beginPath();
-        ctx.moveTo(-28, headY - 6);
-        ctx.quadraticCurveTo(-26, headY - 36, 0, headY - 35);
-        ctx.quadraticCurveTo(26, headY - 36, 28, headY - 6);
-        ctx.quadraticCurveTo(14, headY - 20, 0, headY - 19);
-        ctx.quadraticCurveTo(-14, headY - 20, -28, headY - 6);
+        ctx.moveTo(-24, torsoTop - 18);
+        ctx.lineTo(-68, torsoTop + 8);
+        ctx.lineTo(68, torsoTop + 8);
+        ctx.lineTo(24, torsoTop - 18);
+        ctx.closePath();
         ctx.fill();
       }
 
-      if (apparent >= 48) {
-        ctx.strokeStyle = 'rgba(120, 80, 50, 0.45)';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(-14, headY - 13); ctx.quadraticCurveTo(0, headY - 16, 14, headY - 13); ctx.stroke();
-      }
-      if (apparent >= 68 || ment < 30) {
-        ctx.strokeStyle = 'rgba(100, 70, 60, 0.5)';
-        ctx.lineWidth = 1.3;
-        ctx.beginPath(); ctx.arc(-10, headY + 2, 5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
-        ctx.beginPath(); ctx.arc(10, headY + 2, 5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
-      }
-
-      if (blink) {
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(-14, headY - 2); ctx.lineTo(-6, headY - 2); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(6, headY - 2); ctx.lineTo(14, headY - 2); ctx.stroke();
-      } else if (ment < 30) {
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(-10, headY - 2, 5, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(10, headY - 2, 5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#0f172a';
-        ctx.beginPath(); ctx.arc(-10, headY - 2, 2.2, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(10, headY - 2, 2.2, 0, Math.PI * 2); ctx.fill();
+      // Wardrobe (Tailored blazer if rich, athletic fitted crew if buff, worn hoodie if poor, casual jacket default)
+      const clothGrad = ctx.createLinearGradient(-shoulderW, torsoTop, shoulderW, 10);
+      if (isRich) {
+        clothGrad.addColorStop(0, '#1e2436'); clothGrad.addColorStop(0.5, '#2b334a'); clothGrad.addColorStop(1, '#0f131f');
+      } else if (isPoor) {
+        clothGrad.addColorStop(0, '#44403c'); clothGrad.addColorStop(1, '#1c1917');
+      } else if (isBuff) {
+        clothGrad.addColorStop(0, '#1e3a34'); clothGrad.addColorStop(0.5, '#2d5249'); clothGrad.addColorStop(1, '#0f1f1b');
       } else {
-        ctx.fillStyle = '#0f172a';
-        ctx.beginPath(); ctx.arc(-10, headY - 2, 3.2, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(10, headY - 2, 3.2, 0, Math.PI * 2); ctx.fill();
+        clothGrad.addColorStop(0, '#1e3a5f'); clothGrad.addColorStop(0.5, '#2b4c77'); clothGrad.addColorStop(1, '#101d30');
       }
-
-      if (apparent >= 42) {
-        ctx.strokeStyle = isRich ? '#fbbf24' : '#cbd5e1';
-        ctx.lineWidth = 1.8;
-        ctx.strokeRect(-18, headY - 8, 15, 11);
-        ctx.strokeRect(3, headY - 8, 15, 11);
-        ctx.beginPath(); ctx.moveTo(-3, headY - 3); ctx.lineTo(3, headY - 3); ctx.stroke();
-      }
-
-      ctx.strokeStyle = '#451a03';
-      ctx.lineWidth = 2.6;
-      ctx.lineCap = 'round';
+      ctx.fillStyle = clothGrad;
       ctx.beginPath();
-      if (ment >= 68) {
-        ctx.moveTo(-10, headY + 12);
-        ctx.quadraticCurveTo(0, headY + 22, 10, headY + 12);
-      } else if (ment >= 35) {
-        ctx.moveTo(-9, headY + 15);
-        ctx.lineTo(9, headY + 15);
+      ctx.moveTo(-shoulderW - 14, 10);
+      ctx.bezierCurveTo(-shoulderW - 8, torsoTop + 14, -shoulderW * 0.55, torsoTop - 2, -22, torsoTop - 4);
+      ctx.lineTo(22, torsoTop - 4);
+      ctx.bezierCurveTo(shoulderW * 0.55, torsoTop - 2, shoulderW + 8, torsoTop + 14, shoulderW + 14, 10);
+      ctx.closePath();
+      ctx.fill();
+
+      // Shirt collar / lapels detail
+      if (isRich && !isBaby) {
+        // Crisp white dress shirt V + silk tie
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(-22, torsoTop - 4); ctx.lineTo(0, torsoTop + 42); ctx.lineTo(22, torsoTop - 4); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#7f1d1d';
+        ctx.beginPath(); ctx.moveTo(-6, torsoTop + 2); ctx.lineTo(6, torsoTop + 2); ctx.lineTo(8, torsoTop + 48); ctx.lineTo(0, torsoTop + 56); ctx.lineTo(-8, torsoTop + 48); ctx.closePath(); ctx.fill();
+        // Gold lapel pin
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.arc(28, torsoTop + 26, 2.5, 0, Math.PI * 2); ctx.fill();
       } else {
-        ctx.moveTo(-10, headY + 18);
-        ctx.quadraticCurveTo(0, headY + 9, 10, headY + 18);
+        // Crew neck rim shadow
+        ctx.strokeStyle = 'rgba(0,0,0,0.35)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(0, torsoTop - 4, 23, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
       }
+
+      // Neck with anatomical sternocleidomastoid shading
+      const neckW = isBuff ? 24 : (isFrail ? 15 : 19);
+      const neckG = ctx.createLinearGradient(-neckW, torsoTop - 32, neckW, torsoTop);
+      neckG.addColorStop(0, skinShad); neckG.addColorStop(0.42, skinMid); neckG.addColorStop(0.75, skinHi); neckG.addColorStop(1, skinShad);
+      ctx.fillStyle = neckG;
+      ctx.beginPath();
+      ctx.moveTo(-neckW, torsoTop + 4);
+      ctx.lineTo(-neckW + 2, torsoTop - 34);
+      ctx.lineTo(neckW - 2, torsoTop - 34);
+      ctx.lineTo(neckW, torsoTop + 4);
+      ctx.quadraticCurveTo(0, torsoTop + 14, -neckW, torsoTop + 4);
+      ctx.fill();
+
+      // Cast shadow from chin onto neck
+      ctx.fillStyle = 'rgba(30, 15, 8, 0.36)';
+      ctx.beginPath(); ctx.ellipse(0, torsoTop - 24, neckW * 0.92, 12, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Head position
+      const hy = torsoTop - 68;
+
+      // Ears with inner shadow
+      [-40, 40].forEach(ex => {
+        ctx.fillStyle = skinMid;
+        ctx.beginPath(); ctx.ellipse(ex, hy + 4, 7.5, 13, ex < 0 ? -0.1 : 0.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(90, 45, 25, 0.35)';
+        ctx.beginPath(); ctx.ellipse(ex + (ex < 0 ? 1.5 : -1.5), hy + 4, 3.5, 7.5, 0, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Realistic sculpted head contour (forehead -> cheekbones -> tapered jaw -> chin)
+      const jawW = isFrail ? 30 : (isBuff ? 38 : 35);
+      const faceG = ctx.createRadialGradient(-12, hy - 14, 8, 2, hy + 4, 58);
+      faceG.addColorStop(0, skinHi);
+      faceG.addColorStop(0.58, skinMid);
+      faceG.addColorStop(1, skinShad);
+      ctx.fillStyle = faceG;
+      ctx.beginPath();
+      ctx.moveTo(0, hy - 50);
+      ctx.bezierCurveTo(34, hy - 50, 43, hy - 22, 41, hy + 4);
+      ctx.bezierCurveTo(39, hy + 26, jawW * 0.72, hy + 44, 0, hy + 48);
+      ctx.bezierCurveTo(-jawW * 0.72, hy + 44, -39, hy + 26, -41, hy + 4);
+      ctx.bezierCurveTo(-43, hy - 22, -34, hy - 50, 0, hy - 50);
+      ctx.closePath();
+      ctx.fill();
+
+      // Cheekbone warmth (subtle healthy blush / subsurface scattering)
+      if (phys >= 45) {
+        const blushAlpha = phys >= 75 ? 0.16 : 0.08;
+        [-20, 20].forEach(bx => {
+          const bg2 = ctx.createRadialGradient(bx, hy + 10, 1, bx, hy + 10, 16);
+          bg2.addColorStop(0, `rgba(215, 95, 75, ${blushAlpha})`);
+          bg2.addColorStop(1, 'rgba(215, 95, 75, 0)');
+          ctx.fillStyle = bg2;
+          ctx.beginPath(); ctx.arc(bx, hy + 10, 16, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      // Gaunt cheek hollows if frail/aged
+      if (isFrail || apparent >= 75) {
+        [-23, 23].forEach(hx => {
+          ctx.fillStyle = 'rgba(55, 32, 22, 0.18)';
+          ctx.beginPath(); ctx.ellipse(hx, hy + 18, 9, 13, hx < 0 ? 0.3 : -0.3, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      // Realistic Eye Sockets (subtle ambient shadow)
+      [-16, 16].forEach(ex => {
+        const sg = ctx.createRadialGradient(ex, hy - 3, 2, ex, hy - 3, 14);
+        sg.addColorStop(0, 'rgba(65, 38, 26, 0.24)');
+        sg.addColorStop(1, 'rgba(65, 38, 26, 0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath(); ctx.arc(ex, hy - 3, 14, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Realistic Eyes (sclera, iris, pupil, specular catchlight, upper lid)
+      [-16, 16].forEach(ex => {
+        if (blink) {
+          ctx.strokeStyle = '#3b2417';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(ex - 8, hy - 2); ctx.quadraticCurveTo(ex, hy + 1, ex + 8, hy - 2); ctx.stroke();
+        } else {
+          const eyeH = ment < 30 ? 5.6 : 4.5;
+          // Sclera
+          ctx.fillStyle = phys < 30 ? '#e5ded8' : '#f8fafc';
+          ctx.beginPath(); ctx.ellipse(ex, hy - 2, 8.2, eyeH, 0, 0, Math.PI * 2); ctx.fill();
+          // Iris
+          const irisG = ctx.createRadialGradient(ex, hy - 2, 1, ex, hy - 2, 4.3);
+          irisG.addColorStop(0, '#1e3a5f'); irisG.addColorStop(0.7, '#3b6e8c'); irisG.addColorStop(1, '#0f172a');
+          ctx.fillStyle = irisG;
+          ctx.beginPath(); ctx.arc(ex, hy - 2, 4.2, 0, Math.PI * 2); ctx.fill();
+          // Pupil
+          ctx.fillStyle = '#05070c';
+          ctx.beginPath(); ctx.arc(ex, hy - 2, 2.1, 0, Math.PI * 2); ctx.fill();
+          // Photographic catchlight!
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+          ctx.beginPath(); ctx.arc(ex - 1.5, hy - 3.5, 1.3, 0, Math.PI * 2); ctx.fill();
+          // Upper eyelid lash line
+          ctx.strokeStyle = '#24150e';
+          ctx.lineWidth = 2.0;
+          ctx.beginPath(); ctx.moveTo(ex - 8.5, hy - 1.5); ctx.quadraticCurveTo(ex, hy - 8.2, ex + 8.5, hy - 1.5); ctx.stroke();
+          // Eyelid crease
+          ctx.strokeStyle = 'rgba(80, 45, 28, 0.45)';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(ex - 8, hy - 6.5); ctx.quadraticCurveTo(ex, hy - 10.5, ex + 8, hy - 6.5); ctx.stroke();
+        }
+      });
+
+      // Natural Eyebrows (angle reflects mood)
+      ctx.strokeStyle = hairBase;
+      ctx.lineWidth = isBaby ? 1.8 : 3.2;
+      ctx.lineCap = 'round';
+      const browTilt = ment < 35 ? 2.5 : (ment >= 70 ? -1.5 : 0);
+      ctx.beginPath(); ctx.moveTo(-25, hy - 12 - browTilt); ctx.quadraticCurveTo(-16, hy - 16, -7, hy - 12 + browTilt); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(7, hy - 12 + browTilt); ctx.quadraticCurveTo(16, hy - 16, 25, hy - 12 - browTilt); ctx.stroke();
+
+      // Realistic Sculpted Nose (bridge highlight + side shadow + tip + nostrils)
+      ctx.strokeStyle = 'rgba(110, 62, 38, 0.35)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(3, hy - 5); ctx.lineTo(5.5, hy + 11); ctx.stroke();
+      // Nose bridge highlight
+      ctx.strokeStyle = 'rgba(255, 240, 225, 0.32)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(-1, hy - 4); ctx.lineTo(-1, hy + 10); ctx.stroke();
+      // Nose tip shadow & nostrils
+      ctx.fillStyle = 'rgba(95, 50, 30, 0.35)';
+      ctx.beginPath(); ctx.ellipse(0, hy + 13.5, 7.5, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(50, 22, 12, 0.55)';
+      ctx.beginPath(); ctx.ellipse(-4, hy + 13.5, 2.2, 1.2, 0.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(4, hy + 13.5, 2.2, 1.2, -0.2, 0, Math.PI * 2); ctx.fill();
+
+      // Realistic Lips & Expression
+      const mouthY = hy + 26;
+      const smileCurve = ment >= 68 ? 7 : (ment >= 38 ? 1.5 : -5.5);
+      // Upper lip
+      ctx.fillStyle = 'rgba(155, 72, 65, 0.65)';
+      ctx.beginPath();
+      ctx.moveTo(-13, mouthY);
+      ctx.quadraticCurveTo(-5, mouthY - 3.5, 0, mouthY - 2);
+      ctx.quadraticCurveTo(5, mouthY - 3.5, 13, mouthY);
+      ctx.quadraticCurveTo(0, mouthY + smileCurve * 0.45, -13, mouthY);
+      ctx.fill();
+      // Lower lip
+      ctx.fillStyle = 'rgba(182, 92, 84, 0.58)';
+      ctx.beginPath();
+      ctx.moveTo(-12, mouthY);
+      ctx.quadraticCurveTo(0, mouthY + smileCurve + 6, 12, mouthY);
+      ctx.quadraticCurveTo(0, mouthY + smileCurve * 0.45, -12, mouthY);
+      ctx.fill();
+      // Mouth parting line
+      ctx.strokeStyle = 'rgba(72, 26, 22, 0.72)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-13, mouthY);
+      ctx.quadraticCurveTo(0, mouthY + smileCurve * 0.65, 13, mouthY);
       ctx.stroke();
 
-      if (phys < 35) {
-        ctx.save();
-        ctx.translate(15, headY - 12);
-        ctx.rotate(0.35);
-        ctx.fillStyle = '#fca5a5';
-        ctx.fillRect(-7, -3, 14, 6);
-        ctx.restore();
+      // Dynamic Aging Wrinkles (forehead, crow's feet, nasolabial folds, under-eye)
+      if (apparent >= 36) {
+        const wAlpha = Math.min(0.55, (apparent - 32) / 95);
+        ctx.strokeStyle = `rgba(92, 52, 34, ${wAlpha})`;
+        ctx.lineWidth = 1.1;
+        // Nasolabial folds
+        ctx.beginPath(); ctx.moveTo(-11, hy + 14); ctx.quadraticCurveTo(-18, hy + 22, -16, hy + 31); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(11, hy + 14); ctx.quadraticCurveTo(18, hy + 22, 16, hy + 31); ctx.stroke();
+      }
+      if (apparent >= 46) {
+        const wAlpha = Math.min(0.58, (apparent - 42) / 80);
+        ctx.strokeStyle = `rgba(92, 52, 34, ${wAlpha})`;
+        ctx.lineWidth = 1.1;
+        // Forehead lines
+        ctx.beginPath(); ctx.moveTo(-20, hy - 25); ctx.quadraticCurveTo(0, hy - 28, 20, hy - 25); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-16, hy - 32); ctx.quadraticCurveTo(0, hy - 34, 16, hy - 32); ctx.stroke();
+        // Crow's feet
+        [-26, 26].forEach(cx2 => {
+          const dir = cx2 < 0 ? -1 : 1;
+          ctx.beginPath(); ctx.moveTo(cx2, hy - 3); ctx.lineTo(cx2 + dir * 5, hy - 6); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx2, hy - 1); ctx.lineTo(cx2 + dir * 5, hy + 2); ctx.stroke();
+        });
+      }
+      if (apparent >= 60 || ment < 32) {
+        ctx.strokeStyle = 'rgba(72, 42, 38, 0.42)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(-16, hy + 2, 7.5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+        ctx.beginPath(); ctx.arc(16, hy + 2, 7.5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
       }
 
-      if (apparent >= 68 || isFrail) {
-        ctx.strokeStyle = '#b45309';
-        ctx.lineWidth = 3.6;
-        ctx.beginPath(); ctx.moveTo(shoulderW + 4, torsoTopY + 15); ctx.lineTo(shoulderW + 4, 4); ctx.stroke();
-        ctx.beginPath(); ctx.arc(shoulderW + 10, torsoTopY + 15, 6, Math.PI, 0); ctx.stroke();
+      // Layered Realistic Hair Strands
+      ctx.save();
+      if (isBaby) {
+        ctx.strokeStyle = hairBase; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(-4, hy - 48); ctx.quadraticCurveTo(3, hy - 58, 10, hy - 47); ctx.stroke();
+      } else {
+        const thinning = apparent >= 72;
+        if (!thinning) {
+          // Base hair volume
+          ctx.fillStyle = hairBase;
+          ctx.beginPath();
+          ctx.moveTo(-42, hy - 4);
+          ctx.bezierCurveTo(-46, hy - 44, -24, hy - 58, 0, hy - 56);
+          ctx.bezierCurveTo(26, hy - 58, 46, hy - 44, 42, hy - 4);
+          ctx.bezierCurveTo(32, hy - 32, 16, hy - 36, 0, hy - 35);
+          ctx.bezierCurveTo(-18, hy - 36, -32, hy - 32, -42, hy - 4);
+          ctx.fill();
+        } else {
+          // Distinguished thinning silver side tufts
+          ctx.fillStyle = hairBase;
+          ctx.beginPath(); ctx.ellipse(-37, hy - 14, 9, 17, 0.15, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(37, hy - 14, 9, 17, -0.15, 0, Math.PI * 2); ctx.fill();
+        }
+        // Individual specular hair strands for photographic texture
+        ctx.strokeStyle = hairHi;
+        ctx.lineWidth = 1.1;
+        ctx.globalAlpha = 0.45;
+        const strandCount = thinning ? 8 : 26;
+        for (let i = 0; i < strandCount; i++) {
+          const sx = -32 + (i / strandCount) * 64;
+          if (thinning && Math.abs(sx) < 22) continue;
+          ctx.beginPath();
+          ctx.moveTo(sx, hy - 46 + Math.abs(sx) * 0.35);
+          ctx.quadraticCurveTo(sx + 4, hy - 54 + Math.abs(sx) * 0.25, sx + 10, hy - 36 + Math.abs(sx) * 0.45);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+
+      // Wire-rimmed Glasses with subtle lens sheen (apparent age >= 42)
+      if (apparent >= 42) {
+        ctx.strokeStyle = isRich ? '#d4af37' : '#94a3b8';
+        ctx.lineWidth = 1.6;
+        ctx.fillStyle = 'rgba(200, 230, 255, 0.10)';
+        [-16, 16].forEach(gx => {
+          ctx.beginPath(); ctx.roundRect(gx - 11, hy - 9, 22, 14, 4); ctx.fill(); ctx.stroke();
+          // Lens reflection streak
+          ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(gx - 7, hy - 6); ctx.lineTo(gx - 2, hy + 2); ctx.stroke();
+          ctx.strokeStyle = isRich ? '#d4af37' : '#94a3b8'; ctx.lineWidth = 1.6;
+        });
+        ctx.beginPath(); ctx.moveTo(-5, hy - 3); ctx.lineTo(5, hy - 3); ctx.stroke();
       }
 
-      if (age >= 90) {
-        ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.ellipse(0, headY - 39, 20, 4.5, 0, 0, Math.PI * 2); ctx.stroke();
-      }
+      // Subtle Golden Rim Light around head & shoulders (cinematic portrait photography!)
+      ctx.strokeStyle = ment < 35 ? 'rgba(148, 163, 184, 0.22)' : 'rgba(255, 224, 160, 0.28)';
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.arc(0, hy - 2, 41, -0.35 * Math.PI, 0.15 * Math.PI);
+      ctx.stroke();
 
       ctx.restore();
 
-      // 10. Mental Health Weather
-      if (ment < 35) {
-        const cloudX = cx, cloudY = 22 * vScale;
-        ctx.fillStyle = '#475569';
-        ctx.beginPath(); ctx.ellipse(cloudX, cloudY, 22 * vScale, 9 * vScale, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(cloudX - 11 * vScale, cloudY - 3 * vScale, 8 * vScale, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(cloudX + 9 * vScale, cloudY - 4 * vScale, 9 * vScale, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 1.6;
-        for (let r = -10; r <= 10; r += 7) {
-          const dropY = (t * 55 + Math.abs(r) * 5) % (20 * vScale);
-          ctx.beginPath();
-          ctx.moveTo(cloudX + r * vScale, cloudY + 9 * vScale + dropY);
-          ctx.lineTo(cloudX + (r - 2.5) * vScale, cloudY + 15 * vScale + dropY);
-          ctx.stroke();
-        }
-      } else if (ment >= 76) {
-        ctx.fillStyle = 'rgba(254, 240, 138, 0.85)';
-        for (let s = 0; s < 4; s++) {
-          const sx = cx + (s % 2 === 0 ? -52 : 52) * vScale + Math.sin(t * 2 + s) * 5;
-          const sy = (28 + s * 18) * vScale + Math.cos(t * 2.5 + s) * 3;
-          ctx.beginPath(); ctx.arc(sx, sy, 2.0, 0, Math.PI * 2); ctx.fill();
+      // --- 3. 35MM FILM POST-PROCESSING (GRAIN + VIGNETTE + COLOR GRADE) ---
+      // Animated subtle analog grain
+      ctx.save();
+      const gx = -Math.floor(Math.random() * 40);
+      const gy = -Math.floor(Math.random() * 40);
+      for (let x = gx; x < W; x += 160) {
+        for (let y = gy; y < H; y += 160) {
+          ctx.drawImage(grainCanvas, x, y);
         }
       }
+      ctx.restore();
+
+      // Photographic lens vignette
+      const vig = ctx.createRadialGradient(W * 0.5, H * 0.48, Math.min(W, H) * 0.35, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(3, 6, 14, 0.58)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
     }
 
     function animate(now) {
@@ -1450,33 +1619,76 @@
       requestAnimationFrame(animate);
     }
 
-    // Scoreboard Logic (sorted by Fulfilling Life Score!)
-    function getScores() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    /* =====================================================================
+       PERSISTENT GLOBAL SCOREBOARD (Firebase REST + Local Fallback)
+       ===================================================================== */
+    function getLocalScores() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]'); }
       catch (e) { return []; }
     }
 
-    function saveScore(name, age, fulfill) {
-      const scores = getScores();
-      const today = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: '2-digit' });
-      scores.push({
-        name: name.trim() || 'Anonymous',
-        age,
-        fulfill: Math.round(fulfill),
-        date: today
-      });
+    function saveLocalScore(entry) {
+      const scores = getLocalScores();
+      scores.push(entry);
       scores.sort((a, b) => b.fulfill - a.fulfill || b.age - a.age);
-      const top = scores.slice(0, 15);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(top));
+      const top = scores.slice(0, 20);
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(top));
       return top;
     }
 
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    async function fetchScores() {
+      if (!GLOBAL_DB_URL) {
+        return { mode: 'local', scores: getLocalScores() };
+      }
+      try {
+        const res = await fetch(`${GLOBAL_DB_URL.replace(/\/$/, '')}/scores.json`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const list = data ? Object.values(data).filter(x => x && typeof x.fulfill === 'number') : [];
+        list.sort((a, b) => b.fulfill - a.fulfill || b.age - a.age);
+        return { mode: 'global', scores: list.slice(0, 20) };
+      } catch (e) {
+        return { mode: 'local-fallback', scores: getLocalScores() };
+      }
     }
 
-    function renderBoard(tbodyEl) {
-      const scores = getScores();
+    async function submitScore(name, age, fulfill) {
+      const today = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: '2-digit' });
+      const entry = {
+        name: name.trim() || 'Anonymous',
+        age,
+        fulfill: Math.round(fulfill),
+        date: today,
+        ts: Date.now()
+      };
+      // Always mirror locally too
+      saveLocalScore(entry);
+
+      if (GLOBAL_DB_URL) {
+        try {
+          await fetch(`${GLOBAL_DB_URL.replace(/\/$/, '')}/scores.json`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(entry)
+          });
+        } catch (e) {}
+      }
+      return fetchScores();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    async function renderBoard(tbodyEl, badgeEl) {
+      tbodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:10px;">Loading scores...</td></tr>`;
+      const result = await fetchScores();
+      if (badgeEl) {
+        if (result.mode === 'global') badgeEl.textContent = '🌐 Global Live Scoreboard';
+        else if (result.mode === 'local-fallback') badgeEl.textContent = '⚠️ Offline — Local Scores';
+        else badgeEl.textContent = '📱 Local Device (Add Firebase URL for Global)';
+      }
+      const scores = result.scores;
       if (!scores.length) {
         tbodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:10px;">No lifespans recorded yet.</td></tr>`;
         return;
@@ -1487,7 +1699,7 @@
           <td>${escapeHtml(s.name)}</td>
           <td>${s.age}${s.age >= 100 ? '★' : ''}</td>
           <td><strong>${(s.fulfill || 0).toLocaleString()}</strong></td>
-          <td style="color:var(--muted)">${s.date}</td>
+          <td style="color:var(--muted)">${escapeHtml(s.date || '')}</td>
         </tr>
       `).join('');
     }
@@ -1507,15 +1719,15 @@
       playerNameInput.value = '';
       saveScoreBtn.disabled = false;
       saveScoreBtn.textContent = 'Save';
-      renderBoard(endBoardBody);
+      renderBoard(endBoardBody, endSyncBadge);
       endModal.classList.remove('hidden');
     }
 
     function resetGame() {
       state = {
         age: 0,
-        phys: 76,
-        ment: 76,
+        phys: 75,
+        ment: 75,
         wealth: 300,
         physFound: 0,
         mentFound: 0,
@@ -1525,7 +1737,7 @@
         hasHouse: false,
         hasPet: false,
         hasCar: false,
-        sliders: [50, 50, 50],
+        sliders: [0, 0, 0],
         gameOver: false,
         savedThisRun: false
       };
@@ -1533,7 +1745,7 @@
       updateUI({
         tag: 'Age 0',
         tone: '',
-        text: "Early habits echo into adulthood. Wealth compounds. Survive to 100 & maximize Fulfilling Life!"
+        text: "Split 100 annual focus points across Body, Mind & Wealth. No random deaths—survive on strategy!"
       });
     }
 
@@ -1541,17 +1753,18 @@
     document.getElementById('restartBtn').addEventListener('click', resetGame);
     document.getElementById('playAgainBtn').addEventListener('click', resetGame);
 
-    saveScoreBtn.addEventListener('click', () => {
+    saveScoreBtn.addEventListener('click', async () => {
       if (state.savedThisRun) return;
-      saveScore(playerNameInput.value, state.age, state.fulfillment);
       state.savedThisRun = true;
       saveScoreBtn.disabled = true;
+      saveScoreBtn.textContent = 'Saving...';
+      await submitScore(playerNameInput.value, state.age, state.fulfillment);
       saveScoreBtn.textContent = 'Saved ✓';
-      renderBoard(endBoardBody);
+      renderBoard(endBoardBody, endSyncBadge);
     });
 
     document.getElementById('openBoardBtn').addEventListener('click', () => {
-      renderBoard(standaloneBoardBody);
+      renderBoard(standaloneBoardBody, boardSyncBadge);
       boardModal.classList.remove('hidden');
     });
     document.getElementById('closeBoardBtn').addEventListener('click', () => {
