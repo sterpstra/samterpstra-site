@@ -597,6 +597,178 @@
       margin-top: 2px;
     }
 
+
+    /* Difficulty Picker Cards */
+    .diff-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+    .diff-cap {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--wlth);
+    }
+
+    /* Swipeable Retrospective Modal */
+    .retro-box {
+      width: 100%;
+      max-width: 390px;
+      background: #0d1426;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .retro-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .retro-counter {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .retro-skip-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .retro-skip-btn:hover { color: #fff; border-color: var(--accent); }
+    .retro-deck {
+      position: relative;
+      height: 225px;
+      width: 100%;
+      perspective: 900px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .retro-card {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(155deg, #17233f 0%, #10182b 100%);
+      border: 1px solid #334a78;
+      border-radius: 16px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+      cursor: grab;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      will-change: transform;
+    }
+    .retro-card:active { cursor: grabbing; }
+    .retro-card.behind {
+      transform: scale(0.94) translateY(10px);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .retro-age-tag {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .retro-icon { font-size: 2.5rem; line-height: 1; }
+    .retro-title { font-size: 1.08rem; font-weight: 900; color: #fff; }
+    .retro-desc { font-size: 0.8rem; color: #cbd5e1; line-height: 1.38; }
+    .retro-hint { font-size: 0.68rem; color: var(--muted); }
+
+    /* Score Breakdown Box */
+    .breakdown-box {
+      background: rgba(8, 12, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      margin: 6px 0 9px;
+      text-align: left;
+      font-size: 0.72rem;
+    }
+    .breakdown-title {
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .bd-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 2px 0;
+      color: #cbd5e1;
+    }
+    .bd-row.bd-total {
+      border-top: 1px solid var(--border);
+      margin-top: 4px;
+      padding-top: 5px;
+      font-weight: 900;
+      color: var(--wlth);
+    }
+
+    /* Feedback Modal */
+    .star-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px 0 10px;
+    }
+    .star-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: #64748b;
+      font-size: 1.35rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s, color 0.15s;
+    }
+    .star-btn.active {
+      color: #fbbf24;
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.14);
+      transform: scale(1.06);
+    }
+    .fb-textarea {
+      width: 100%;
+      min-height: 74px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0a0f1d;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 8px;
+    }
+    .fb-textarea:focus { border-color: var(--accent); }
+
     .btn-primary {
       flex: 1;
       padding: 9px;
@@ -687,12 +859,14 @@
           <div class="end-card-val" id="endAge">42 yrs</div>
         </div>
         <div class="end-card">
-          <div class="end-card-label">Fulfilling Life</div>
-          <div class="end-card-val gold" id="endFulfill">3,420</div>
+          <div class="end-card-label" id="endScoreLabel">Fulfillment Score</div>
+          <div class="end-card-val gold" id="endFulfill">0 / 10,000</div>
         </div>
       </div>
 
       <p class="modal-sub" id="endReason"></p>
+
+      <div class="breakdown-box" id="scoreBreakdown"></div>
 
       <div class="name-row">
         <input type="text" id="playerNameInput" class="name-input" maxlength="16" placeholder="Enter your name..." />
@@ -703,7 +877,7 @@
 
       <table class="board-list">
         <thead>
-          <tr><th>#</th><th>Human</th><th>Age</th><th>Fulfill</th><th>Date</th></tr>
+          <tr><th>#</th><th>Human</th><th>Age</th><th>Fulfillment</th><th>Date</th></tr>
         </thead>
         <tbody id="endBoardBody"></tbody>
       </table>
@@ -719,10 +893,10 @@
     <div class="modal-box">
       <h2>🏆 Hall of Obsolete Humans</h2>
       <div class="sync-badge" id="boardSyncBadge">Loading...</div>
-      <p class="modal-sub">Ranked by Fulfilling Life Score (max 10,000).</p>
+      <p class="modal-sub">Ranked by Fulfillment Score (Easy max 8,000 • Medium max 9,000 • Hard max 10,000).</p>
       <table class="board-list">
         <thead>
-          <tr><th>#</th><th>Human</th><th>Age</th><th>Fulfill</th><th>Date</th></tr>
+          <tr><th>#</th><th>Human</th><th>Age</th><th>Fulfillment</th><th>Date</th></tr>
         </thead>
         <tbody id="standaloneBoardBody"></tbody>
       </table>
@@ -751,6 +925,74 @@
       <p class="modal-sub" id="evText"></p>
       <div class="modal-actions">
         <button type="button" class="btn-primary" id="evContinueBtn">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Difficulty Selection Modal (Shown at Start of Game) -->
+  <div class="modal hidden" id="difficultyModal">
+    <div class="modal-box">
+      <div class="decision-tag">OBSOLETE • New Human</div>
+      <h2>Choose Difficulty</h2>
+      <p class="modal-sub">AI already outperforms humanity at everything. How unforgiving should your century be?</p>
+      <div class="decision-options">
+        <button type="button" class="dec-btn" data-diff="easy">
+          <div class="diff-badge-row">
+            <span class="dec-btn-title">🟢 Easy</span>
+            <span class="diff-cap">Max: 8,000</span>
+          </div>
+          <div class="dec-btn-desc">Gentler aging, lower costs of living, and easier grades in school.</div>
+        </button>
+        <button type="button" class="dec-btn" data-diff="medium">
+          <div class="diff-badge-row">
+            <span class="dec-btn-title">🟡 Medium</span>
+            <span class="diff-cap">Max: 9,000</span>
+          </div>
+          <div class="dec-btn-desc">Balanced trade-offs. You'll need real discipline in your 20s and smart life choices.</div>
+        </button>
+        <button type="button" class="dec-btn" data-diff="hard">
+          <div class="diff-badge-row">
+            <span class="dec-btn-title">🔴 Hard</span>
+            <span class="diff-cap">Max: 10,000</span>
+          </div>
+          <div class="dec-btn-desc">Ruthless AI economy, steeper aging, tough academics, and harsh chronic health wear.</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Swipeable Life Retrospective Modal -->
+  <div class="modal hidden" id="retroModal">
+    <div class="retro-box">
+      <div class="retro-header">
+        <span class="retro-counter" id="retroCounter">Memory 1 / 5</span>
+        <button type="button" class="retro-skip-btn" id="retroSkipBtn">Skip →</button>
+      </div>
+      <div class="retro-deck" id="retroDeck"></div>
+      <div class="retro-hint">Swipe card left or right — or tap Next</div>
+      <div class="modal-actions" style="margin-top:2px;">
+        <button type="button" class="btn-primary" id="retroNextBtn">Next Memory →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post-Score Feedback Modal -->
+  <div class="modal hidden" id="feedbackModal">
+    <div class="modal-box">
+      <div class="decision-tag">Quick Feedback</div>
+      <h2>How was your run?</h2>
+      <p class="modal-sub">Tap a star rating and optionally leave a note to help improve OBSOLETE.</p>
+      <div class="star-row" id="starRow">
+        <button type="button" class="star-btn" data-star="1">★</button>
+        <button type="button" class="star-btn" data-star="2">★</button>
+        <button type="button" class="star-btn" data-star="3">★</button>
+        <button type="button" class="star-btn" data-star="4">★</button>
+        <button type="button" class="star-btn" data-star="5">★</button>
+      </div>
+      <textarea id="feedbackInput" class="fb-textarea" maxlength="400" placeholder="Too hard? Too easy? Favorite event or idea? (optional)"></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="skipFeedbackBtn">Skip</button>
+        <button type="button" class="btn-primary" id="sendFeedbackBtn">Send Feedback</button>
       </div>
     </div>
   </div>
@@ -831,6 +1073,19 @@
     const evTitle = document.getElementById('evTitle');
     const evText = document.getElementById('evText');
     const evContinueBtn = document.getElementById('evContinueBtn');
+    const difficultyModal = document.getElementById('difficultyModal');
+    const retroModal = document.getElementById('retroModal');
+    const retroCounter = document.getElementById('retroCounter');
+    const retroDeck = document.getElementById('retroDeck');
+    const retroSkipBtn = document.getElementById('retroSkipBtn');
+    const retroNextBtn = document.getElementById('retroNextBtn');
+    const endScoreLabel = document.getElementById('endScoreLabel');
+    const scoreBreakdown = document.getElementById('scoreBreakdown');
+    const feedbackModal = document.getElementById('feedbackModal');
+    const starRow = document.getElementById('starRow');
+    const feedbackInput = document.getElementById('feedbackInput');
+    const skipFeedbackBtn = document.getElementById('skipFeedbackBtn');
+    const sendFeedbackBtn = document.getElementById('sendFeedbackBtn');
 
     // Pre-generate realistic 35mm film grain texture tile (offscreen canvas)
     const grainCanvas = document.createElement('canvas');
@@ -852,6 +1107,16 @@
 
     function rand(min, max) { return Math.random() * (max - min) + min; }
     function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    const DIFFICULTIES = {
+      easy:   { label: 'Easy',   decayMult: 0.88, costMult: 0.84, studyDrag: 0.34, gainMult: 1.04,  maxScore: 8000,  scoreMult: 0.80 },
+      medium: { label: 'Medium', decayMult: 0.93, costMult: 0.92, studyDrag: 0.36, gainMult: 1.015, maxScore: 9000,  scoreMult: 0.90 },
+      hard:   { label: 'Hard',   decayMult: 0.96, costMult: 0.99, studyDrag: 0.38, gainMult: 0.995, maxScore: 10000, scoreMult: 1.00 }
+    };
+
+    function getDiff() {
+      return DIFFICULTIES[state.difficulty || 'medium'];
+    }
 
     function isEarlyYears(age) { return age <= 5; }
     function isStudyingPhase(age) {
@@ -879,17 +1144,30 @@
       if (age < ws + 2 || isEarlyYears(age) || isStudyingPhase(age)) return 0;
       const span = 100 - (ws + 1);
       const prog = Math.max(0, (age - (ws + 1)) / span);
-      return Math.round(2000000 * Math.pow(prog, 3.0));
+      return Math.round(2000000 * getDiff().costMult * Math.pow(prog, 2.95));
     }
 
-    function annualLivingCost(age, houseTier, kids, hasCar, retired) {
+    function getActiveKids() {
+      return (state.children || []).filter(c => !c.movedOut);
+    }
+
+    function addChildAtAge(age) {
+      const num = (state.children ? state.children.length : 0) + 1;
+      const stayYears = Math.floor(rand(18, 26)); // 18 to 25 years at home
+      state.children.push({ num, bornAtAge: age, stayYears, movedOut: false });
+      state.kids = state.children.length;
+      return num;
+    }
+
+    function annualLivingCost(age, houseTier, activeKidsCount, hasCar, hasPet, retired) {
       const ws = state.workStartAge || 18;
       if (age < ws || isEarlyYears(age) || isStudyingPhase(age)) return 0;
       const prog = Math.max(0, (age - ws) / (100 - ws));
-      const base = 180 + Math.round(45000 * Math.pow(prog, 2.5));
+      const base = Math.round((440 + 42000 * Math.pow(prog, 2.45)) * getDiff().costMult);
       let extra = 0;
       if (houseTier > 0) extra += Math.round(base * 0.08 * houseTier);
-      if (kids > 0 && age < 65) extra += Math.round(base * 0.12 * kids);
+      if (activeKidsCount > 0) extra += Math.round(base * 0.13 * activeKidsCount);
+      if (hasPet) extra += Math.round(base * 0.055) + 450;
       if (hasCar) extra += Math.round(base * 0.07);
       const total = base + extra;
       return retired ? Math.round(total * 0.90) : total;
@@ -897,10 +1175,16 @@
 
     function eraIncomeScale(age) {
       const diff = requiredWealth(Math.min(100, age + 1)) - requiredWealth(age);
-      return Math.max(420, Math.round(diff * 2.05));
+      const twentiesMult = age < 30 ? 0.84 : 1.0;
+      return Math.max(380, Math.round(diff * 2.04 * twentiesMult));
     }
 
-    function formatMoney(n) {
+    function addTimeline(age, icon, tag, title, summary) {
+      if (!state.timeline) state.timeline = [];
+      state.timeline.push({ age, icon, tag, title, summary });
+    }
+
+        function formatMoney(n) {
       const sign = n < 0 ? '-' : '';
       const abs = Math.abs(Math.round(n));
       if (abs >= 1000000) return sign + '$' + (abs / 1000000).toFixed(2) + 'M';
@@ -922,12 +1206,47 @@
     }
 
     function getFulfillmentGrade(score) {
-      if (score >= 8200) return "S-Tier: Transcendent Organic Legend";
-      if (score >= 6500) return "A-Tier: Deeply Fulfilling Human Life";
-      if (score >= 4800) return "B-Tier: Respectable Biological Run";
-      if (score >= 3000) return "C-Tier: Adequately Obsolescent";
-      if (score >= 1500) return "D-Tier: Algorithmically Outpaced";
+      if (score >= 8500) return "S-Tier: Transcendent Organic Legend";
+      if (score >= 6800) return "A-Tier: Deeply Fulfilling Human Life";
+      if (score >= 5200) return "B-Tier: Respectable Biological Run";
+      if (score >= 3600) return "C-Tier: Adequately Obsolescent";
+      if (score >= 2000) return "D-Tier: Algorithmically Outpaced";
       return "F-Tier: AI Training Cautionary Tale";
+    }
+
+    function computeScoreBreakdown() {
+      const cfg = getDiff();
+      const yrs = Math.max(1, state.age);
+      const longevityPts = Math.min(4000, Math.round((state.age / 100) * 4000));
+      const bodyPts = Math.min(2000, Math.round((state.sumPhys / 100) * 2000));
+      const mindPts = Math.min(2000, Math.round((state.sumMent / 100) * 2000));
+      const wealthPts = Math.min(2000, Math.round((state.sumThird / 100) * 2000));
+
+      let milestonePts = 0;
+      if (state.degree && state.degree.level === 'college') milestonePts += 100;
+      if (state.isMarried) milestonePts += 100;
+      if (state.kids > 0) milestonePts += Math.min(150, state.kids * 50);
+      if (state.houseTier > 0) milestonePts += Math.min(100, Math.round(state.houseTier * 35));
+      if (state.retired) milestonePts += 50;
+      milestonePts = Math.min(500, milestonePts);
+
+      const rawTotal = Math.min(10000, longevityPts + bodyPts + mindPts + wealthPts + milestonePts);
+      const finalScore = Math.min(cfg.maxScore, Math.round(rawTotal * cfg.scoreMult));
+
+      return {
+        longevityPts,
+        bodyPts,
+        mindPts,
+        wealthPts,
+        milestonePts,
+        rawTotal,
+        diffLabel: cfg.label,
+        scoreMult: cfg.scoreMult,
+        maxScore: cfg.maxScore,
+        finalScore,
+        avgBody: Math.round((state.sumPhys / yrs) * 100),
+        avgMind: Math.round((state.sumMent / yrs) * 100)
+      };
     }
 
     function updateBudgetUI() {
@@ -1092,7 +1411,7 @@
         }
       }
 
-      ageBadge.textContent = `Age ${age} / 100`;
+      ageBadge.textContent = `Age ${age} • ${getDiff().label}`;
       filmStamp.textContent = `LOOKS ${apparent} • 35MM`;
 
       const badges = [];
@@ -1111,7 +1430,9 @@
       const houseNames = ['', '🏡 Cottage', '🏘️ Estate', '🏛️ Glass Villa', '🏰 Penthouse'];
       if (state.houseTier > 0) badges.push({ text: houseNames[state.houseTier], cls: '' });
       if (state.isMarried) badges.push({ text: '💍 Married', cls: '' });
-      if (state.kids > 0) badges.push({ text: `👶 ${state.kids}`, cls: '' });
+      const activeKidsCnt = getActiveKids().length;
+      if (activeKidsCnt > 0) badges.push({ text: `👶 ${activeKidsCnt} home`, cls: '' });
+      else if (state.kids > 0) badges.push({ text: `🕊️ ${state.kids} grown`, cls: '' });
       if (state.hasPet) badges.push({ text: '🐕 Dog', cls: '' });
       if (state.isBionic) badges.push({ text: '🦾 Bionic', cls: '' });
       if (state.hasCar) badges.push({ text: '🏎️ Car', cls: '' });
@@ -1208,6 +1529,15 @@
       const letter = gpaToLetter(state.gpa);
       const gpaVal = state.gpa;
       state.degree = { level, grade: letter, gpa: gpaVal };
+      addTimeline(
+        state.age,
+        level === 'college' ? '🎓' : '📜',
+        level === 'college' ? 'College Graduate' : 'High School Graduate',
+        level === 'college' ? `Earned College Degree (${letter})` : `High School Diploma (${letter})`,
+        level === 'college'
+          ? `Finished four years of human-powered higher education with a ${letter} (${gpaVal.toFixed(2)} GPA).`
+          : `Skipped college debt, locked in a ${letter} High School diploma, and entered the workforce early.`
+      );
       state.inCollege = false;
       state.workStartAge = state.age;
       state.jobTenure = 0;
@@ -1373,17 +1703,17 @@
           options: [
             {
               title: `👶 Welcome Baby #${nextNum}`,
-              desc: "Upfront hospital & gear costs plus higher annual expenses until 65, paired with huge joy, toddler cardio, and another kid in your portrait.",
+              desc: "Upfront hospital & gear costs plus higher annual expenses for 18–25 years until they move out, paired with huge joy, toddler cardio, and another kid in your portrait.",
               hint: "Lifelong: Big Body/Mind boost, +3 Fulfillment/yr, higher living costs",
               apply: () => {
-                state.kids += 1;
+                const num = addChildAtAge(age);
                 state.lastKidPromptAge = age;
                 state.wealth -= Math.round(scale * 0.95);
                 state.phys = Math.min(100, state.phys + 12);
                 state.ment = Math.min(100, state.ment + 14);
                 state.mods.mentDecayMod -= 0.30;
                 state.mods.fulfillBonus += 3;
-                return { tag: `👶 Baby #${state.kids}!`, tone: 'good', text: `Baby #${state.kids} arrived! Your wallet is sweating, but your portrait & heart just grew.` };
+                return { tag: `👶 Baby #${num}!`, tone: 'good', text: `Baby #${num} arrived! Expect 18–25 years of extra costs—and a huge boost to joy & cardio.` };
               }
             },
             {
@@ -1562,6 +1892,7 @@
         `;
         btn.addEventListener('click', () => {
           const banner = opt.apply();
+          addTimeline(state.age, opt.title.split(' ')[0] || '✨', dec.tag, opt.title, banner.text);
           state.pendingDecision = false;
           decisionModal.classList.add('hidden');
       eventModal.classList.add('hidden');
@@ -1593,15 +1924,17 @@
       if (early) return null;
 
       // Occasional pet adoption or sports car splurge as no-choice fun popups!
-      if (!studying && !state.hasPet && age >= 18 && age <= 65 && Math.random() < 0.05) {
+      if (!studying && !state.hasPet && age >= 18 && age <= 78 && Math.random() < 0.055) {
         state.hasPet = true;
+        state.petAdoptedAge = age;
+        state.petLifespan = Math.floor(rand(5, 16)); // 5 to 15 years
         return {
           icon: '🐕',
           tag: `Age ${age} • Life Event`,
           tone: 'good',
-          title: 'Adopted a Stray Dog!',
-          text: "A gloriously chaotic golden retriever followed you home and refused to leave. Zero interest in AGI—100% devoted to tennis balls.",
-          ep: 6, em: 11, ew: -Math.round(scale * 0.24)
+          title: 'Adopted a Loyal Dog!',
+          text: "A gloriously chaotic golden retriever followed you home and refused to leave. Adds modest annual food & vet costs—and pure non-algorithmic joy.",
+          ep: 6, em: 12, ew: -Math.round(scale * 0.22)
         };
       }
       if (!studying && !state.hasCar && age >= 30 && age <= 70 && state.wealth > reqNext * 2.1 && Math.random() < 0.07) {
@@ -1620,13 +1953,13 @@
 
       // Surprise baby (if married, ages 22-46, kids < 5)
       if (!studying && state.isMarried && state.kids < 5 && age >= 22 && age <= 46 && Math.random() < 0.14) {
-        state.kids += 1;
+        const num = addChildAtAge(age);
         return {
           icon: '👶',
           tag: `Age ${age} • Surprise!`,
           tone: 'good',
-          title: `Surprise Baby #${state.kids}!`,
-          text: "Plot twist! The family just grew by one tiny, loud, gloriously human member. Huge boost to joy and cardio—ouch to your bank account.",
+          title: `Surprise Baby #${num}!`,
+          text: "Plot twist! The family just grew by one tiny, loud, gloriously human member. Huge boost to joy and cardio—plus 18–25 years of extra expenses.",
           ep: 11, em: 14, ew: -Math.round(scale * 0.95)
         };
       }
@@ -1749,6 +2082,7 @@
         text: "You hung up your lanyard for good! Your Wealth slider is now locked—pour all 100 focus points into Body & Mind while living off your compounding nest egg."
       };
       updateUI({ tag: '🏖️ Retired!', tone: 'good', text: "Retired! Living off your compounding investments with 100% focus on Body & Mind." });
+      addTimeline(state.age, '🏖️', 'Retirement', 'Officially Retired!', retEv.text);
       openRandomEventModal(retEv);
     }
 
@@ -1756,31 +2090,42 @@
       if (state.gameOver || state.pendingDecision) return;
       if (state.sliders[0] + state.sliders[1] + state.sliders[2] !== 100) return;
 
+      const cfg = getDiff();
       const age = state.age;
       const early = isEarlyYears(age);
       const studying = isStudyingPhase(age);
       const reqNext = requiredWealth(age + 1);
       const scale = eraIncomeScale(age);
-      const living = Math.round(annualLivingCost(age, state.houseTier, state.kids, state.hasCar, state.retired) * state.mods.livingCostMult);
+      const living = Math.round(annualLivingCost(age, state.houseTier, getActiveKids().length, state.hasCar, state.hasPet, state.retired) * state.mods.livingCostMult);
 
-      // 1. Update Early-Life Habit Foundations (strongest during youth & teens)
-      const youthWeight = age < 20 ? 0.048 : (age < 35 ? 0.015 : 0.004);
-      if (state.phys < 62) {
-        state.physFound = Math.max(-1.0, state.physFound - youthWeight * ((62 - state.phys) / 25));
+      // 1. Track Chronic Low Health (< 42 over multiple years accelerates wear)
+      if (state.phys < 42) state.chronicPhysYrs += 1.0;
+      else if (state.phys > 65) state.chronicPhysYrs = Math.max(0, state.chronicPhysYrs - 0.5);
+
+      if (state.ment < 42) state.chronicMentYrs += 1.0;
+      else if (state.ment > 65) state.chronicMentYrs = Math.max(0, state.chronicMentYrs - 0.5);
+
+      const chronicPPen = Math.max(0, state.chronicPhysYrs - 2.0) * 0.32 * (0.5 + age / 65);
+      const chronicMPen = Math.max(0, state.chronicMentYrs - 2.0) * 0.28 * (0.5 + age / 65);
+
+      // 2. Early-Life Habit Foundations
+      const youthWeight = age < 20 ? 0.042 : (age < 35 ? 0.015 : 0.004);
+      if (state.phys < 58) {
+        state.physFound = Math.max(-1.0, state.physFound - youthWeight * ((58 - state.phys) / 25));
       } else if (state.phys > 74) {
         state.physFound = Math.min(1.0, state.physFound + youthWeight * ((state.phys - 74) / 26));
       }
-      if (state.ment < 62) {
-        state.mentFound = Math.max(-1.0, state.mentFound - youthWeight * ((62 - state.ment) / 25));
+      if (state.ment < 58) {
+        state.mentFound = Math.max(-1.0, state.mentFound - youthWeight * ((58 - state.ment) / 25));
       } else if (state.ment > 74) {
         state.mentFound = Math.min(1.0, state.mentFound + youthWeight * ((state.ment - 74) / 26));
       }
 
-      // 2. Foundation multipliers in adulthood (age >= 18)
-      const pGainMult = age >= 18 ? (1.0 + 0.28 * state.physFound) : 1.0;
-      const mGainMult = age >= 18 ? (1.0 + 0.28 * state.mentFound) : 1.0;
-      const pDecayPen = (age >= 18 ? Math.max(0, -state.physFound * 1.75) : 0) + state.mods.physDecayMod;
-      const mDecayPen = (age >= 18 ? Math.max(0, -state.mentFound * 1.75) : 0) + state.mods.mentDecayMod;
+      // 3. Foundation & Difficulty Multipliers
+      const pGainMult = (age >= 18 ? (1.0 + 0.25 * state.physFound) : 1.0) * cfg.gainMult;
+      const mGainMult = (age >= 18 ? (1.0 + 0.25 * state.mentFound) : 1.0) * cfg.gainMult;
+      const pDecayPen = (age >= 18 ? Math.max(0, -state.physFound * 1.45) : 0) + state.mods.physDecayMod + chronicPPen;
+      const mDecayPen = (age >= 18 ? Math.max(0, -state.mentFound * 1.45) : 0) + state.mods.mentDecayMod + chronicMPen;
 
       const m0 = state.sliders[0] / 100;
       const m1 = state.sliders[1] / 100;
@@ -1790,53 +2135,85 @@
       let bp = 0, bm = 0;
 
       if (early) {
-        // AGES 0-5: No wealth, 100 points split between Body & Mind
-        dp = m0 * rand(11.0, 19.5) + m1 * rand(-3.0, 2.0);
-        dm = m0 * rand(-1.0, 4.0) + m1 * rand(11.0, 19.5);
-        bp = -4.2;
-        bm = -4.2;
+        dp = (m0 * rand(10.0, 17.5) + m1 * rand(-2.5, 1.5)) * cfg.gainMult;
+        dm = (m0 * rand(-1.5, 2.5) + m1 * rand(10.0, 17.5)) * cfg.gainMult;
+        bp = -5.2 * cfg.decayMult;
+        bm = -5.2 * cfg.decayMult;
       } else if (studying) {
-        // AGES 6-17 (School) or 18-21 (College)
-        dp = m0 * rand(13.0, 23.5) * pGainMult + m1 * rand(-5.0, 1.5) + m2 * rand(-8.0, -2.0);
-        dm = m0 * rand(-2.0, 5.0) + m1 * rand(13.0, 23.5) * mGainMult + m2 * rand(-6.0, 2.0);
-        const studyDrag = state.inCollege ? 0.39 : 0.34;
-        const dgpa = m2 * rand(0.85, 1.55) - studyDrag;
+        dp = m0 * rand(13.0, 22.8) * pGainMult + m1 * rand(-4.5, 1.5) + m2 * rand(-8.5, -2.5);
+        dm = m0 * rand(-2.0, 4.5) + m1 * rand(13.0, 22.8) * mGainMult + m2 * rand(-6.5, 1.5);
+        const studyDrag = cfg.studyDrag + (state.inCollege ? 0.04 : 0);
+        const dgpa = m2 * rand(0.84, 1.48) * cfg.gainMult - studyDrag;
         state.gpa = Math.max(0.0, Math.min(4.3, state.gpa + dgpa));
-        bp = state.inCollege ? -5.2 : -4.0;
-        bm = state.inCollege ? -4.8 : -4.0;
+        bp = (state.inCollege ? -5.0 : -4.1) * cfg.decayMult;
+        bm = (state.inCollege ? -4.7 : -4.1) * cfg.decayMult;
       } else if (state.retired) {
-        // RETIRED (70+): All 100 points go to Body & Mind; live off compounding nest egg!
-        dp = m0 * rand(11.5, 20.5) * pGainMult + m1 * rand(-3.0, 2.0);
-        dm = m0 * rand(-1.0, 4.0) + m1 * rand(11.5, 20.5) * mGainMult;
+        dp = m0 * rand(12.2, 21.2) * pGainMult + m1 * rand(-3.0, 2.0);
+        dm = m0 * rand(-1.0, 4.0) + m1 * rand(12.2, 21.2) * mGainMult;
         const posRate = 0.052 + state.mods.investBonus;
         investReturn = state.wealth > 0 ? state.wealth * posRate : state.wealth * 0.09;
-        // Steep biological senescence past 70
-        bp = -9.3 - (age - 70) * 0.27;
-        bm = -7.6 - (age - 70) * 0.20;
+        bp = (-8.8 - (age - 70) * 0.22) * cfg.decayMult;
+        bm = (-7.3 - (age - 70) * 0.16) * cfg.decayMult;
       } else {
-        // WORKING YEARS (Harder late-life curve, brutally exhausting past 70 if you don't retire!)
         state.jobTenure += 1;
-        dp = m0 * rand(13.5, 24.5) * pGainMult + m1 * rand(-6.0, 1.5) + m2 * rand(-11.5, -3.0);
-        dm = m0 * rand(-2.0, 5.5) + m1 * rand(13.5, 24.5) * mGainMult + m2 * rand(-11.5, -3.0);
-        dw = m0 * scale * rand(-0.50, -0.15) + m1 * scale * rand(-0.15, 0.32) + m2 * scale * rand(1.85, 3.05) * state.mods.incomeMult;
+        const hustleDrain = age < 30 ? 1.15 : 1.0;
+        dp = m0 * rand(13.8, 24.8) * pGainMult + m1 * rand(-5.5, 1.5) + m2 * rand(-11.2, -3.0) * hustleDrain;
+        dm = m0 * rand(-2.0, 5.2) + m1 * rand(13.8, 24.8) * mGainMult + m2 * rand(-11.2, -3.0) * hustleDrain;
+        dw = m0 * scale * rand(-0.52, -0.16) + m1 * scale * rand(-0.16, 0.30) + m2 * scale * rand(1.90, 3.05) * state.mods.incomeMult;
 
         const posRate = 0.044 + state.mods.investBonus;
         investReturn = state.wealth > 0 ? state.wealth * posRate : state.wealth * 0.09;
 
-        if (age < 40) { bp = -5.4; bm = -5.0; }
-        else if (age < 60) { bp = -7.0; bm = -6.2; }
-        else if (age < 70) { bp = -8.5; bm = -7.4; }
+        if (age < 30) { bp = -5.4 * cfg.decayMult; bm = -5.0 * cfg.decayMult; }
+        else if (age < 45) { bp = -5.6 * cfg.decayMult; bm = -5.2 * cfg.decayMult; }
+        else if (age < 60) { bp = -6.8 * cfg.decayMult; bm = -6.0 * cfg.decayMult; }
+        else if (age < 70) { bp = -8.2 * cfg.decayMult; bm = -7.1 * cfg.decayMult; }
         else {
-          bp = -11.0 - (age - 70) * 0.35;
-          bm = -9.4 - (age - 70) * 0.26;
+          bp = (-10.4 - (age - 70) * 0.31) * cfg.decayMult;
+          bm = (-8.8 - (age - 70) * 0.23) * cfg.decayMult;
         }
       }
 
-      // Roll for No-Choice Random Event Popup
-      const randEv = rollRandomEvent(age, early, studying, scale, reqNext);
-      const ep = randEv ? (randEv.ep || 0) : 0;
-      const em = randEv ? (randEv.em || 0) : 0;
+      // Check lifecycle events first (Kid moving out after 18-25 yrs, or Pet passing after 5-15 yrs)
+      let randEv = null;
+      const leavingKid = (state.children || []).find(c => !c.movedOut && (age - c.bornAtAge) >= c.stayYears);
+      if (leavingKid) {
+        leavingKid.movedOut = true;
+        const kidAge = age - leavingKid.bornAtAge;
+        randEv = {
+          icon: '📦',
+          tag: `Age ${age} • Empty Nest`,
+          tone: '',
+          title: `Kid #${leavingKid.num} Moved Out!`,
+          text: `At ${kidAge}, Kid #${leavingKid.num} packed up and moved into a futuristic micro-loft! A bittersweet little tug on your heart—and a huge relief for your annual budget.`,
+          ep: 0,
+          em: -rand(4, 7),
+          ew: 0
+        };
+      } else if (state.hasPet && (age - state.petAdoptedAge) >= state.petLifespan) {
+        const yrsTogether = age - state.petAdoptedAge;
+        state.hasPet = false;
+        state.pastPets += 1;
+        randEv = {
+          icon: '🐾',
+          tag: `Age ${age} • Farewell`,
+          tone: 'bad',
+          title: 'Goodbye, Best Friend',
+          text: `After ${yrsTogether} wonderful years of chasing tennis balls and ignoring robots, your loyal dog passed peacefully. Your heart aches, though their vet & food costs have ended.`,
+          ep: 0,
+          em: -rand(5, 9),
+          ew: 0
+        };
+      } else {
+        randEv = rollRandomEvent(age, early, studying, scale, reqNext);
+      }
+      const ep = randEv ? (randEv.ep || 0) * (randEv.ep < 0 ? cfg.decayMult : 1) : 0;
+      const em = randEv ? (randEv.em || 0) * (randEv.em < 0 ? cfg.decayMult : 1) : 0;
       const ew = randEv ? (randEv.ew || 0) : 0;
+
+      if (randEv) {
+        addTimeline(age, randEv.icon || '⚡', randEv.tag, randEv.title, randEv.text);
+      }
 
       let eventBanner = null;
       if (randEv) {
@@ -1845,20 +2222,20 @@
         eventBanner = { tag: '📚 School Starts!', tone: 'good', text: "Welcome to Age 6! Your Studying slider and GPA stat (F to A+) are now unlocked." };
       } else if (age === 69 && !state.retired) {
         eventBanner = { tag: '🏖️ Age 70!', tone: 'good', text: "You can now click Retire anytime to lock work and focus 100% on Body & Mind!" };
+      } else if ((state.chronicPhysYrs >= 4 || state.chronicMentYrs >= 4) && age % 5 === 0) {
+        eventBanner = { tag: '⚠️ Chronic Strain', tone: 'bad', text: "Years of low health are compounding—aging is accelerating unless you recover." };
       } else if (age === 20 && state.physFound <= -0.3) {
         eventBanner = { tag: '⚠️ Youth Habits', tone: 'bad', text: "Years of neglecting your health in youth are catching up—staying fit now takes extra effort." };
       } else if (age === 20 && state.physFound >= 0.3) {
         eventBanner = { tag: '💪 Strong Base', tone: 'good', text: "Your healthy youth built an athletic foundation that pays dividends into adulthood!" };
       }
 
-      // Apply stat updates
       state.phys = Math.min(100, Math.max(0, state.phys + dp + bp - pDecayPen + ep));
       state.ment = Math.min(100, Math.max(0, state.ment + dm + bm - mDecayPen + em));
       if (!early && !studying) {
         state.wealth = Math.round(state.wealth + investReturn + dw - living + ew);
       }
 
-      // Accumulate Fulfilling Life Score (capped at 100/yr -> max 10,000)
       let thirdNorm = 0.75;
       if (early) {
         thirdNorm = (state.phys + state.ment) / 200;
@@ -1868,36 +2245,38 @@
         const perfectWealthBench = Math.max(1000, requiredWealth(age + 1) * 1.8);
         thirdNorm = Math.max(0, Math.min(1, state.wealth / perfectWealthBench));
       }
-      const yrFulfill = Math.min(100, (state.phys / 100 * 0.35 + state.ment / 100 * 0.35 + thirdNorm * 0.30) * 100 + state.mods.fulfillBonus);
-      state.fulfillment += yrFulfill;
+      state.sumPhys += state.phys / 100;
+      state.sumMent += state.ment / 100;
+      state.sumThird += thirdNorm;
 
       const nextAge = age + 1;
 
-      // ONLY stat-based endings (NO random instant deaths!)
-      const checkDeath = () => {
-        if (state.phys <= 0) {
-          state.age = nextAge;
-          triggerEnd(false, "Physical Breakdown", randEv ? `${randEv.title} pushed your biological hardware past the limit.` : "Your biological hardware reached end-of-life. An AI immediately offered to back up your browser history.");
-          return true;
-        }
-        if (state.ment <= 0) {
-          state.age = nextAge;
-          triggerEnd(false, "Existential Meltdown", randEv ? `${randEv.title} was the final straw for your human sanity.` : "You stared into the abyss of superintelligence, and the abyss asked you to rate its helpfulness from 1 to 5.");
-          return true;
-        }
-        if (!early && !studying && state.wealth < reqNext) {
-          state.age = nextAge;
-          triggerEnd(false, "Economically Obsolete", `You needed ${formatMoney(reqNext)} net worth to afford Age ${nextAge}, but only had ${formatMoney(state.wealth)}. Your Oxygen Plus subscription was cancelled.`);
-          return true;
-        }
-        return false;
-      };
-
-      if (checkDeath()) return;
+      if (state.phys <= 0) {
+        state.age = nextAge;
+        const rsn = randEv
+          ? `${randEv.title} pushed your biological hardware past the limit.`
+          : (state.chronicPhysYrs >= 4
+            ? "Years of chronic physical wear finally caught up. Your biological hardware reached end-of-life."
+            : "Your biological hardware reached end-of-life. An AI immediately offered to back up your browser history.");
+        triggerEnd(false, "Physical Breakdown", rsn);
+        return;
+      }
+      if (state.ment <= 0) {
+        state.age = nextAge;
+        const rsn = randEv
+          ? `${randEv.title} was the final straw for your human sanity.`
+          : "You stared into the abyss of superintelligence, and the abyss asked you to rate its helpfulness from 1 to 5.";
+        triggerEnd(false, "Existential Meltdown", rsn);
+        return;
+      }
+      if (!early && !studying && state.wealth < reqNext) {
+        state.age = nextAge;
+        triggerEnd(false, "Economically Obsolete", `You needed ${formatMoney(reqNext)} net worth to afford Age ${nextAge}, but only had ${formatMoney(state.wealth)}. Your Oxygen Plus subscription was cancelled.`);
+        return;
+      }
 
       state.age = nextAge;
 
-      // Check College Graduation at Age 22!
       if (state.inCollege && state.age === 22) {
         finalizeEducation('college');
         eventBanner = {
@@ -1912,7 +2291,6 @@
         return;
       }
 
-      // Reset all 3 sliders to 0 for the next year
       state.sliders = [0, 0, 0];
       updateUI(eventBanner);
 
@@ -1921,7 +2299,6 @@
         if (dec) openDecisionModal(dec);
       };
 
-      // If a random event occurred, show its no-choice popup first, then any decision popup!
       if (randEv) {
         openRandomEventModal(randEv, triggerDecisionIfAny);
       } else {
@@ -1948,6 +2325,39 @@
     }
     window.addEventListener('resize', resizeCanvas);
 
+    // Helper: draw a photographic collage polaroid/cutout card in the background
+    function drawCollagePhoto(x, y, w, h, angle, caption, drawSceneFn) {
+      ctx.save();
+      ctx.translate(x + w / 2, y + h / 2);
+      ctx.rotate(angle);
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.58)';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetX = 2;
+      ctx.shadowOffsetY = 5;
+      ctx.fillStyle = '#ede7da';
+      ctx.beginPath(); ctx.roundRect(-w / 2 - 4, -h / 2 - 4, w + 8, h + 18, 3); ctx.fill();
+      ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+
+      ctx.save();
+      ctx.beginPath(); ctx.rect(-w / 2, -h / 2, w, h); ctx.clip();
+      drawSceneFn(-w / 2, -h / 2, w, h);
+      const sheen = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+      sheen.addColorStop(0, 'rgba(255,255,255,0.16)');
+      sheen.addColorStop(0.45, 'rgba(255,255,255,0)');
+      sheen.addColorStop(1, 'rgba(0,0,0,0.18)');
+      ctx.fillStyle = sheen;
+      ctx.fillRect(-w / 2, -h / 2, w, h);
+      ctx.restore();
+
+      if (caption) {
+        ctx.fillStyle = '#3f362c';
+        ctx.font = '700 7.5px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(caption, 0, h / 2 + 10);
+      }
+      ctx.restore();
+    }
+
     function drawPortrait(t) {
       const rect = canvas.getBoundingClientRect();
       const W = rect.width || 390;
@@ -1967,70 +2377,74 @@
       const isPoor = inWork && req > 0 && wealthRatio < 1.15 && state.houseTier === 0;
       const isBuff = phys >= 82 && age >= 15;
       const isFrail = (phys <= 32 && age >= 14) || apparent >= 82;
-      const breath = Math.sin(t * 1.9) * 1.5;
+      const breath = Math.sin(t * 1.9) * 1.4;
       const blink = (Math.sin(t * 1.15) > 0.972);
       const s = Math.min(1.25, Math.max(0.75, H / 270));
+      const activeKids = getActiveKids();
 
-      // --- 1. LIFE-STAGE EVOLVING PHOTOGRAPHIC BACKGROUND ---
+      // --- 1. PHOTOGRAPHIC ATMOSPHERIC BACKDROP ---
       ctx.save();
-      const bg = ctx.createLinearGradient(0, 0, W, H);
+      const bg = ctx.createLinearGradient(0, 0, W * 0.25, H);
       if (ment < 35) {
-        // Moody overcast desaturated film tone
-        bg.addColorStop(0, '#1a222d');
-        bg.addColorStop(0.6, '#27313f');
-        bg.addColorStop(1, '#10151c');
+        bg.addColorStop(0, '#18202b');
+        bg.addColorStop(0.55, '#252f3d');
+        bg.addColorStop(1, '#0e131a');
       } else if (state.retired) {
-        // Warm coastal sunset retirement sky!
-        bg.addColorStop(0, '#1e294a');
-        bg.addColorStop(0.42, '#9a4a57');
-        bg.addColorStop(0.72, '#d9824c');
-        bg.addColorStop(1, '#1c2b3a');
+        bg.addColorStop(0, '#1b2645');
+        bg.addColorStop(0.40, '#8f4352');
+        bg.addColorStop(0.72, '#d47c47');
+        bg.addColorStop(1, '#152233');
       } else if (early) {
-        // Sunlit warm nursery / playroom
-        bg.addColorStop(0, '#3a4f66');
-        bg.addColorStop(0.55, '#6c7c85');
-        bg.addColorStop(1, '#2b3440');
+        bg.addColorStop(0, '#3a4d63');
+        bg.addColorStop(0.55, '#687680');
+        bg.addColorStop(1, '#262f3b');
       } else if (state.inCollege) {
-        // Autumn university campus
-        bg.addColorStop(0, '#2c4257');
-        bg.addColorStop(0.55, '#6b5344');
-        bg.addColorStop(1, '#1f2820');
+        bg.addColorStop(0, '#2a3f54');
+        bg.addColorStop(0.55, '#6b4f3d');
+        bg.addColorStop(1, '#1c241d');
       } else if (studying) {
-        // Bright daytime schoolyard / classroom
-        bg.addColorStop(0, '#2b5278');
-        bg.addColorStop(0.55, '#597a8c');
-        bg.addColorStop(1, '#1f3326');
+        bg.addColorStop(0, '#294e73');
+        bg.addColorStop(0.55, '#547385');
+        bg.addColorStop(1, '#1c2e22');
       } else if (state.houseTier >= 4 || isRich) {
-        // Golden penthouse evening
-        bg.addColorStop(0, '#191528');
-        bg.addColorStop(0.5, '#3d2c3f');
-        bg.addColorStop(1, '#14101a');
+        bg.addColorStop(0, '#161224');
+        bg.addColorStop(0.5, '#3b293b');
+        bg.addColorStop(1, '#120e17');
       } else if (state.houseTier >= 1) {
-        // Golden hour residential sky
-        bg.addColorStop(0, '#2a4b6b');
-        bg.addColorStop(0.48, '#7b6856');
-        bg.addColorStop(1, '#1c2b1f');
+        bg.addColorStop(0, '#274666');
+        bg.addColorStop(0.48, '#75614f');
+        bg.addColorStop(1, '#19261b');
       } else if (isPoor) {
-        // Dim gritty concrete
-        bg.addColorStop(0, '#262320');
-        bg.addColorStop(1, '#141210');
+        bg.addColorStop(0, '#24211e');
+        bg.addColorStop(1, '#12100e');
       } else {
-        // Natural daylight studio / city
-        bg.addColorStop(0, '#27384c');
-        bg.addColorStop(0.55, '#3f5163');
-        bg.addColorStop(1, '#18212b');
+        bg.addColorStop(0, '#243547');
+        bg.addColorStop(0.55, '#3c4d5e');
+        bg.addColorStop(1, '#151e28');
       }
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      // Soft photographic bokeh circles
+      // Volumetric photographic clouds / ambient light falloff
+      for (let c = 0; c < 6; c++) {
+        const cx0 = ((c * 137 + 40) % (W + 60)) - 30;
+        const cy0 = 32 + (c % 3) * 34;
+        const cr = (52 + (c % 3) * 24) * s;
+        const cg = ctx.createRadialGradient(cx0, cy0, 4, cx0, cy0, cr);
+        cg.addColorStop(0, state.retired ? 'rgba(255, 195, 130, 0.14)' : 'rgba(255, 245, 230, 0.08)');
+        cg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = cg;
+        ctx.beginPath(); ctx.arc(cx0, cy0, cr, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Soft lens bokeh circles
       const bokehColor = state.retired
-        ? 'rgba(255, 190, 120, 0.25)'
-        : (isRich ? 'rgba(255, 200, 110, 0.22)' : (ment < 35 ? 'rgba(148, 163, 184, 0.10)' : 'rgba(255, 232, 185, 0.16)'));
+        ? 'rgba(255, 190, 120, 0.22)'
+        : (isRich ? 'rgba(255, 200, 110, 0.20)' : (ment < 35 ? 'rgba(148, 163, 184, 0.09)' : 'rgba(255, 232, 185, 0.14)'));
       for (let b = 0; b < 14; b++) {
         const bx = ((b * 97 + 30) % (W + 40)) - 20;
         const by = ((b * 61 + 45) % (H * 0.78));
-        const br = (14 + (b % 4) * 9) * s;
+        const br = (12 + (b % 4) * 8) * s;
         const g = ctx.createRadialGradient(bx, by, 1, bx, by, br);
         g.addColorStop(0, bokehColor);
         g.addColorStop(1, 'rgba(0,0,0,0)');
@@ -2038,253 +2452,175 @@
         ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Soft-focus environmental storytelling elements (Depth of Field blur)
-      try { ctx.filter = 'blur(2.0px)'; } catch (e) {}
-      const horizonY = H * 0.72;
+      // --- 1.5 LAYERED PHOTO-COLLAGE LIFE MILESTONES IN BACKGROUND ---
+      const horizonY = H * 0.74;
 
-      // EARLY YEARS (0-5): Nursery window & playful hanging mobile
-      if (early) {
-        ctx.fillStyle = 'rgba(254, 243, 199, 0.20)';
-        ctx.fillRect(W - 92, 24, 68, 86);
-        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(W - 92, 24, 68, 86);
-        ctx.beginPath(); ctx.moveTo(W - 58, 24); ctx.lineTo(W - 58, 110); ctx.moveTo(W - 92, 67); ctx.lineTo(W - 24, 67); ctx.stroke();
-        // Hanging nursery mobile
-        ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(58, 0); ctx.lineTo(58, 42); ctx.moveTo(32, 42); ctx.lineTo(84, 42); ctx.stroke();
-        ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(34, 54 + Math.sin(t * 1.5) * 2, 6, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(58, 58 + Math.cos(t * 1.5) * 2, 6, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#f472b6'; ctx.beginPath(); ctx.arc(82, 54 + Math.sin(t * 1.5 + 1) * 2, 6, 0, Math.PI * 2); ctx.fill();
-      }
-      // SCHOOL YEARS (6-17): Soft-focus schoolhouse / campus trees & chalkboard
-      else if (studying && !state.inCollege) {
-        ctx.fillStyle = '#1e3f2d';
-        ctx.fillRect(16, 48, 108, 62);
-        ctx.strokeStyle = '#784421'; ctx.lineWidth = 3;
-        ctx.strokeRect(16, 48, 108, 62);
-        ctx.fillStyle = 'rgba(255,255,255,0.28)';
-        ctx.fillRect(26, 62, 52, 3); ctx.fillRect(26, 74, 72, 3); ctx.fillRect(26, 86, 40, 3);
-        // Sunlit schoolyard trees on right
-        ctx.fillStyle = '#1f4d36';
-        ctx.beginPath(); ctx.arc(W - 42, horizonY - 40, 34 * s, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#163826';
-        ctx.beginPath(); ctx.arc(W - 76, horizonY - 26, 26 * s, 0, Math.PI * 2); ctx.fill();
-      }
-      // COLLEGE YEARS (18-21): Ivy brick university quad arches
-      else if (state.inCollege) {
-        ctx.fillStyle = '#6e3429';
-        ctx.fillRect(12, 38, 120, horizonY - 20);
-        ctx.fillStyle = '#1f2937';
-        for (let a = 0; a < 3; a++) {
-          ctx.beginPath(); ctx.roundRect(24 + a * 34, 74, 22, 48, [12, 12, 0, 0]); ctx.fill();
-        }
-        // Ivy vines
-        ctx.fillStyle = '#166534';
-        ctx.beginPath(); ctx.arc(22, 52, 14, 0, Math.PI * 2); ctx.arc(44, 46, 12, 0, Math.PI * 2); ctx.arc(118, 62, 15, 0, Math.PI * 2); ctx.fill();
-      }
-
-      // RETIREMENT BACKDROP: Shimmering ocean & palm silhouettes!
+      try { ctx.filter = 'blur(1.8px)'; } catch (e) {}
       if (state.retired) {
         const seaG = ctx.createLinearGradient(0, horizonY - 12, 0, H);
-        seaG.addColorStop(0, '#c26d5a');
-        seaG.addColorStop(0.25, '#1e3a5f');
-        seaG.addColorStop(1, '#0c1829');
+        seaG.addColorStop(0, '#c26d5a'); seaG.addColorStop(0.25, '#1e3a5f'); seaG.addColorStop(1, '#0c1829');
         ctx.fillStyle = seaG;
         ctx.fillRect(0, horizonY - 12, W, H - horizonY + 12);
-        // Setting sun reflection
         ctx.fillStyle = 'rgba(254, 215, 130, 0.55)';
-        ctx.beginPath(); ctx.arc(W * 0.78, horizonY - 18, 22 * s, 0, Math.PI * 2); ctx.fill();
-        // Palm tree silhouette on right
-        ctx.strokeStyle = '#111827';
-        ctx.lineWidth = 6 * s;
-        ctx.beginPath(); ctx.moveTo(W - 22, H); ctx.quadraticCurveTo(W - 38, horizonY - 20, W - 26, horizonY - 96 * s); ctx.stroke();
-        ctx.lineWidth = 3.5 * s;
-        [[-34, -10], [-28, 12], [28, -14], [32, 10], [0, -28]].forEach(([fx, fy]) => {
-          ctx.beginPath(); ctx.moveTo(W - 26, horizonY - 96 * s); ctx.quadraticCurveTo(W - 26 + fx * 0.6, horizonY - 106 * s + fy * 0.4, W - 26 + fx * s, horizonY - 96 * s + fy * s); ctx.stroke();
-        });
-      }
-
-      // MULTI-TIER HOUSE BACKGROUNDS (Upgrades from Tier 1 -> 4!)
-      if (state.houseTier === 1) {
-        // Tier 1: Cozy Starter Cottage
-        ctx.save();
-        ctx.translate(14, horizonY);
-        ctx.scale(s, s);
-        ctx.fillStyle = '#b39579';
-        ctx.fillRect(0, -68, 104, 68);
-        ctx.fillStyle = '#4a3228';
-        ctx.beginPath(); ctx.moveTo(-10, -66); ctx.lineTo(52, -104); ctx.lineTo(114, -66); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#fde68a';
-        ctx.fillRect(14, -52, 22, 20); ctx.fillRect(68, -52, 22, 20);
-        ctx.fillStyle = '#5c3a21';
-        ctx.fillRect(44, -36, 16, 36);
-        ctx.restore();
-      } else if (state.houseTier === 2) {
-        // Tier 2: Crisp Two-Story Suburban Estate + Garage
-        ctx.save();
-        ctx.translate(10, horizonY);
-        ctx.scale(s, s);
-        ctx.fillStyle = '#d6d3cb';
-        ctx.fillRect(0, -96, 118, 96);
-        ctx.fillRect(114, -56, 46, 56); // attached garage
-        ctx.fillStyle = '#2d3748';
-        ctx.beginPath(); ctx.moveTo(-10, -94); ctx.lineTo(59, -134); ctx.lineTo(128, -94); ctx.closePath(); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(112, -56); ctx.lineTo(138, -74); ctx.lineTo(164, -56); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#fef08a';
-        // Upstairs & downstairs warm windows
-        [14, 50, 84].forEach(wx => ctx.fillRect(wx, -84, 20, 18));
-        ctx.fillRect(14, -48, 24, 22); ctx.fillRect(80, -48, 24, 22);
-        ctx.fillStyle = '#94a3b8';
-        ctx.fillRect(122, -38, 30, 38); // garage door
-        ctx.fillStyle = '#78350f';
-        ctx.fillRect(50, -42, 18, 42);
-        ctx.restore();
-      } else if (state.houseTier === 3) {
-        // Tier 3: Luxury Modern Glass Villa + Reflecting Pool + Cypress Trees
-        ctx.save();
-        ctx.translate(8, horizonY);
-        ctx.scale(s, s);
-        // Cypress trees
-        ctx.fillStyle = '#143322';
-        ctx.beginPath(); ctx.ellipse(14, -82, 11, 52, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(164, -76, 10, 46, 0, 0, Math.PI * 2); ctx.fill();
-        // Modern cantilevered concrete & glowing glass blocks
-        ctx.fillStyle = '#e2e8f0';
-        ctx.fillRect(22, -98, 134, 14);
-        ctx.fillRect(16, -54, 146, 10);
-        const glassG = ctx.createLinearGradient(0, -86, 0, 0);
-        glassG.addColorStop(0, 'rgba(253, 224, 130, 0.78)');
-        glassG.addColorStop(1, 'rgba(217, 119, 6, 0.55)');
-        ctx.fillStyle = glassG;
-        ctx.fillRect(28, -84, 122, 30);
-        ctx.fillRect(26, -44, 124, 44);
-        // Infinity pool shimmer in foreground
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.42)';
-        ctx.fillRect(14, 0, 148, 16);
-        ctx.restore();
-      } else if (state.houseTier >= 4) {
-        // Tier 4: Futuristic Sky-Penthouse Mansion + Panoramic Skyline
-        ctx.save();
-        ctx.translate(6, horizonY);
-        ctx.scale(s, s);
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(0, -124, 168, 124);
-        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.2;
-        ctx.strokeRect(4, -120, 160, 116);
-        const pentG = ctx.createLinearGradient(0, -118, 0, 0);
-        pentG.addColorStop(0, 'rgba(254, 240, 138, 0.72)');
-        pentG.addColorStop(0.5, 'rgba(56, 189, 248, 0.35)');
-        pentG.addColorStop(1, 'rgba(251, 191, 36, 0.55)');
-        ctx.fillStyle = pentG;
-        ctx.fillRect(10, -112, 148, 50);
-        ctx.fillRect(10, -54, 148, 48);
-        ctx.restore();
-      }
-
-      // Workplace / City Skyline + Hovering AI Butler Drone(s)
-      if (isRich || (inWork && !state.retired && (state.employer === 'OmniCorp AI' || state.employer === 'Sentinel Robotics'))) {
-        ctx.fillStyle = 'rgba(15, 18, 30, 0.65)';
-        const towers = [[W - 115, 125, 34], [W - 76, 155, 38], [W - 35, 110, 34]];
-        towers.forEach(([tx, th, tw]) => {
+        ctx.beginPath(); ctx.arc(W * 0.80, horizonY - 16, 20 * s, 0, Math.PI * 2); ctx.fill();
+      } else if (isRich || (inWork && (state.employer === 'OmniCorp AI' || state.employer === 'Sentinel Robotics'))) {
+        ctx.fillStyle = 'rgba(12, 16, 28, 0.62)';
+        [[W - 110, 120, 32], [W - 74, 150, 36], [W - 34, 108, 32]].forEach(([tx, th, tw]) => {
           ctx.fillRect(tx, horizonY - th * s, tw, th * s + 60);
-          ctx.fillStyle = isRich ? 'rgba(253, 224, 130, 0.55)' : 'rgba(56, 189, 248, 0.42)';
+          ctx.fillStyle = isRich ? 'rgba(253, 224, 130, 0.52)' : 'rgba(56, 189, 248, 0.38)';
           for (let wy = horizonY - th * s + 10; wy < horizonY; wy += 12) {
-            ctx.fillRect(tx + 6, wy, 5, 6);
-            ctx.fillRect(tx + tw - 11, wy, 5, 6);
+            ctx.fillRect(tx + 6, wy, 5, 6); ctx.fillRect(tx + tw - 11, wy, 5, 6);
           }
-          ctx.fillStyle = 'rgba(15, 18, 30, 0.65)';
+          ctx.fillStyle = 'rgba(12, 16, 28, 0.62)';
+        });
+      }
+      try { ctx.filter = 'none'; } catch (e) {}
+
+      // Collage Snapshot 1 (Left-Upper): Early Nursery / School / College / Multi-Tier House Photo
+      if (state.houseTier > 0) {
+        const tierCaptions = ['', 'OUR COTTAGE', 'ESTATE', 'GLASS VILLA', 'PENTHOUSE'];
+        drawCollagePhoto(10, Math.max(82, H * 0.32), 86 * Math.min(1.05, s), 58 * Math.min(1.05, s), -0.06, tierCaptions[state.houseTier], (px, py, pw, ph) => {
+          const sk = ctx.createLinearGradient(px, py, px, py + ph);
+          if (state.houseTier >= 4) { sk.addColorStop(0, '#1e1b4b'); sk.addColorStop(1, '#581c87'); }
+          else { sk.addColorStop(0, '#38bdf8'); sk.addColorStop(0.65, '#bae6fd'); sk.addColorStop(1, '#166534'); }
+          ctx.fillStyle = sk; ctx.fillRect(px, py, pw, ph);
+          ctx.fillStyle = state.houseTier >= 3 ? '#0c4a6e' : '#15803d';
+          ctx.fillRect(px, py + ph * 0.72, pw, ph * 0.28);
+          if (state.houseTier === 1) {
+            ctx.fillStyle = '#d6b48c'; ctx.fillRect(px + pw * 0.2, py + ph * 0.42, pw * 0.6, ph * 0.34);
+            ctx.fillStyle = '#7c2d12'; ctx.beginPath(); ctx.moveTo(px + pw * 0.14, py + ph * 0.44); ctx.lineTo(px + pw * 0.5, py + ph * 0.18); ctx.lineTo(px + pw * 0.86, py + ph * 0.44); ctx.fill();
+            ctx.fillStyle = '#fef08a'; ctx.fillRect(px + pw * 0.28, py + ph * 0.50, pw * 0.14, ph * 0.14); ctx.fillRect(px + pw * 0.58, py + ph * 0.50, pw * 0.14, ph * 0.14);
+          } else if (state.houseTier === 2) {
+            ctx.fillStyle = '#e5e7eb'; ctx.fillRect(px + pw * 0.12, py + ph * 0.30, pw * 0.56, ph * 0.46);
+            ctx.fillRect(px + pw * 0.66, py + ph * 0.48, pw * 0.24, ph * 0.28);
+            ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.moveTo(px + pw * 0.08, py + ph * 0.32); ctx.lineTo(px + pw * 0.40, py + ph * 0.10); ctx.lineTo(px + pw * 0.72, py + ph * 0.32); ctx.fill();
+            ctx.fillStyle = '#fef08a'; ctx.fillRect(px + pw * 0.20, py + ph * 0.38, pw * 0.12, ph * 0.12); ctx.fillRect(px + pw * 0.46, py + ph * 0.38, pw * 0.12, ph * 0.12);
+          } else if (state.houseTier === 3) {
+            ctx.fillStyle = '#f1f5f9'; ctx.fillRect(px + pw * 0.10, py + ph * 0.24, pw * 0.80, ph * 0.10);
+            ctx.fillRect(px + pw * 0.08, py + ph * 0.48, pw * 0.84, ph * 0.08);
+            ctx.fillStyle = 'rgba(253, 224, 130, 0.85)'; ctx.fillRect(px + pw * 0.14, py + ph * 0.34, pw * 0.72, ph * 0.14); ctx.fillRect(px + pw * 0.14, py + ph * 0.56, pw * 0.72, ph * 0.18);
+          } else {
+            ctx.fillStyle = '#1e293b'; ctx.fillRect(px + pw * 0.08, py + ph * 0.14, pw * 0.84, ph * 0.62);
+            ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.5; ctx.strokeRect(px + pw * 0.10, py + ph * 0.16, pw * 0.80, ph * 0.58);
+            ctx.fillStyle = 'rgba(254, 240, 138, 0.75)'; ctx.fillRect(px + pw * 0.14, py + ph * 0.22, pw * 0.72, ph * 0.22); ctx.fillRect(px + pw * 0.14, py + ph * 0.48, pw * 0.72, ph * 0.22);
+          }
+        });
+      } else if (early) {
+        drawCollagePhoto(12, Math.max(84, H * 0.34), 76 * Math.min(1.05, s), 52 * Math.min(1.05, s), -0.05, 'NURSERY', (px, py, pw, ph) => {
+          ctx.fillStyle = '#cbd5e1'; ctx.fillRect(px, py, pw, ph);
+          ctx.fillStyle = '#fef3c7'; ctx.fillRect(px + pw * 0.2, py + ph * 0.15, pw * 0.6, ph * 0.55);
+          ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(px + pw * 0.35, py + ph * 0.45, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(px + pw * 0.65, py + ph * 0.45, 5, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (studying) {
+        drawCollagePhoto(12, Math.max(84, H * 0.34), 78 * Math.min(1.05, s), 52 * Math.min(1.05, s), -0.05, state.inCollege ? 'CAMPUS' : 'SCHOOL', (px, py, pw, ph) => {
+          ctx.fillStyle = state.inCollege ? '#6e3429' : '#1e3f2d'; ctx.fillRect(px, py, pw, ph);
+          ctx.fillStyle = 'rgba(255,255,255,0.65)';
+          ctx.font = '700 9px Georgia, serif'; ctx.textAlign = 'center';
+          ctx.fillText(state.inCollege ? 'IVY QUAD' : 'A+ STUDY', px + pw / 2, py + ph * 0.55);
         });
       }
 
-      if (isRich) {
-        const drones = state.houseTier >= 4 ? [[W - 54, 0.40], [W - 102, 0.32]] : [[W - 54, 0.42]];
-        drones.forEach(([dx, yFrac], di) => {
-          const dy = H * yFrac + Math.sin(t * 2.5 + di) * 4;
-          ctx.fillStyle = '#cbd5e1';
-          ctx.beginPath(); ctx.ellipse(dx, dy, 19 * s, 8.5 * s, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#38bdf8';
-          ctx.beginPath(); ctx.arc(dx - 5 * s, dy, 3 * s, 0, Math.PI * 2); ctx.fill();
-        });
-      }
-
-      // Red Sports Car in background driveway
+      // Collage Snapshot 2 (Right-Upper): Sports Car or AI Butler Drone
       if (state.hasCar) {
+        drawCollagePhoto(W - 94 * Math.min(1.05, s), Math.max(82, H * 0.31), 80 * Math.min(1.05, s), 50 * Math.min(1.05, s), 0.06, 'STICK SHIFT', (px, py, pw, ph) => {
+          const road = ctx.createLinearGradient(px, py, px, py + ph);
+          road.addColorStop(0, '#475569'); road.addColorStop(0.6, '#1e293b'); road.addColorStop(1, '#0f172a');
+          ctx.fillStyle = road; ctx.fillRect(px, py, pw, ph);
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath(); ctx.roundRect(px + pw * 0.12, py + ph * 0.48, pw * 0.76, ph * 0.24, 5); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(px + pw * 0.24, py + ph * 0.48); ctx.lineTo(px + pw * 0.38, py + ph * 0.28); ctx.lineTo(px + pw * 0.68, py + ph * 0.28); ctx.lineTo(px + pw * 0.80, py + ph * 0.48); ctx.fill();
+          ctx.fillStyle = '#020617'; ctx.beginPath(); ctx.arc(px + pw * 0.28, py + ph * 0.72, 6, 0, Math.PI * 2); ctx.arc(px + pw * 0.72, py + ph * 0.72, 6, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (isRich) {
+        const dx = W - 46, dy = Math.max(100, H * 0.38) + Math.sin(t * 2.5) * 3;
         ctx.save();
-        ctx.translate(W - 135 * s, horizonY + 8 * s);
-        ctx.scale(s, s);
-        const carG = ctx.createLinearGradient(0, -28, 0, 10);
-        carG.addColorStop(0, '#dc2626'); carG.addColorStop(1, '#7f1d1d');
-        ctx.fillStyle = carG;
-        ctx.beginPath(); ctx.roundRect(0, -14, 112, 24, 9); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(20, -14); ctx.lineTo(40, -30); ctx.lineTo(78, -30); ctx.lineTo(96, -14); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#0f172a';
-        ctx.beginPath(); ctx.arc(24, 10, 11, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(88, 10, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 8;
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath(); ctx.ellipse(dx, dy, 18 * s, 8 * s, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.arc(dx - 5 * s, dy, 3 * s, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
-      // Spouse standing naturally beside the subject
+      // Collage Cutout 3 (Right-Foreground): Spouse
       if (state.isMarried) {
         ctx.save();
-        ctx.translate(W * 0.75, H + 8);
-        ctx.scale(s * 0.92, s * 0.92);
+        ctx.translate(W * 0.76, H + 6);
+        ctx.scale(s * 0.90, s * 0.90);
+        ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 14; ctx.shadowOffsetX = -3;
         const spHair = apparent >= 72 ? '#cbd5e1' : (apparent >= 52 ? '#78716c' : '#3d2314');
-        ctx.fillStyle = '#6b2139';
+        const spCloth = ctx.createLinearGradient(-40, -82, 40, 0);
+        spCloth.addColorStop(0, '#7a2540'); spCloth.addColorStop(1, '#3b101e');
+        ctx.fillStyle = spCloth;
         ctx.beginPath(); ctx.moveTo(-42, 0); ctx.quadraticCurveTo(-36, -82, 0, -82); ctx.quadraticCurveTo(36, -82, 42, 0); ctx.fill();
+        ctx.shadowBlur = 0; ctx.shadowOffsetX = 0;
         ctx.fillStyle = spHair;
         ctx.beginPath(); ctx.ellipse(0, -124, 34, 40, 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillRect(-30, -120, 60, 46);
         const spSkin = ctx.createRadialGradient(-6, -130, 4, 0, -124, 32);
-        spSkin.addColorStop(0, '#eac0a2'); spSkin.addColorStop(1, '#ba8766');
+        spSkin.addColorStop(0, '#f0c8ab'); spSkin.addColorStop(0.65, '#d49f7d'); spSkin.addColorStop(1, '#9e6b4c');
         ctx.fillStyle = spSkin;
         ctx.beginPath(); ctx.ellipse(0, -124, 24, 29, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath(); ctx.ellipse(-8, -127, 4.5, 2.8, 0, 0, Math.PI * 2); ctx.ellipse(8, -127, 4.5, 2.8, 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#1e1b18';
-        ctx.beginPath(); ctx.arc(-8, -127, 2.3, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(8, -127, 2.3, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#7c3f34'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(0, -116, 7, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+        ctx.beginPath(); ctx.arc(-8, -127, 2.1, 0, Math.PI * 2); ctx.arc(8, -127, 2.1, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#7c3f34'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(0, -116, 6.5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
         ctx.restore();
       }
 
-      // Kids in soft mid-ground on the left (up to 5 kids!)
-      for (let k = 0; k < state.kids; k++) {
+      // Collage Cutout 4 (Left-Foreground): Active Kids still living at home (aging dynamically!)
+      for (let k = 0; k < activeKids.length; k++) {
+        const kid = activeKids[k];
+        const kidAge = Math.max(0, age - kid.bornAtAge);
+        const kidScale = s * (0.58 + Math.min(0.24, kidAge * 0.012));
         ctx.save();
-        const kSpacing = state.kids > 3 ? 0.068 : 0.095;
-        ctx.translate(W * (0.10 + k * kSpacing), H + 10);
-        ctx.scale(s * 0.72, s * 0.72);
-        const kShirts = ['#2b5b84', '#2e6f56', '#8a5a2b'];
-        ctx.fillStyle = kShirts[k % 3];
+        const kSpacing = activeKids.length > 3 ? 0.064 : 0.092;
+        ctx.translate(W * (0.11 + k * kSpacing), H + 8);
+        ctx.scale(kidScale, kidScale);
+        ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 10;
+        const kShirts = ['#2b5b84', '#2e6f56', '#8a5a2b', '#6d3a7a', '#9a3412'];
+        ctx.fillStyle = kShirts[k % kShirts.length];
         ctx.beginPath(); ctx.roundRect(-24, -68, 48, 72, 16); ctx.fill();
+        ctx.shadowBlur = 0;
         ctx.fillStyle = '#3b2417';
         ctx.beginPath(); ctx.arc(0, -96, 22, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#e5b996';
+        const kSkin = ctx.createRadialGradient(-4, -96, 3, 0, -92, 22);
+        kSkin.addColorStop(0, '#f2c7a5'); kSkin.addColorStop(1, '#ba8765');
+        ctx.fillStyle = kSkin;
         ctx.beginPath(); ctx.ellipse(0, -92, 19, 22, 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#1c1917';
-        ctx.beginPath(); ctx.arc(-6, -94, 2, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(6, -94, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(-6, -94, 2, 0, Math.PI * 2); ctx.arc(6, -94, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#7c3f34'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(0, -86, 4.5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
         ctx.restore();
       }
 
-      // Pet Dog
+      // Collage Cutout 5 (Bottom-Right): Living Pet Dog (disappears when they pass away!)
       if (state.hasPet) {
         ctx.save();
-        ctx.translate(W * 0.87, H - 10);
+        ctx.translate(W * 0.88, H - 6);
         ctx.scale(s * 0.85, s * 0.85);
-        ctx.fillStyle = '#a1622a';
-        ctx.beginPath(); ctx.ellipse(0, -18, 22, 28, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(-4, -44, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 10;
+        const furG = ctx.createRadialGradient(-6, -34, 4, 0, -24, 34);
+        furG.addColorStop(0, '#d99b52'); furG.addColorStop(0.65, '#a1622a'); furG.addColorStop(1, '#613714');
+        ctx.fillStyle = furG;
+        ctx.beginPath(); ctx.ellipse(0, -16, 22, 27, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(-4, -42, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
         ctx.fillStyle = '#784418';
-        ctx.beginPath(); ctx.ellipse(-15, -40, 5, 11, 0.2, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(7, -40, 5, 11, -0.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-15, -38, 5, 11, 0.2, 0, Math.PI * 2); ctx.ellipse(7, -38, 5, 11, -0.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(-9, -44, 1.8, 0, Math.PI * 2); ctx.arc(1, -44, 1.8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-4, -38, 3.2, 2.2, 0, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
-      try { ctx.filter = 'none'; } catch (e) {}
       ctx.restore();
 
-      // --- 2. HERO SUBJECT: AGE-ACCURATE PHOTO-REALISTIC PORTRAIT ---
+      // --- 2. HERO SUBJECT: STUDIO PHOTO-REALISTIC PORTRAIT ---
       const cx = W * 0.48;
       const isInfant = age <= 2;
       const isYoungChild = age >= 3 && age <= 6;
@@ -2298,50 +2634,37 @@
       ctx.translate(cx, H + 4);
       ctx.scale(pScale, pScale);
 
-      // Realistic skin palette with health & light modeling
-      const skinHi = phys < 30 ? '#dcd4cc' : (phys < 55 ? '#ecc7aa' : '#f7d1b5');
-      const skinMid = phys < 30 ? '#b8ada3' : (phys < 55 ? '#d4a17e' : '#e0ac87');
-      const skinShad = phys < 30 ? '#877c72' : '#9c6644';
-      const hairBase = apparent >= 75 ? '#d8dce2' : (apparent >= 54 ? '#787e87' : (isInfant ? '#593b28' : '#2c1b12'));
-      const hairHi = apparent >= 75 ? '#f8fafc' : (apparent >= 54 ? '#cbd5e1' : '#63432f');
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetY = 4;
 
-      // Age-accurate shoulders & torso height
+      const skinHi = phys < 30 ? '#dcd4cc' : (phys < 55 ? '#ecc7aa' : '#f8d4ba');
+      const skinMid = phys < 30 ? '#b8ada3' : (phys < 55 ? '#d4a17e' : '#e0aa84');
+      const skinShad = phys < 30 ? '#7d7268' : '#8f5a3a';
+      const hairBase = apparent >= 75 ? '#d8dce2' : (apparent >= 54 ? '#787e87' : (isInfant ? '#593b28' : '#26170f'));
+      const hairHi = apparent >= 75 ? '#f8fafc' : (apparent >= 54 ? '#cbd5e1' : '#6b4933');
+
       const shoulderW = isInfant ? 52 : (isYoungChild ? 58 : (isPreTeen ? 64 : (isBuff ? 96 : (isFrail ? 60 : 76))));
       const torsoTop = (isInfant ? -72 : (isYoungChild ? -80 : (isPreTeen ? -86 : -94))) + breath + slouch;
 
-      // Muscular Trapezius & Deltoids when physically fit (teen/adult)
       if (isBuff) {
         const trapG = ctx.createLinearGradient(-50, torsoTop - 16, 50, torsoTop + 20);
         trapG.addColorStop(0, skinMid); trapG.addColorStop(0.5, skinHi); trapG.addColorStop(1, skinShad);
         ctx.fillStyle = trapG;
         ctx.beginPath();
-        ctx.moveTo(-24, torsoTop - 18);
-        ctx.lineTo(-68, torsoTop + 8);
-        ctx.lineTo(68, torsoTop + 8);
-        ctx.lineTo(24, torsoTop - 18);
-        ctx.closePath();
-        ctx.fill();
+        ctx.moveTo(-24, torsoTop - 18); ctx.lineTo(-68, torsoTop + 8); ctx.lineTo(68, torsoTop + 8); ctx.lineTo(24, torsoTop - 18);
+        ctx.closePath(); ctx.fill();
       }
 
-      // Age-accurate Wardrobe
       const clothGrad = ctx.createLinearGradient(-shoulderW, torsoTop, shoulderW, 10);
-      if (isInfant) {
-        clothGrad.addColorStop(0, '#93c5fd'); clothGrad.addColorStop(1, '#3b82f6');
-      } else if (isYoungChild) {
-        clothGrad.addColorStop(0, '#f59e0b'); clothGrad.addColorStop(1, '#b45309');
-      } else if (isPreTeen || isTeen) {
-        clothGrad.addColorStop(0, '#334155'); clothGrad.addColorStop(1, '#0f172a');
-      } else if (state.retired) {
-        clothGrad.addColorStop(0, '#0f766e'); clothGrad.addColorStop(1, '#134e4a');
-      } else if (isRich) {
-        clothGrad.addColorStop(0, '#1e2436'); clothGrad.addColorStop(0.5, '#2b334a'); clothGrad.addColorStop(1, '#0f131f');
-      } else if (isPoor) {
-        clothGrad.addColorStop(0, '#44403c'); clothGrad.addColorStop(1, '#1c1917');
-      } else if (isBuff) {
-        clothGrad.addColorStop(0, '#1e3a34'); clothGrad.addColorStop(0.5, '#2d5249'); clothGrad.addColorStop(1, '#0f1f1b');
-      } else {
-        clothGrad.addColorStop(0, '#1e3a5f'); clothGrad.addColorStop(0.5, '#2b4c77'); clothGrad.addColorStop(1, '#101d30');
-      }
+      if (isInfant) { clothGrad.addColorStop(0, '#93c5fd'); clothGrad.addColorStop(1, '#2563eb'); }
+      else if (isYoungChild) { clothGrad.addColorStop(0, '#f59e0b'); clothGrad.addColorStop(1, '#92400e'); }
+      else if (isPreTeen || isTeen) { clothGrad.addColorStop(0, '#334155'); clothGrad.addColorStop(1, '#0f172a'); }
+      else if (state.retired) { clothGrad.addColorStop(0, '#0f766e'); clothGrad.addColorStop(1, '#113a37'); }
+      else if (isRich) { clothGrad.addColorStop(0, '#1e2436'); clothGrad.addColorStop(0.5, '#2b334a'); clothGrad.addColorStop(1, '#0b0f1a'); }
+      else if (isPoor) { clothGrad.addColorStop(0, '#44403c'); clothGrad.addColorStop(1, '#171513'); }
+      else if (isBuff) { clothGrad.addColorStop(0, '#1e3a34'); clothGrad.addColorStop(0.5, '#2d5249'); clothGrad.addColorStop(1, '#0c1a16'); }
+      else { clothGrad.addColorStop(0, '#1e3a5f'); clothGrad.addColorStop(0.5, '#2b4c77'); clothGrad.addColorStop(1, '#0d1829'); }
       ctx.fillStyle = clothGrad;
       ctx.beginPath();
       ctx.moveTo(-shoulderW - 12, 10);
@@ -2350,21 +2673,18 @@
       ctx.bezierCurveTo(shoulderW * 0.55, torsoTop - 2, shoulderW + 6, torsoTop + 14, shoulderW + 12, 10);
       ctx.closePath();
       ctx.fill();
+      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
 
-      // Wardrobe accents by age/wealth
+      ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(-shoulderW * 0.55, torsoTop + 16); ctx.quadraticCurveTo(-shoulderW * 0.35, torsoTop + 42, -shoulderW * 0.45, 6); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(shoulderW * 0.55, torsoTop + 16); ctx.quadraticCurveTo(shoulderW * 0.35, torsoTop + 42, shoulderW * 0.45, 6); ctx.stroke();
+
       if (isInfant) {
-        // Cute soft baby bib
-        ctx.fillStyle = '#fef3c7';
-        ctx.beginPath(); ctx.ellipse(0, torsoTop + 14, 24, 18, 0, 0, Math.PI); ctx.fill();
+        ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.ellipse(0, torsoTop + 14, 24, 18, 0, 0, Math.PI); ctx.fill();
       } else if (isYoungChild) {
-        // Playful denim overalls straps
-        ctx.fillStyle = '#1d4ed8';
-        ctx.fillRect(-26, torsoTop + 2, 10, 74);
-        ctx.fillRect(16, torsoTop + 2, 10, 74);
-        ctx.fillStyle = '#fbbf24';
-        ctx.beginPath(); ctx.arc(-21, torsoTop + 24, 2.5, 0, Math.PI * 2); ctx.arc(21, torsoTop + 24, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1d4ed8'; ctx.fillRect(-26, torsoTop + 2, 10, 74); ctx.fillRect(16, torsoTop + 2, 10, 74);
+        ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(-21, torsoTop + 24, 2.5, 0, Math.PI * 2); ctx.arc(21, torsoTop + 24, 2.5, 0, Math.PI * 2); ctx.fill();
       } else if (isPreTeen || isTeen) {
-        // Hoodie drawstrings
         ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(-10, torsoTop + 2); ctx.lineTo(-12, torsoTop + 34); ctx.moveTo(10, torsoTop + 2); ctx.lineTo(12, torsoTop + 34); ctx.stroke();
       } else if (isRich && !state.retired) {
@@ -2372,48 +2692,39 @@
         ctx.beginPath(); ctx.moveTo(-22, torsoTop - 4); ctx.lineTo(0, torsoTop + 42); ctx.lineTo(22, torsoTop - 4); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#7f1d1d';
         ctx.beginPath(); ctx.moveTo(-6, torsoTop + 2); ctx.lineTo(6, torsoTop + 2); ctx.lineTo(8, torsoTop + 48); ctx.lineTo(0, torsoTop + 56); ctx.lineTo(-8, torsoTop + 48); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#fbbf24';
-        ctx.beginPath(); ctx.arc(28, torsoTop + 26, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(28, torsoTop + 26, 2.5, 0, Math.PI * 2); ctx.fill();
       } else {
-        ctx.strokeStyle = 'rgba(0,0,0,0.35)';
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(0,0,0,0.38)'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.arc(0, torsoTop - 4, 22, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
       }
 
-      // Neck (shorter & softer for infants/young kids)
       const neckW = isInfant ? 14 : (isYoungChild ? 14 : (isPreTeen ? 15 : (isBuff ? 24 : (isFrail ? 15 : 19))));
       const neckH = isInfant ? 18 : (isYoungChild ? 24 : 34);
       const neckG = ctx.createLinearGradient(-neckW, torsoTop - neckH, neckW, torsoTop);
-      neckG.addColorStop(0, skinShad); neckG.addColorStop(0.42, skinMid); neckG.addColorStop(0.75, skinHi); neckG.addColorStop(1, skinShad);
+      neckG.addColorStop(0, skinShad); neckG.addColorStop(0.38, skinMid); neckG.addColorStop(0.72, skinHi); neckG.addColorStop(1, skinShad);
       ctx.fillStyle = neckG;
       ctx.beginPath();
-      ctx.moveTo(-neckW, torsoTop + 4);
-      ctx.lineTo(-neckW + 2, torsoTop - neckH);
-      ctx.lineTo(neckW - 2, torsoTop - neckH);
-      ctx.lineTo(neckW, torsoTop + 4);
+      ctx.moveTo(-neckW, torsoTop + 4); ctx.lineTo(-neckW + 2, torsoTop - neckH); ctx.lineTo(neckW - 2, torsoTop - neckH); ctx.lineTo(neckW, torsoTop + 4);
       ctx.quadraticCurveTo(0, torsoTop + 12, -neckW, torsoTop + 4);
       ctx.fill();
 
-      ctx.fillStyle = 'rgba(30, 15, 8, 0.30)';
-      ctx.beginPath(); ctx.ellipse(0, torsoTop - neckH + 10, neckW * 0.9, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(28, 12, 6, 0.34)';
+      ctx.beginPath(); ctx.ellipse(0, torsoTop - neckH + 10, neckW * 0.92, 10.5, 0, 0, Math.PI * 2); ctx.fill();
 
-      // Head position (bigger head-to-body ratio for infants/children!)
       const hy = torsoTop - (isInfant ? 50 : (isYoungChild ? 56 : 68));
       const headW = isInfant ? 44 : (isYoungChild ? 42 : 41);
       const headH = isInfant ? 44 : (isYoungChild ? 46 : 50);
 
-      // Ears
       [-headW + 1, headW - 1].forEach(ex => {
         ctx.fillStyle = skinMid;
         ctx.beginPath(); ctx.ellipse(ex, hy + 4, 7.2, isInfant ? 10 : 12.5, ex < 0 ? -0.1 : 0.1, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(90, 45, 25, 0.32)';
+        ctx.fillStyle = 'rgba(85, 42, 22, 0.35)';
         ctx.beginPath(); ctx.ellipse(ex + (ex < 0 ? 1.5 : -1.5), hy + 4, 3.2, 6.8, 0, 0, Math.PI * 2); ctx.fill();
       });
 
-      // Head contour (Round chubby cheeks for infants/kids -> sculpted jaw for teens/adults)
-      const faceG = ctx.createRadialGradient(-12, hy - 14, 8, 2, hy + 4, 58);
+      const faceG = ctx.createRadialGradient(-14, hy - 16, 6, 4, hy + 6, 60);
       faceG.addColorStop(0, skinHi);
-      faceG.addColorStop(0.58, skinMid);
+      faceG.addColorStop(0.56, skinMid);
       faceG.addColorStop(1, skinShad);
       ctx.fillStyle = faceG;
       ctx.beginPath();
@@ -2435,50 +2746,49 @@
       ctx.closePath();
       ctx.fill();
 
-      // Rosy baby/kid cheeks or healthy adult warmth
+      const keyHi = ctx.createRadialGradient(-10, hy - 20, 2, -10, hy - 20, 22);
+      keyHi.addColorStop(0, 'rgba(255, 246, 236, 0.22)');
+      keyHi.addColorStop(1, 'rgba(255, 246, 236, 0)');
+      ctx.fillStyle = keyHi;
+      ctx.beginPath(); ctx.arc(-10, hy - 20, 22, 0, Math.PI * 2); ctx.fill();
+
       if (phys >= 45 || isInfant || isYoungChild) {
         const blushAlpha = (isInfant || isYoungChild) ? 0.24 : (phys >= 75 ? 0.16 : 0.08);
         [-21, 21].forEach(bx => {
           const bg2 = ctx.createRadialGradient(bx, hy + 11, 1, bx, hy + 11, 16);
-          bg2.addColorStop(0, `rgba(220, 95, 80, ${blushAlpha})`);
-          bg2.addColorStop(1, 'rgba(220, 95, 80, 0)');
+          bg2.addColorStop(0, `rgba(220, 92, 76, ${blushAlpha})`);
+          bg2.addColorStop(1, 'rgba(220, 92, 76, 0)');
           ctx.fillStyle = bg2;
           ctx.beginPath(); ctx.arc(bx, hy + 11, 16, 0, Math.PI * 2); ctx.fill();
         });
       }
 
-      // Cute freckles for children (ages 4-12)
       if (age >= 4 && age <= 12) {
-        ctx.fillStyle = 'rgba(130, 72, 42, 0.38)';
+        ctx.fillStyle = 'rgba(130, 72, 42, 0.36)';
         [[-22, 10], [-17, 13], [-13, 10], [13, 10], [17, 13], [22, 10]].forEach(([fx, fy]) => {
           ctx.beginPath(); ctx.arc(fx, hy + fy, 1.1, 0, Math.PI * 2); ctx.fill();
         });
       }
 
-      // Gaunt cheek hollows if frail/aged
       if (isFrail || apparent >= 75) {
         [-23, 23].forEach(hx => {
-          ctx.fillStyle = 'rgba(55, 32, 22, 0.18)';
+          ctx.fillStyle = 'rgba(55, 32, 22, 0.20)';
           ctx.beginPath(); ctx.ellipse(hx, hy + 18, 9, 13, hx < 0 ? 0.3 : -0.3, 0, Math.PI * 2); ctx.fill();
         });
       }
 
-      // Subtle bionic temple accent if cybernetically upgraded!
       if (state.isBionic) {
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
-        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.8)'; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.moveTo(32, hy - 12); ctx.lineTo(38, hy - 6); ctx.lineTo(38, hy + 2); ctx.stroke();
-        ctx.fillStyle = '#38bdf8';
-        ctx.beginPath(); ctx.arc(32, hy - 12, 1.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(32, hy - 12, 1.8, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Eye positions (lower & bigger on infants/young kids!)
       const eyeY = isInfant ? hy + 2 : (isYoungChild ? hy : hy - 2);
       const eyeSpread = isInfant ? 16.5 : 16;
 
       [-eyeSpread, eyeSpread].forEach(ex => {
         const sg = ctx.createRadialGradient(ex, eyeY, 2, ex, eyeY, 14);
-        sg.addColorStop(0, 'rgba(65, 38, 26, 0.20)');
+        sg.addColorStop(0, 'rgba(65, 38, 26, 0.22)');
         sg.addColorStop(1, 'rgba(65, 38, 26, 0)');
         ctx.fillStyle = sg;
         ctx.beginPath(); ctx.arc(ex, eyeY, 14, 0, Math.PI * 2); ctx.fill();
@@ -2486,95 +2796,87 @@
 
       [-eyeSpread, eyeSpread].forEach(ex => {
         if (blink) {
-          ctx.strokeStyle = '#3b2417';
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#3b2417'; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.moveTo(ex - 8, eyeY); ctx.quadraticCurveTo(ex, eyeY + 3, ex + 8, eyeY); ctx.stroke();
         } else {
           const eyeW = isInfant ? 9.2 : (isYoungChild ? 8.8 : 8.2);
           const eyeH = isInfant ? 6.8 : (isYoungChild ? 6.0 : (ment < 30 ? 5.6 : 4.5));
           const irisR = isInfant ? 5.4 : (isYoungChild ? 4.9 : 4.2);
-          ctx.fillStyle = phys < 30 ? '#e5ded8' : '#f8fafc';
+          const scG = ctx.createLinearGradient(ex, eyeY - eyeH, ex, eyeY + eyeH);
+          scG.addColorStop(0, '#cbd5e1'); scG.addColorStop(0.35, phys < 30 ? '#e5ded8' : '#f8fafc'); scG.addColorStop(1, '#e2e8f0');
+          ctx.fillStyle = scG;
           ctx.beginPath(); ctx.ellipse(ex, eyeY, eyeW, eyeH, 0, 0, Math.PI * 2); ctx.fill();
-          const irisG = ctx.createRadialGradient(ex, eyeY, 1, ex, eyeY, irisR);
-          irisG.addColorStop(0, '#1e3a5f'); irisG.addColorStop(0.7, '#3b6e8c'); irisG.addColorStop(1, '#0f172a');
+          const irisG = ctx.createRadialGradient(ex, eyeY, 0.8, ex, eyeY, irisR);
+          irisG.addColorStop(0, '#0f2942'); irisG.addColorStop(0.55, '#3b7191'); irisG.addColorStop(0.85, '#1e3a5f'); irisG.addColorStop(1, '#0a1220');
           ctx.fillStyle = irisG;
           ctx.beginPath(); ctx.arc(ex, eyeY, irisR, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#05070c';
-          ctx.beginPath(); ctx.arc(ex, eyeY, irisR * 0.52, 0, Math.PI * 2); ctx.fill();
-          // Big sparkling catchlight for babies/kids, crisp catchlight for adults
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-          ctx.beginPath(); ctx.arc(ex - 1.7, eyeY - 1.7, isInfant ? 1.9 : 1.3, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#24150e';
-          ctx.lineWidth = isInfant ? 1.7 : 2.0;
-          ctx.beginPath(); ctx.moveTo(ex - eyeW, eyeY); ctx.quadraticCurveTo(ex, eyeY - eyeH - 2.2, ex + eyeW, eyeY); ctx.stroke();
+          ctx.fillStyle = '#04060a';
+          ctx.beginPath(); ctx.arc(ex, eyeY, irisR * 0.48, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+          ctx.beginPath(); ctx.arc(ex - 1.7, eyeY - 1.7, isInfant ? 1.8 : 1.25, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+          ctx.beginPath(); ctx.arc(ex + 1.5, eyeY + 1.2, 0.65, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#1f120b'; ctx.lineWidth = isInfant ? 1.7 : 2.1;
+          ctx.beginPath(); ctx.moveTo(ex - eyeW, eyeY); ctx.quadraticCurveTo(ex, eyeY - eyeH - 2.3, ex + eyeW, eyeY); ctx.stroke();
+          ctx.strokeStyle = 'rgba(80, 44, 28, 0.42)'; ctx.lineWidth = 0.9;
+          ctx.beginPath(); ctx.moveTo(ex - eyeW * 0.9, eyeY - eyeH - 1.5); ctx.quadraticCurveTo(ex, eyeY - eyeH - 5.2, ex + eyeW * 0.9, eyeY - eyeH - 1.5); ctx.stroke();
         }
       });
 
-      // Eyebrows (delicate for babies/kids)
       ctx.strokeStyle = hairBase;
-      ctx.lineWidth = isInfant ? 1.3 : (isYoungChild ? 2.0 : 3.1);
+      ctx.lineWidth = isInfant ? 1.3 : (isYoungChild ? 2.0 : 3.0);
       ctx.lineCap = 'round';
       const browTilt = ment < 35 ? 2.5 : (ment >= 70 ? -1.5 : 0);
       const browY = eyeY - (isInfant ? 10 : 10.5);
       ctx.beginPath(); ctx.moveTo(-24, browY - browTilt); ctx.quadraticCurveTo(-16, browY - 4, -7, browY + browTilt); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(7, browY + browTilt); ctx.quadraticCurveTo(16, browY - 4, 24, browY - browTilt); ctx.stroke();
 
-      // Nose (tiny button nose for infants/young kids -> sculpted nose for older)
       if (isInfant || isYoungChild) {
         ctx.fillStyle = 'rgba(130, 75, 48, 0.28)';
         ctx.beginPath(); ctx.ellipse(0, eyeY + 11, 5.2, 2.8, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(255, 240, 225, 0.35)';
+        ctx.fillStyle = 'rgba(255, 242, 228, 0.40)';
         ctx.beginPath(); ctx.arc(-1, eyeY + 9.5, 2.0, 0, Math.PI * 2); ctx.fill();
       } else {
-        ctx.strokeStyle = 'rgba(110, 62, 38, 0.35)';
-        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = 'rgba(110, 62, 38, 0.36)'; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.moveTo(3, hy - 5); ctx.lineTo(5.5, hy + 11); ctx.stroke();
-        ctx.strokeStyle = 'rgba(255, 240, 225, 0.32)';
-        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = 'rgba(255, 244, 232, 0.36)'; ctx.lineWidth = 2.2;
         ctx.beginPath(); ctx.moveTo(-1, hy - 4); ctx.lineTo(-1, hy + 10); ctx.stroke();
-        ctx.fillStyle = 'rgba(95, 50, 30, 0.35)';
+        ctx.fillStyle = 'rgba(95, 50, 30, 0.36)';
         ctx.beginPath(); ctx.ellipse(0, hy + 13.5, 7.5, 3.2, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(50, 22, 12, 0.55)';
-        ctx.beginPath(); ctx.ellipse(-4, hy + 13.5, 2.2, 1.2, 0.2, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(4, hy + 13.5, 2.2, 1.2, -0.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(48, 20, 10, 0.56)';
+        ctx.beginPath(); ctx.ellipse(-4, hy + 13.5, 2.2, 1.2, 0.2, 0, Math.PI * 2); ctx.ellipse(4, hy + 13.5, 2.2, 1.2, -0.2, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Lips & Expression
       const mouthY = isInfant ? hy + 23 : (isYoungChild ? hy + 24 : hy + 26);
       const mouthW = isInfant ? 9.5 : (isYoungChild ? 11 : 13);
       const smileCurve = ment >= 68 ? 7 : (ment >= 38 ? 1.8 : -5.2);
-      ctx.fillStyle = 'rgba(160, 76, 68, 0.65)';
+      ctx.fillStyle = 'rgba(158, 72, 66, 0.68)';
       ctx.beginPath();
       ctx.moveTo(-mouthW, mouthY);
-      ctx.quadraticCurveTo(-mouthW * 0.4, mouthY - 3, 0, mouthY - 1.8);
-      ctx.quadraticCurveTo(mouthW * 0.4, mouthY - 3, mouthW, mouthY);
+      ctx.quadraticCurveTo(-mouthW * 0.4, mouthY - 3.2, 0, mouthY - 1.6);
+      ctx.quadraticCurveTo(mouthW * 0.4, mouthY - 3.2, mouthW, mouthY);
       ctx.quadraticCurveTo(0, mouthY + smileCurve * 0.45, -mouthW, mouthY);
       ctx.fill();
-      ctx.fillStyle = 'rgba(186, 95, 86, 0.58)';
+      ctx.fillStyle = 'rgba(186, 95, 86, 0.62)';
       ctx.beginPath();
       ctx.moveTo(-mouthW + 1, mouthY);
       ctx.quadraticCurveTo(0, mouthY + smileCurve + 5.5, mouthW - 1, mouthY);
       ctx.quadraticCurveTo(0, mouthY + smileCurve * 0.45, -mouthW + 1, mouthY);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(72, 26, 22, 0.70)';
-      ctx.lineWidth = 1.3;
-      ctx.beginPath();
-      ctx.moveTo(-mouthW, mouthY);
-      ctx.quadraticCurveTo(0, mouthY + smileCurve * 0.65, mouthW, mouthY);
-      ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 235, 230, 0.22)';
+      ctx.beginPath(); ctx.ellipse(0, mouthY + smileCurve * 0.55 + 2.2, mouthW * 0.35, 1.2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(68, 22, 18, 0.72)'; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(-mouthW, mouthY); ctx.quadraticCurveTo(0, mouthY + smileCurve * 0.65, mouthW, mouthY); ctx.stroke();
 
-      // Dynamic Aging Wrinkles (adults only)
       if (apparent >= 36 && age >= 25) {
-        const wAlpha = Math.min(0.55, (apparent - 32) / 95);
-        ctx.strokeStyle = `rgba(92, 52, 34, ${wAlpha})`;
-        ctx.lineWidth = 1.1;
+        const wAlpha = Math.min(0.56, (apparent - 32) / 95);
+        ctx.strokeStyle = `rgba(92, 52, 34, ${wAlpha})`; ctx.lineWidth = 1.1;
         ctx.beginPath(); ctx.moveTo(-11, hy + 14); ctx.quadraticCurveTo(-18, hy + 22, -16, hy + 31); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(11, hy + 14); ctx.quadraticCurveTo(18, hy + 22, 16, hy + 31); ctx.stroke();
       }
       if (apparent >= 46 && age >= 30) {
         const wAlpha = Math.min(0.58, (apparent - 42) / 80);
-        ctx.strokeStyle = `rgba(92, 52, 34, ${wAlpha})`;
-        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = `rgba(92, 52, 34, ${wAlpha})`; ctx.lineWidth = 1.1;
         ctx.beginPath(); ctx.moveTo(-20, hy - 25); ctx.quadraticCurveTo(0, hy - 28, 20, hy - 25); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(-16, hy - 32); ctx.quadraticCurveTo(0, hy - 34, 16, hy - 32); ctx.stroke();
         [-26, 26].forEach(cx2 => {
@@ -2584,16 +2886,13 @@
         });
       }
       if ((apparent >= 60 || ment < 32) && age >= 16) {
-        ctx.strokeStyle = 'rgba(72, 42, 38, 0.42)';
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = 'rgba(72, 42, 38, 0.42)'; ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.arc(-16, hy + 2, 7.5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
         ctx.beginPath(); ctx.arc(16, hy + 2, 7.5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
       }
 
-      // Layered Age-Accurate Hair
       ctx.save();
       if (isInfant) {
-        // Soft wispy baby curls on top
         ctx.strokeStyle = hairBase; ctx.lineWidth = 2.2;
         ctx.beginPath();
         ctx.moveTo(-10, hy - headH + 3); ctx.quadraticCurveTo(-4, hy - headH - 9, 4, hy - headH + 1);
@@ -2615,25 +2914,21 @@
           ctx.beginPath(); ctx.ellipse(-37, hy - 14, 9, 17, 0.15, 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.ellipse(37, hy - 14, 9, 17, -0.15, 0, Math.PI * 2); ctx.fill();
         }
-        ctx.strokeStyle = hairHi;
-        ctx.lineWidth = 1.1;
-        ctx.globalAlpha = 0.45;
-        const strandCount = thinning ? 8 : 26;
+        ctx.strokeStyle = hairHi; ctx.lineWidth = 1.0; ctx.globalAlpha = 0.48;
+        const strandCount = thinning ? 10 : 32;
         for (let i = 0; i < strandCount; i++) {
-          const sx = -32 + (i / strandCount) * 64;
+          const sx = -33 + (i / strandCount) * 66;
           if (thinning && Math.abs(sx) < 22) continue;
           ctx.beginPath();
           ctx.moveTo(sx, hy - 44 + Math.abs(sx) * 0.35);
-          ctx.quadraticCurveTo(sx + 4, hy - 52 + Math.abs(sx) * 0.25, sx + 10, hy - 34 + Math.abs(sx) * 0.45);
+          ctx.quadraticCurveTo(sx + 4, hy - 53 + Math.abs(sx) * 0.24, sx + 10, hy - 34 + Math.abs(sx) * 0.45);
           ctx.stroke();
         }
       }
       ctx.restore();
 
-      // Wire-rimmed Glasses (apparent age >= 42)
       if (apparent >= 42 && age >= 25) {
-        ctx.strokeStyle = isRich ? '#d4af37' : '#94a3b8';
-        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = isRich ? '#d4af37' : '#94a3b8'; ctx.lineWidth = 1.6;
         ctx.fillStyle = 'rgba(200, 230, 255, 0.10)';
         [-16, 16].forEach(gx => {
           ctx.beginPath(); ctx.roundRect(gx - 11, hy - 9, 22, 14, 4); ctx.fill(); ctx.stroke();
@@ -2644,71 +2939,53 @@
         ctx.beginPath(); ctx.moveTo(-5, hy - 3); ctx.lineTo(5, hy - 3); ctx.stroke();
       }
 
-      // Subtle Rim Light
-      ctx.strokeStyle = ment < 35 ? 'rgba(148, 163, 184, 0.22)' : 'rgba(255, 224, 160, 0.28)';
+      ctx.strokeStyle = ment < 35 ? 'rgba(148, 163, 184, 0.22)' : 'rgba(255, 224, 160, 0.30)';
       ctx.lineWidth = 2.0;
-      ctx.beginPath();
-      ctx.arc(0, hy - 2, headW, -0.35 * Math.PI, 0.15 * Math.PI);
-      ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, hy - 2, headW, -0.35 * Math.PI, 0.15 * Math.PI); ctx.stroke();
 
       ctx.restore();
 
       // --- 2.5 PERMANENT FRAMED DEGREE PLAQUE ON PORTRAIT ---
       if (state.degree) {
         ctx.save();
-        const dw = 78 * Math.min(1.05, s);
-        const dh = 48 * Math.min(1.05, s);
+        const dw = 76 * Math.min(1.02, s);
+        const dh = 46 * Math.min(1.02, s);
         const dx = 10;
-        const dy = Math.max(84, H * 0.36);
+        const dy = state.houseTier > 0 ? Math.max(152, H * 0.57) : Math.max(84, H * 0.36);
 
-        // Dark mahogany frame with subtle drop shadow
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
-        ctx.shadowBlur = 8;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.6)'; ctx.shadowBlur = 9;
         ctx.fillStyle = '#3b2417';
         ctx.beginPath(); ctx.roundRect(dx, dy, dw, dh, 4); ctx.fill();
         ctx.shadowBlur = 0;
 
-        // Gold inner border
-        ctx.strokeStyle = '#d4af37';
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 1.4;
         ctx.strokeRect(dx + 2.5, dy + 2.5, dw - 5, dh - 5);
 
-        // Aged parchment interior
         const parch = ctx.createLinearGradient(dx, dy, dx + dw, dy + dh);
-        parch.addColorStop(0, '#fbf3dc');
-        parch.addColorStop(1, '#e6d3a7');
+        parch.addColorStop(0, '#fbf3dc'); parch.addColorStop(1, '#e6d3a7');
         ctx.fillStyle = parch;
         ctx.fillRect(dx + 4, dy + 4, dw - 8, dh - 8);
 
-        // Degree text ("COLLEGE" or "HIGH SCHOOL")
         ctx.fillStyle = '#291c12';
-        ctx.font = `800 ${Math.round(7.5 * Math.min(1.05, s))}px Georgia, serif`;
+        ctx.font = `800 ${Math.round(7.2 * Math.min(1.02, s))}px Georgia, serif`;
         ctx.textAlign = 'center';
-        const degLabel = state.degree.level === 'college' ? 'COLLEGE' : 'HIGH SCHOOL';
-        ctx.fillText(degLabel, dx + dw * 0.5, dy + dh * 0.35);
+        ctx.fillText(state.degree.level === 'college' ? 'COLLEGE' : 'HIGH SCHOOL', dx + dw * 0.5, dy + dh * 0.35);
 
-        // Final GPA Grade
         ctx.fillStyle = '#7f1d1d';
-        ctx.font = `900 ${Math.round(14 * Math.min(1.05, s))}px Georgia, serif`;
+        ctx.font = `900 ${Math.round(13.5 * Math.min(1.02, s))}px Georgia, serif`;
         ctx.fillText(state.degree.grade, dx + dw * 0.44, dy + dh * 0.74);
 
-        // Gold wax seal + ribbon
-        const sealX = dx + dw * 0.78;
-        const sealY = dy + dh * 0.68;
+        const sealX = dx + dw * 0.78, sealY = dy + dh * 0.68;
         ctx.fillStyle = '#b91c1c';
-        ctx.beginPath(); ctx.moveTo(sealX - 3, sealY + 4); ctx.lineTo(sealX - 5, sealY + 12); ctx.lineTo(sealX, sealY + 9); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(sealX + 3, sealY + 4); ctx.lineTo(sealX + 5, sealY + 12); ctx.lineTo(sealX, sealY + 9); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(sealX - 3, sealY + 4); ctx.lineTo(sealX - 5, sealY + 11); ctx.lineTo(sealX, sealY + 8); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(sealX + 3, sealY + 4); ctx.lineTo(sealX + 5, sealY + 11); ctx.lineTo(sealX, sealY + 8); ctx.fill();
         ctx.fillStyle = '#eab308';
-        ctx.beginPath(); ctx.arc(sealX, sealY, 5.2, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#92400e';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
+        ctx.beginPath(); ctx.arc(sealX, sealY, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1; ctx.stroke();
         ctx.restore();
       }
 
-      // --- 3. 35MM FILM POST-PROCESSING (GRAIN + VIGNETTE + COLOR GRADE) ---
-      // Animated subtle analog grain
+      // --- 3. 35MM ANALOG FILM GRAIN + LENS VIGNETTE ---
       ctx.save();
       const gx = -Math.floor(Math.random() * 40);
       const gy = -Math.floor(Math.random() * 40);
@@ -2719,10 +2996,9 @@
       }
       ctx.restore();
 
-      // Photographic lens vignette
       const vig = ctx.createRadialGradient(W * 0.5, H * 0.48, Math.min(W, H) * 0.35, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
       vig.addColorStop(0, 'rgba(0,0,0,0)');
-      vig.addColorStop(1, 'rgba(3, 6, 14, 0.58)');
+      vig.addColorStop(1, 'rgba(3, 6, 14, 0.60)');
       ctx.fillStyle = vig;
       ctx.fillRect(0, 0, W, H);
     }
@@ -2770,9 +3046,10 @@
     async function submitScore(name, age, fulfill) {
       const today = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: '2-digit' });
       const entry = {
+        type: 'score',
         name: name.trim() || 'Anonymous',
         age,
-        fulfill: Math.round(fulfill),
+        fulfill: Math.round(fulfill * 10) / 10,
         date: today
       };
       // Always mirror locally too
@@ -2820,18 +3097,149 @@
       `).join('');
     }
 
-    function triggerEnd(isVictory, title, reason) {
-      state.gameOver = true;
-      state.savedThisRun = false;
-      const finalFulfill = Math.round(state.fulfillment);
-      updateUI({ tag: isVictory ? '★ VICTORY' : '💀 GAME OVER', tone: isVictory ? 'good' : 'bad', text: reason });
+    /* =====================================================================
+       SWIPEABLE LIFE RETROSPECTIVE DECK
+       ===================================================================== */
+    let retroCards = [];
+    let retroIdx = 0;
+    let pendingEndPayload = null;
 
-      perfectBadge.classList.toggle('hidden', !isVictory);
-      endTitle.textContent = title;
-      gradePill.textContent = getFulfillmentGrade(finalFulfill);
+    function openRetrospective(endPayload) {
+      pendingEndPayload = endPayload;
+      retroCards = state.timeline.slice();
+      retroCards.push({
+        age: state.age,
+        icon: endPayload.isVictory ? '🏆' : '🪦',
+        tag: endPayload.isVictory ? 'Century Complete' : 'Final Chapter',
+        title: endPayload.title,
+        summary: endPayload.reason
+      });
+      if (retroCards.length > 12) {
+        const first = retroCards[0];
+        const last = retroCards[retroCards.length - 1];
+        const middle = retroCards.slice(1, -1);
+        const step = middle.length / 10;
+        const sampled = [];
+        for (let i = 0; i < 10; i++) sampled.push(middle[Math.floor(i * step)]);
+        retroCards = [first, ...sampled, last];
+      }
+      retroIdx = 0;
+      renderRetroCard();
+      retroModal.classList.remove('hidden');
+    }
+
+    function finishRetrospective() {
+      retroModal.classList.add('hidden');
+      if (pendingEndPayload) {
+        showFinalScoreModal(pendingEndPayload);
+        pendingEndPayload = null;
+      }
+    }
+
+    function renderRetroCard() {
+      if (retroIdx >= retroCards.length) {
+        finishRetrospective();
+        return;
+      }
+      retroCounter.textContent = `Memory ${retroIdx + 1} / ${retroCards.length}`;
+      retroNextBtn.textContent = retroIdx === retroCards.length - 1 ? 'See Final Score →' : 'Next Memory →';
+      retroDeck.innerHTML = '';
+
+      if (retroIdx + 1 < retroCards.length) {
+        const nextC = retroCards[retroIdx + 1];
+        const bgCard = document.createElement('div');
+        bgCard.className = 'retro-card behind';
+        bgCard.innerHTML = `
+          <div class="retro-age-tag">Age ${nextC.age}</div>
+          <div class="retro-icon">${nextC.icon}</div>
+          <div class="retro-title">${escapeHtml(nextC.title)}</div>
+        `;
+        retroDeck.appendChild(bgCard);
+      }
+
+      const cur = retroCards[retroIdx];
+      const card = document.createElement('div');
+      card.className = 'retro-card';
+      card.innerHTML = `
+        <div class="retro-age-tag">Age ${cur.age} • ${escapeHtml(cur.tag || 'Milestone')}</div>
+        <div class="retro-icon">${cur.icon}</div>
+        <div class="retro-title">${escapeHtml(cur.title)}</div>
+        <div class="retro-desc">${escapeHtml(cur.summary)}</div>
+      `;
+
+      let startX = 0, curX = 0, dragging = false;
+      card.addEventListener('pointerdown', e => {
+        dragging = true;
+        startX = e.clientX;
+        curX = 0;
+        card.style.transition = 'none';
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      card.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        curX = e.clientX - startX;
+        const rot = curX * 0.06;
+        const opa = Math.max(0.35, 1 - Math.abs(curX) / 260);
+        card.style.transform = `translateX(${curX}px) rotate(${rot}deg)`;
+        card.style.opacity = opa;
+      });
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        card.style.transition = 'transform 0.24s ease, opacity 0.24s ease';
+        if (Math.abs(curX) > 72) {
+          const dir = curX > 0 ? 1 : -1;
+          card.style.transform = `translateX(${dir * 380}px) rotate(${dir * 22}deg)`;
+          card.style.opacity = '0';
+          setTimeout(() => { retroIdx++; renderRetroCard(); }, 200);
+        } else {
+          card.style.transform = 'translateX(0) rotate(0deg)';
+          card.style.opacity = '1';
+        }
+      };
+      card.addEventListener('pointerup', endDrag);
+      card.addEventListener('pointercancel', endDrag);
+
+      retroDeck.appendChild(card);
+    }
+
+    function swipeRetroForward() {
+      const topCard = retroDeck.querySelector('.retro-card:not(.behind)');
+      if (topCard) {
+        topCard.style.transition = 'transform 0.22s ease, opacity 0.22s ease';
+        topCard.style.transform = 'translateX(-360px) rotate(-18deg)';
+        topCard.style.opacity = '0';
+        setTimeout(() => { retroIdx++; renderRetroCard(); }, 180);
+      } else {
+        retroIdx++;
+        renderRetroCard();
+      }
+    }
+
+    /* =====================================================================
+       FINAL SCORE + BREAKDOWN + POST-SAVE FEEDBACK
+       ===================================================================== */
+    function showFinalScoreModal(payload) {
+      const bd = payload.breakdown;
+      perfectBadge.classList.toggle('hidden', !payload.isVictory);
+      endTitle.textContent = payload.title;
+      gradePill.textContent = getFulfillmentGrade(bd.finalScore);
       endAge.textContent = `${state.age} yrs`;
-      endFulfill.textContent = finalFulfill.toLocaleString();
-      endReason.textContent = reason;
+      endScoreLabel.textContent = `Fulfillment (${bd.diffLabel} Max ${bd.maxScore.toLocaleString()})`;
+      endFulfill.textContent = `${bd.finalScore.toLocaleString()} / ${bd.maxScore.toLocaleString()}`;
+      endReason.textContent = payload.reason;
+
+      scoreBreakdown.innerHTML = `
+        <div class="breakdown-title">Fulfillment Score Breakdown (Out of 10,000)</div>
+        <div class="bd-row"><span>Longevity (Age ${state.age} / 100)</span><span>+${bd.longevityPts.toLocaleString()} / 4,000</span></div>
+        <div class="bd-row"><span>Lifetime Body (Avg ${bd.avgBody}%)</span><span>+${bd.bodyPts.toLocaleString()} / 2,000</span></div>
+        <div class="bd-row"><span>Lifetime Mind (Avg ${bd.avgMind}%)</span><span>+${bd.mindPts.toLocaleString()} / 2,000</span></div>
+        <div class="bd-row"><span>Wealth &amp; Academics</span><span>+${bd.wealthPts.toLocaleString()} / 2,000</span></div>
+        <div class="bd-row"><span>Life Milestones Bonus</span><span>+${bd.milestonePts.toLocaleString()} / 500</span></div>
+        <div class="bd-row"><span>Raw Subtotal (Capped at 10,000)</span><span>${bd.rawTotal.toLocaleString()} / 10,000</span></div>
+        <div class="bd-row bd-total"><span>${bd.diffLabel} Multiplier (×${bd.scoreMult.toFixed(2)})</span><span>${bd.finalScore.toLocaleString()} / ${bd.maxScore.toLocaleString()}</span></div>
+      `;
+
       playerNameInput.value = '';
       saveScoreBtn.disabled = false;
       saveScoreBtn.textContent = 'Save';
@@ -2839,16 +3247,76 @@
       endModal.classList.remove('hidden');
     }
 
-    function resetGame() {
+    function triggerEnd(isVictory, title, reason) {
+      state.gameOver = true;
+      state.savedThisRun = false;
+      const breakdown = computeScoreBreakdown();
+      state.lastBreakdown = breakdown;
+      updateUI({ tag: isVictory ? '★ VICTORY' : '💀 GAME OVER', tone: isVictory ? 'good' : 'bad', text: reason });
+      openRetrospective({ isVictory, title, reason, breakdown });
+    }
+
+    let selectedStars = 0;
+    function openFeedbackModal() {
+      selectedStars = 0;
+      feedbackInput.value = '';
+      sendFeedbackBtn.disabled = false;
+      sendFeedbackBtn.textContent = 'Send Feedback';
+      starRow.querySelectorAll('.star-btn').forEach(b => b.classList.remove('active'));
+      feedbackModal.classList.remove('hidden');
+    }
+
+    async function sendFeedback() {
+      const comment = feedbackInput.value.trim();
+      if (!selectedStars && !comment) {
+        feedbackModal.classList.add('hidden');
+        return;
+      }
+      sendFeedbackBtn.disabled = true;
+      sendFeedbackBtn.textContent = 'Sending...';
+      const today = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: '2-digit' });
+      const payload = {
+        type: 'feedback',
+        name: state.lastPlayerName || 'Anonymous',
+        rating: selectedStars || 0,
+        comment: comment || '(No written comment)',
+        difficulty: getDiff().label,
+        age: state.age,
+        score: state.lastBreakdown ? state.lastBreakdown.finalScore : 0,
+        date: today
+      };
+      if (SHEETS_WEB_APP_URL) {
+        try {
+          await fetch(SHEETS_WEB_APP_URL, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        } catch (e) {}
+      }
+      sendFeedbackBtn.textContent = 'Thanks! ✓';
+      setTimeout(() => { feedbackModal.classList.add('hidden'); }, 650);
+    }
+
+    function startNewRunWithDifficulty(diffKey) {
       state = {
+        difficulty: diffKey,
         age: 0,
-        phys: 75,
-        ment: 75,
-        gpa: 2.7,
+        phys: 72,
+        ment: 72,
+        gpa: 2.5,
         wealth: 0,
         physFound: 0,
         mentFound: 0,
-        fulfillment: 0,
+        chronicPhysYrs: 0,
+        chronicMentYrs: 0,
+        sumPhys: 0,
+        sumMent: 0,
+        sumThird: 0,
+        lastBreakdown: null,
+        lastPlayerName: 'Anonymous',
+        timeline: [],
         inCollege: false,
         degree: null,
         workStartAge: 18,
@@ -2862,8 +3330,12 @@
         afterEventCb: null,
         isMarried: false,
         kids: 0,
+        children: [],
         hasHouse: false,
         hasPet: false,
+        petAdoptedAge: -100,
+        petLifespan: 10,
+        pastPets: 0,
         hasCar: false,
         hasDegree: false,
         isBionic: false,
@@ -2881,14 +3353,53 @@
         gameOver: false,
         savedThisRun: false
       };
+      const cfg = getDiff();
+      addTimeline(0, '👶', 'Born', `Entered Earth (${cfg.label})`, `Started a brand-new organic human life on ${cfg.label} mode (max Fulfillment Score: ${cfg.maxScore.toLocaleString()}).`);
+      difficultyModal.classList.add('hidden');
       endModal.classList.add('hidden');
       decisionModal.classList.add('hidden');
+      eventModal.classList.add('hidden');
+      retroModal.classList.add('hidden');
+      feedbackModal.classList.add('hidden');
       updateUI({
-        tag: 'Age 0',
+        tag: `Age 0 • ${cfg.label}`,
         tone: '',
-        text: "Early childhood: split 100 points between Body & Mind. School (GPA) starts at Age 6!"
+        text: `Early childhood (${cfg.label} mode, max ${cfg.maxScore.toLocaleString()}): split 100 points between Body & Mind!`
       });
     }
+
+    function resetGame() {
+      endModal.classList.add('hidden');
+      decisionModal.classList.add('hidden');
+      eventModal.classList.add('hidden');
+      retroModal.classList.add('hidden');
+      feedbackModal.classList.add('hidden');
+      if (!state || typeof state.age !== 'number') {
+        startNewRunWithDifficulty('medium');
+      }
+      state.pendingDecision = true;
+      difficultyModal.classList.remove('hidden');
+    }
+
+    difficultyModal.querySelectorAll('.dec-btn[data-diff]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        startNewRunWithDifficulty(btn.dataset.diff);
+      });
+    });
+
+    retroSkipBtn.addEventListener('click', finishRetrospective);
+    retroNextBtn.addEventListener('click', swipeRetroForward);
+
+    starRow.querySelectorAll('.star-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedStars = Number(btn.dataset.star);
+        starRow.querySelectorAll('.star-btn').forEach(b => {
+          b.classList.toggle('active', Number(b.dataset.star) <= selectedStars);
+        });
+      });
+    });
+    skipFeedbackBtn.addEventListener('click', () => feedbackModal.classList.add('hidden'));
+    sendFeedbackBtn.addEventListener('click', sendFeedback);
 
     nextYearBtn.addEventListener('click', advanceYear);
     retireBtn.addEventListener('click', retireNow);
@@ -2907,9 +3418,13 @@
       state.savedThisRun = true;
       saveScoreBtn.disabled = true;
       saveScoreBtn.textContent = 'Saving...';
-      await submitScore(playerNameInput.value, state.age, state.fulfillment);
+      const playerName = playerNameInput.value.trim() || 'Anonymous';
+      state.lastPlayerName = playerName;
+      const finalScore = state.lastBreakdown ? state.lastBreakdown.finalScore : 0;
+      await submitScore(playerName, state.age, finalScore);
       saveScoreBtn.textContent = 'Saved ✓';
       renderBoard(endBoardBody, endSyncBadge);
+      setTimeout(openFeedbackModal, 350);
     });
 
     document.getElementById('openBoardBtn').addEventListener('click', () => {
