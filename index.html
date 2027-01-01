@@ -3,258 +3,412 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>samterpstra.com — Games &amp; Data Hub</title>
+  <title>SamTerpstra.com — my site for me</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --surface: #131b33;
-      --surface-hover: #1a2545;
-      --border: #26345c;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #a855f7;
-      --success: #34d399;
-      --radius: 16px;
+      --bg: #000000;
+      --surface: #090c14;
+      --surface-hover: #0e1320;
+      --text-white: #ffffff;
+      --text-blue: #60a5fa;
+      --text-muted: #93c5fd;
+      --hl-blue: #38bdf8;
+      --hl-green: #34d399;
+      --hl-purple: #a855f7;
+      --border: rgba(56, 189, 248, 0.22);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 55%);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.6;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text-white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body.intro-active {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* =========================================================
+       INTRO STAGE (Black background, white letters)
+       ========================================================= */
+    .intro {
+      position: fixed;
+      inset: 0;
+      background: #000000;
       display: flex;
       flex-direction: column;
-    }
-    a { color: inherit; text-decoration: none; }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(11, 16, 32, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      justify-content: center;
+      z-index: 100;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .brand {
-      font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+
+    .intro.fade-out {
+      opacity: 0;
+      transform: scale(0.96);
+      pointer-events: none;
     }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: inline-block;
-    }
-    nav {
-      display: flex;
-      gap: 6px;
-    }
-    nav a {
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--muted);
-      transition: background 0.18s, color 0.18s;
-    }
-    nav a:hover, nav a.active {
-      background: var(--surface-hover);
-      color: var(--text);
-    }
-    main {
-      max-width: 980px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 36px 20px 64px;
-      flex: 1;
-    }
-    .hero {
-      margin-bottom: 36px;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-size: clamp(1.9rem, 4vw, 2.75rem);
-      font-weight: 800;
+
+    .wordmark {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      font-size: clamp(2.1rem, 8.2vw, 5.2rem);
+      font-weight: 900;
       letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 12px;
+      color: #ffffff;
+      line-height: 1;
+      transform: scale(2.55);
+      opacity: 0;
+      animation: samArrive 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
-    .subtitle {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 620px;
+
+    @keyframes samArrive {
+      0% {
+        opacity: 0;
+        transform: scale(3.05);
+        filter: blur(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(2.55);
+        filter: blur(0);
+      }
     }
-    .grid {
+
+    /* Stage 2: Sam pulls back and shrinks to the left while Terpstra.com emerges from behind */
+    .intro.revealed .wordmark {
+      animation: none;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .sam-front {
+      position: relative;
+      z-index: 2;
+      background: #000000;
+      padding-right: 0.01em;
+    }
+
+    .rest-mask {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      overflow: hidden;
+      max-width: 0px;
+      transition: max-width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      vertical-align: baseline;
+    }
+
+    .rest-text {
+      display: inline-block;
+      white-space: nowrap;
+      transform: translateX(-100%);
+      opacity: 0;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.55s ease 0.12s;
+    }
+
+    .intro.revealed .rest-text {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .click-hint {
+      position: absolute;
+      bottom: clamp(28px, 6vh, 52px);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.42);
+      transition: opacity 0.35s ease;
+      animation: pulseHint 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.32; }
+      50% { opacity: 0.72; }
+    }
+
+    /* =========================================================
+       MAIN HOME PAGE (Black bg, white & blue text, B/G/P accents)
+       ========================================================= */
+    .home {
+      min-height: 100dvh;
+      width: 100%;
+      background:
+        radial-gradient(600px circle at 12% 8%, rgba(56, 189, 248, 0.11), transparent 60%),
+        radial-gradient(520px circle at 88% 18%, rgba(168, 85, 247, 0.10), transparent 60%),
+        radial-gradient(560px circle at 50% 92%, rgba(52, 211, 153, 0.08), transparent 60%),
+        #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(32px, 6vh, 64px) 20px 64px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease 0.15s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    }
+
+    .home.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+    }
+
+    /* Top Title Banner */
+    .site-header {
+      width: 100%;
+      margin-bottom: clamp(32px, 5vh, 52px);
+    }
+
+    .site-title {
+      font-size: clamp(1.9rem, 5.2vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text-white);
+    }
+
+    .site-title .dash {
+      color: var(--hl-purple);
+      font-weight: 700;
+      margin: 0 0.08em;
+    }
+
+    .site-title .tagline {
+      color: var(--hl-blue);
+      font-weight: 700;
+    }
+
+    .accent-bar {
+      margin-top: 18px;
+      height: 3px;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--hl-blue) 0%, var(--hl-green) 50%, var(--hl-purple) 100%);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+
+    /* Games Grid */
+    .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
+
+    .game-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      padding: 26px 24px 24px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--card-accent-1), var(--card-accent-2));
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
       background: var(--surface-hover);
+      border-color: var(--card-accent-1);
+      box-shadow: 0 14px 36px var(--card-glow);
     }
-    .card-icon {
-      font-size: 1.8rem;
-      line-height: 1;
+
+    .card-purple {
+      --card-accent-1: var(--hl-purple);
+      --card-accent-2: var(--hl-blue);
+      --card-glow: rgba(168, 85, 247, 0.22);
     }
-    .card h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
+
+    .card-green {
+      --card-accent-1: var(--hl-green);
+      --card-accent-2: var(--hl-blue);
+      --card-glow: rgba(52, 211, 153, 0.20);
     }
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      flex: 1;
-    }
-    .card-meta {
+
+    .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-top: 4px;
+      gap: 12px;
     }
-    .pill {
-      font-size: 0.75rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(52, 211, 153, 0.14);
-      color: var(--success);
-      border: 1px solid rgba(52, 211, 153, 0.3);
+
+    .card-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-white);
     }
-    .btn {
+
+    .card-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--card-accent-1);
+      box-shadow: 0 0 12px var(--card-accent-1);
+      flex-shrink: 0;
+    }
+
+    .card-desc {
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .card-cta {
+      margin-top: 8px;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 12px;
+      gap: 6px;
+      font-size: 0.88rem;
       font-weight: 700;
-      font-size: 0.95rem;
-      background: linear-gradient(135deg, var(--accent), #2563eb);
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      transition: opacity 0.18s, transform 0.15s;
+      color: var(--card-accent-1);
+      letter-spacing: 0.02em;
     }
-    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
-    .btn-ghost {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
+
+    .game-card:hover .card-cta {
+      color: var(--text-white);
     }
-    .btn-ghost:hover { border-color: var(--accent); }
-    .section-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin: 32px 0 14px;
-      color: var(--text);
+
+    @media (max-width: 520px) {
+      .wordmark {
+        font-size: clamp(1.75rem, 9.5vw, 2.8rem);
+      }
+      .game-card {
+        padding: 22px 20px;
+      }
     }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-</style>
+  </style>
 </head>
-<body>
-  <header>
-    <div class="nav-inner">
-      <a class="brand" href="./index.html"><span class="brand-dot"></span>samterpstra.com</a>
-      <nav>
-        <a href="./index.html" class="active">Home</a>
-        <a href="./games/index.html">Games</a>
-        <a href="./data/index.html">Data</a>
-      </nav>
+<body class="intro-active">
+  <!-- INTRO OVERLAY -->
+  <div class="intro" id="intro" role="button" tabindex="0" aria-label="Click to reveal SamTerpstra.com">
+    <div class="wordmark" id="wordmark">
+      <span class="sam-front">Sam</span><span class="rest-mask" id="restMask"><span class="rest-text" id="restText">Terpstra.com</span></span>
     </div>
-  </header>
+    <div class="click-hint" id="clickHint">Click anywhere</div>
+  </div>
 
-  <main>
-    <section class="hero">
-      <span class="badge">Personal Lab &amp; Arcade</span>
-      <h1>Games, experiments, and data projects.</h1>
-      <p class="subtitle">
-        Welcome to samterpstra.com — a lightweight, mobile-friendly hub for playable browser games and reference data.
-      </p>
-    </section>
+  <!-- REDESIGNED HOME PAGE -->
+  <main class="home" id="home" aria-hidden="true">
+    <div class="container">
+      <header class="site-header">
+        <h1 class="site-title">
+          SamTerpstra.com <span class="dash">-</span> <span class="tagline">my site for me</span>
+        </h1>
+        <div class="accent-bar"></div>
+      </header>
 
-    <div class="grid">
-      <a class="card" href="./games/cosmic-catch/index.html">
-        <div class="card-icon">☄️</div>
-        <h2>Cosmic Catch</h2>
-        <p>Catch falling stars, dodge asteroids, and rack up combos. Built for touchscreens, tablets, and desktop browsers.</p>
-        <div class="card-meta">
-          <span>Play now →</span>
-          <span class="pill">Playable</span>
-        </div>
-      </a>
+      <section class="games-grid" aria-label="Games">
+        <a class="game-card card-purple" href="./games/obsolete/index.html">
+          <div class="card-top">
+            <h2 class="card-title">OBSOLETE</h2>
+            <span class="card-dot"></span>
+          </div>
+          <p class="card-desc">
+            Survive to Age 100 in a world run by AI—balance your body, mind, and finances.
+          </p>
+          <span class="card-cta">Play now →</span>
+        </a>
 
-      <a class="card" href="./games/index.html">
-        <div class="card-icon">🕹️</div>
-        <h2>Games Arcade</h2>
-        <p>Browse all hosted games, version updates, and new prototypes as they're added to the site.</p>
-        <div class="card-meta">
-          <span>Open arcade →</span>
-          <span>1 game</span>
-        </div>
-      </a>
+        <a class="game-card card-green" href="./games/cosmic-catch/index.html">
+          <div class="card-top">
+            <h2 class="card-title">Cosmic Catch</h2>
+            <span class="card-dot"></span>
+          </div>
+          <p class="card-desc">
+            Catch falling golden stars and power-ups while dodging space rocks.
+          </p>
+          <span class="card-cta">Play now →</span>
+        </a>
 
-      <a class="card" href="./data/index.html">
-        <div class="card-icon">📊</div>
-        <h2>Data &amp; Resources</h2>
-        <p>Searchable tables, reference lists, and downloadable JSON or CSV files hosted right on this domain.</p>
-        <div class="card-meta">
-          <span>Explore data →</span>
-          <span>Starter</span>
-        </div>
-      </a>
+        <!-- To add another game later, duplicate one of the <a class="game-card"> blocks above -->
+      </section>
     </div>
   </main>
 
-  <footer>
-    &copy; <span id="year"></span> samterpstra.com &middot; Hosted on Cloudflare Pages
-  </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    const intro = document.getElementById('intro');
+    const restMask = document.getElementById('restMask');
+    const restText = document.getElementById('restText');
+    const clickHint = document.getElementById('clickHint');
+    const home = document.getElementById('home');
+
+    // Stage 0 = Large "Sam"
+    // Stage 1 = "SamTerpstra.com" assembled
+    // Stage 2 = Home page
+    let stage = 0;
+
+    function advanceIntro() {
+      if (stage === 0) {
+        stage = 1;
+        // Measure exact pixel width of "Terpstra.com" so it slides cleanly from behind "Sam"
+        const targetWidth = restText.scrollWidth + 6;
+        restMask.style.maxWidth = targetWidth + 'px';
+        intro.classList.add('revealed');
+        clickHint.textContent = 'Click again to enter';
+      } else if (stage === 1) {
+        stage = 2;
+        intro.classList.add('fade-out');
+        document.body.classList.remove('intro-active');
+        home.classList.add('visible');
+        home.setAttribute('aria-hidden', 'false');
+        setTimeout(() => {
+          intro.style.display = 'none';
+        }, 700);
+      }
+    }
+
+    intro.addEventListener('click', advanceIntro);
+    intro.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        advanceIntro();
+      }
+    });
+
+    // Keep mask width accurate if window resizes during Stage 1
+    window.addEventListener('resize', () => {
+      if (stage === 1) {
+        restMask.style.maxWidth = (restText.scrollWidth + 6) + 'px';
+      }
+    });
+  </script>
 </body>
 </html>
